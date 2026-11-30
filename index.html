@@ -277,6 +277,37 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 .pista-feliz{display:inline-block;animation:pistaFeliz 1s ease-in-out infinite}
 @keyframes pistaFeliz{0%,100%{transform:translateY(0) rotate(-10deg) scale(1)}50%{transform:translateY(-4px) rotate(10deg) scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.pista-feliz{animation:none}}
+/* DÍA DEL PAYASO — PUERTA 10 */
+.pa{position:relative;margin:10px 0 4px;border-radius:18px;overflow:hidden;isolation:isolate;border:3px solid var(--oro);background:radial-gradient(ellipse at 50% 0,#c2314d 0%,#8a1730 50%,#4a0b1a 100%);color:#fff;text-align:center;box-shadow:0 0 0 4px var(--rojo),0 10px 26px rgba(60,0,15,.55)}
+.pa-carpa{position:relative;z-index:3;height:26px;background:repeating-linear-gradient(90deg,#d11a2a 0 22px,#fff6e0 22px 44px);border-bottom:3px solid var(--oro)}
+.pa-conf{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pa-conf i{position:absolute;top:-16px;width:7px;height:12px;border-radius:2px;background:var(--c);opacity:.8;animation:paCae linear infinite}
+@keyframes paCae{to{transform:translateY(760px) rotate(540deg)}}
+.pa-hud{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 0;font:900 .68rem Nunito,sans-serif;letter-spacing:.14em;color:var(--oro)}
+.pa-cuenta{padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.3);color:#fff;letter-spacing:.08em}
+.pa-escena{position:relative;z-index:2;padding:12px 14px 16px}
+.pa-tarjeta{padding:14px 14px 16px;border-radius:16px;border:3px solid var(--oro);background:var(--crema);color:var(--tinta);box-shadow:0 0 0 3px #a3223d,0 8px 18px rgba(0,0,0,.4);animation:paEntra .5s cubic-bezier(.3,1.4,.5,1) both}
+.pa-pregunta{font:800 1.02rem/1.65 Nunito,sans-serif}
+.pa-respuesta{display:none;margin-top:12px;padding-top:10px;border-top:2px dashed #c9962b;color:#a3223d;font:800 1.02rem/1.65 Nunito,sans-serif}
+.pa-respuesta.ver{display:block;animation:paRebota .8s cubic-bezier(.3,1.5,.5,1)}
+.pa-etq{margin-bottom:4px;font:900 .64rem Nunito,sans-serif;letter-spacing:.2em;color:#c9962b}
+.pa-zona{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0 4px}
+.pa-nariz{position:relative;width:96px;height:96px;padding:0;border:0;background:none;cursor:pointer;animation:paLate 1.2s ease-in-out infinite}
+.pa-bola{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a80 0,#e10600 45%,#8f0500 100%);box-shadow:0 8px 16px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.25),inset -6px -8px 12px rgba(80,0,0,.45)}
+.pa-bola i{position:absolute;left:22%;top:16%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-30deg);filter:blur(1px)}
+.pa-bola.aplasta{animation:paAplasta .35s ease}
+.pa-ayuda{min-height:1.5em;font:800 .82rem Nunito,sans-serif;color:#ffe9a8}
+.pa-pip{position:absolute;top:0;z-index:4;padding:4px 10px;border-radius:12px;background:#fff;color:#e10600;font:900 1rem Nunito,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.4);animation:paPip .9s ease-out forwards}
+.pa-cielo{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.pa-globo{position:absolute;bottom:-70px;width:32px;height:40px;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 12%,transparent 13%),var(--c);box-shadow:inset -4px -5px 8px rgba(0,0,0,.18);animation:paSube var(--t,5s) ease-in var(--r,0s) forwards}
+.pa-globo:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:36px;background:rgba(255,255,255,.7);transform:translateX(-50%)}
+@keyframes paEntra{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes paRebota{0%{opacity:0;transform:scale(.5) rotate(-4deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:none}}
+@keyframes paLate{50%{transform:scale(1.07)}}
+@keyframes paAplasta{0%{transform:scale(1)}35%{transform:scale(1.2,.7)}70%{transform:scale(.9,1.15)}100%{transform:scale(1)}}
+@keyframes paPip{0%{opacity:0;transform:translateX(-50%) translateY(26px) scale(.3) rotate(var(--r,-6deg))}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.15) rotate(var(--r,-6deg))}100%{opacity:0;transform:translateX(-50%) translateY(-38px) scale(1) rotate(var(--r,-6deg))}}
+@keyframes paSube{0%{opacity:1;transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--dx,20px),-260px) rotate(5deg)}100%{opacity:0;transform:translate(calc(var(--dx,20px) * -1),-560px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.pa-conf i,.pa-nariz{animation:none}}
 </style>
 </head>
 <body>
@@ -307,7 +338,7 @@ const FECHA_PRUEBA = "2026-12-12";
 // TRUE = modo pruebas. Las puertas no se guardan
 // y vuelven a cerrarse al recargar la página.
 // FALSE = calendario definitivo para Paula.
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ==========================================
@@ -467,7 +498,31 @@ this.remove()">`,
       puntos:[[205,50],[100,50],[92,140],[138,124],[192,130],[222,175],[212,225],[172,258],[120,262],[80,240]]
     }
   },
-  10:{emoji:"🎁",titulo:"Día 10",texto:"Sorpresa pendiente",foto:"",vale:""},
+  10:{
+    emoji:"🤡",
+    titulo:"¡Feliz Día del Payaso!",
+    texto:"Hoy el circo ha llegado a tu calendario. Prepárate para reír... 🎪",
+    foto:"",
+    vale:"",
+    pin:"0000",
+    pista:"Resuelve la siguiente operación: (a + b)² − a² − 2ab − b²",
+    payaso:{
+      chistes:[
+        {
+          p:"🤡 ¿Cuál es el colmo de un payaso enamorado?",
+          r:"Hacer el ridículo todos los días... ¡y ser feliz haciéndolo contigo! 😍🎈"
+        },
+        {
+          p:"👨‍⚕️ —Doctor, creo que soy un payaso.<br>🤔 —¿Desde cuándo?<br>😳 —Desde que te conozco: me miras y hago cosas sin sentido.",
+          r:"🩺 —Eso no es de payaso, eso se llama amor. 💘"
+        },
+        {
+          p:"🔴 ¿Por qué los payasos llevan la nariz roja?",
+          r:"Para disimular lo colorado que se ponen cuando te ven aparecer 🥰😳"
+        }
+      ]
+    }
+  },
   11:{emoji:"🎁",titulo:"Día 11",texto:"Sorpresa pendiente",foto:"",vale:""},
 
   12:{
@@ -526,7 +581,7 @@ const libre = d =>
   hoy.getFullYear() > ANIO || (enDic && hoy.getDate() >= d);
 
 // Clave nueva para el calendario definitivo.
-const K = "adviento-" + ANIO + "-v2";
+const K = "adviento-" + ANIO + "-v3";
 
 let abiertas = [];
 
@@ -1523,8 +1578,6 @@ function constelacion(c, el) {
 
     // Una estrella falsa o una real que todavía no toca: se ven iguales.
     if (j !== k) {
-      const poli = g.querySelector("polygon");
-      poli.classList.remove("mal");
       g.classList.remove("mal");
       void g.getBoundingClientRect();
       g.classList.add("mal");
@@ -1606,6 +1659,185 @@ function constelacion(c, el) {
       }
     });
   });
+}
+
+
+// ==========================================
+// DÍA DEL PAYASO — PUERTA 10
+// ==========================================
+
+function payaso(c, el) {
+  const J = c.chistes;
+  const n = J.length;
+  const COLORES = ["#e10600","#ffd24a","#2e9d57","#2f80ed","#ff7ac8","#ff9a1f","#8e5bd6"];
+  const PIPS = ["¡PIP!","¡PIIIP!","¡HONK!","¡PI-PIP!","¡FIIIU!"];
+  const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+
+  let i = 0;
+  let fase = "pregunta";
+  let audio = null;
+  let tAudio = null;
+
+  const confeti = Array.from({length:16}, () =>
+    `<i style="left:${(Math.random() * 100).toFixed(0)}%;--c:${azar(COLORES)};animation-duration:${(7 + Math.random() * 6).toFixed(1)}s;animation-delay:${(-Math.random() * 10).toFixed(1)}s"></i>`
+  ).join("");
+
+  el.innerHTML = `
+    <div class="pa">
+      <div class="pa-carpa"></div>
+      <div class="pa-conf">${confeti}</div>
+      <div class="pa-hud">
+        <span>🎪 CIRCO DE AMOR</span>
+        <span class="pa-cuenta"></span>
+      </div>
+      <div class="pa-escena"></div>
+      <div class="pa-cielo"></div>
+    </div>
+  `;
+
+  const caja = el.querySelector(".pa");
+  const cuenta = el.querySelector(".pa-cuenta");
+  const escena = el.querySelector(".pa-escena");
+  const cielo = el.querySelector(".pa-cielo");
+
+  const vivo = () => el.isConnected;
+
+  const honk = () => {
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+
+      [[620, 0, .09], [880, .1, .17]].forEach(([f, retraso, dur]) => {
+        const o = audio.createOscillator();
+        const v = audio.createGain();
+        const ini = audio.currentTime + retraso;
+        o.type = "square";
+        o.frequency.setValueAtTime(f, ini);
+        o.frequency.exponentialRampToValueAtTime(f * 1.25, ini + dur);
+        v.gain.setValueAtTime(.0001, ini);
+        v.gain.exponentialRampToValueAtTime(.05, ini + .01);
+        v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+        o.connect(v);
+        v.connect(audio.destination);
+        o.start(ini);
+        o.stop(ini + dur + .03);
+      });
+
+      clearTimeout(tAudio);
+      tAudio = setTimeout(() => {
+        try { audio && audio.close(); } catch (e) {}
+        audio = null;
+      }, 5000);
+    } catch (e) {}
+  };
+
+  const bocadillo = () => {
+    const zona = escena.querySelector(".pa-zona");
+    if (!zona) return;
+
+    const b = document.createElement("span");
+    b.className = "pa-pip";
+    b.textContent = azar(PIPS);
+    b.style.left = (50 + (Math.random() * 56 - 28)) + "%";
+    b.style.setProperty("--r", (Math.random() * 20 - 10).toFixed(0) + "deg");
+    zona.appendChild(b);
+    setTimeout(() => b.remove(), 950);
+  };
+
+  const aplastar = () => {
+    const bola = escena.querySelector(".pa-bola");
+    if (!bola) return;
+    bola.classList.remove("aplasta");
+    void bola.offsetWidth;
+    bola.classList.add("aplasta");
+  };
+
+  const globos = () => {
+    for (let q = 0; q < 16; q++) {
+      const g = document.createElement("span");
+      g.className = "pa-globo";
+      g.style.left = (4 + Math.random() * 88) + "%";
+      g.style.setProperty("--c", azar(COLORES));
+      g.style.setProperty("--t", (3.8 + Math.random() * 2.4).toFixed(1) + "s");
+      g.style.setProperty("--r", (Math.random() * 1.2).toFixed(2) + "s");
+      g.style.setProperty("--dx", (Math.random() * 50 - 25).toFixed(0) + "px");
+      cielo.appendChild(g);
+      setTimeout(() => g.remove(), 8500);
+    }
+  };
+
+  const lluvia = (cuantos, extra) => {
+    if (!window.confetti) return;
+    confetti(Object.assign({
+      particleCount:cuantos,
+      spread:80,
+      origin:{y:.6},
+      colors:COLORES.concat(["#ffffff"])
+    }, extra || {}));
+  };
+
+  const pintar = () => {
+    const j = J[i];
+
+    fase = "pregunta";
+    cuenta.textContent = `CHISTE ${i + 1} DE ${n}`;
+
+    escena.innerHTML = `
+      <div class="pa-tarjeta">
+        <div class="pa-pregunta">${j.p}</div>
+        <div class="pa-respuesta">
+          <div class="pa-etq">🥁 ¡Y LA RESPUESTA ES...!</div>
+          ${j.r}
+        </div>
+      </div>
+      <div class="pa-zona">
+        <button class="pa-nariz" type="button" aria-label="Pulsar la nariz de payaso">
+          <span class="pa-bola"><i></i></span>
+        </button>
+        <div class="pa-ayuda">Pulsa la nariz 🤡 para ver la respuesta</div>
+      </div>
+    `;
+  };
+
+  const revelar = () => {
+    const rta = escena.querySelector(".pa-respuesta");
+    const ayuda = escena.querySelector(".pa-ayuda");
+    const ultimo = i === n - 1;
+
+    rta.classList.add("ver");
+    fase = ultimo ? "fin" : "respuesta";
+    ayuda.textContent = ultimo ? "🎈🎉🎈" : "Pulsa otra vez la nariz 🔴 para el siguiente chiste";
+
+    if (navigator.vibrate) navigator.vibrate(ultimo ? [60,40,60,40,120] : 40);
+
+    if (ultimo) {
+      globos();
+      lluvia(140, {spread:100, origin:{y:.55}});
+    } else {
+      lluvia(45);
+    }
+
+    setTimeout(() => {
+      if (vivo()) rta.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }, 150);
+  };
+
+  escena.addEventListener("click", e => {
+    if (!e.target.closest(".pa-nariz")) return;
+
+    honk();
+    bocadillo();
+    aplastar();
+
+    if (fase === "pregunta") {
+      revelar();
+    } else if (fase === "respuesta") {
+      i++;
+      pintar();
+    }
+  });
+
+  pintar();
 }
 
 
@@ -1721,6 +1953,7 @@ function ver(d) {
   if (c.grinch) grinch(c.grinch,$("#qz"));
   if (c.talent) talent(c.talent,$("#qz"));
   if (c.constelacion) constelacion(c.constelacion,$("#qz"));
+  if (c.payaso) payaso(c.payaso,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
