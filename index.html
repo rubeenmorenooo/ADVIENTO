@@ -92,63 +92,191 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 #qr img,#qr canvas{border:6px solid #fff8ec;border-radius:8px}
 
 /* MINIJUEGO DEL GRINCH — PUERTA 2 */
-.grinch-game{color:var(--tinta);text-align:center}
-.grinch-kicker{display:inline-block;padding:5px 12px;border-radius:99px;background:#e8f4e8;color:#27623c;font-size:.7rem;font-weight:900;letter-spacing:.1em}
-.grinch-titulo{font:700 1.08rem Nunito,sans-serif;color:var(--tinta);margin:9px 0 3px}
-.grinch-instruccion{font-size:.84rem;line-height:1.45;margin:0 auto 10px!important;max-width:330px;color:#68414a}
-.grinch-hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 5px}
-.grinch-etiqueta{font-size:.68rem;color:#80646a;font-weight:900;letter-spacing:.07em}
-.grinch-contador{font-weight:900;font-size:.82rem;color:var(--rojo);font-variant-numeric:tabular-nums}
-.grinch-barra{height:12px;border:1px solid #d5b66e;border-radius:99px;background:#f2e7d3;overflow:hidden;margin:6px 0 10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
-.grinch-progreso{height:100%;width:0;background:linear-gradient(90deg,#65a84d,#b3d95a,#f4d06f);border-radius:99px;transition:width .28s ease}
-.grinch-arena{position:relative;height:218px;margin:8px 0;border:2px solid #d6bd80;border-radius:16px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#142c53 0%,#315d83 60%,#dcecf2 100%);box-shadow:inset 0 -12px 25px rgba(255,255,255,.25),0 5px 12px rgba(41,36,25,.12)}
-.grinch-arena:before{content:"";position:absolute;z-index:0;left:-5%;right:-5%;bottom:-27px;height:82px;border-radius:50% 50% 0 0;background:linear-gradient(#fff,#eaf3f5);box-shadow:0 -5px 18px rgba(255,255,255,.25);pointer-events:none}
-.grinch-arena:after{content:"✦     ·       ✧       ·     ✦";position:absolute;top:12px;left:0;right:0;color:#fff4c9;font-size:14px;letter-spacing:13px;opacity:.8;pointer-events:none}
-.grinch-copito{position:absolute;color:#fff;font-size:14px;opacity:.8;animation:grinchNieve 3.8s linear infinite;pointer-events:none}
-.grinch-copito.c1{left:18%;top:18%;animation-delay:-1s}
-.grinch-copito.c2{left:44%;top:9%;animation-delay:-2.2s}
-.grinch-copito.c3{right:12%;top:27%;animation-delay:-.5s}
-@keyframes grinchNieve{0%{transform:translateY(-8px) rotate(0);opacity:0}20%{opacity:.9}100%{transform:translateY(145px) rotate(100deg);opacity:0}}
-.grinch-papa{position:absolute;left:5%;bottom:20px;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:2;animation:grinchPapaSalta 1.5s ease-in-out infinite}
-.grinch-papa-emoji{font-size:3.25rem;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
-.grinch-papa small{font-size:.57rem;letter-spacing:.08em;font-weight:900;color:#fff;text-shadow:0 1px 3px #18314b}
-@keyframes grinchPapaSalta{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.grinch-calendario{position:absolute;right:7%;top:10px;z-index:1;font-size:2rem;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));animation:grinchBotin 2s ease-in-out infinite}
-.grinch-calendario small{display:block;font:800 .53rem Nunito,sans-serif;color:#fff;text-align:center;letter-spacing:.08em;text-shadow:0 1px 3px #19314b}
-@keyframes grinchBotin{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-5px)}}
-.grinch-target{position:absolute;left:57%;bottom:15px;width:126px;height:155px;padding:0;border:0;background:transparent;z-index:3;cursor:pointer;user-select:none;touch-action:manipulation;transition:left .35s ease,bottom .35s ease;filter:drop-shadow(0 5px 4px rgba(0,0,0,.2))}
-.grinch-target:focus-visible{outline:3px solid #ffe58d;outline-offset:3px;border-radius:18px}
-.grinch-target:active{transform:scale(.94)}
-.grinch-personaje{position:absolute;inset:0;display:block;animation:grinchFlota 1.4s ease-in-out infinite}
-@keyframes grinchFlota{0%,100%{translate:0 0}50%{translate:0 -5px}}
-.grinch-cuerpo{position:absolute;left:25px;bottom:2px;width:78px;height:73px;border-radius:48% 48% 35% 35%;background:linear-gradient(145deg,#a4df48,#55a92f 70%,#347b28);border:2px solid #3b842e}
-.grinch-cara{position:absolute;left:22px;top:34px;width:82px;height:78px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#c1ed62,#70bd35 72%,#4c9a2c);border:2px solid #4d922d;z-index:2;box-shadow:inset -5px -5px 0 rgba(45,115,31,.1)}
-.grinch-pelo{position:absolute;left:37px;top:20px;width:52px;height:34px;background:#76bd37;clip-path:polygon(0 45%,18% 0,38% 36%,58% 0,72% 34%,100% 12%,85% 72%,45% 100%);z-index:3}
-.grinch-ojo{position:absolute;top:25px;width:18px;height:12px;border-radius:50%;background:#fff;border:1px solid #467d29}
-.grinch-ojo:after{content:"";position:absolute;right:4px;top:2px;width:6px;height:7px;border-radius:50%;background:#382b24}
-.grinch-ojo.izq{left:17px;transform:rotate(12deg)}
-.grinch-ojo.der{right:15px;transform:rotate(-12deg)}
-.grinch-ceja{position:absolute;top:17px;width:24px;height:5px;border-radius:50%;background:#416f26}
-.grinch-ceja.izq{left:13px;transform:rotate(15deg)}
-.grinch-ceja.der{right:11px;transform:rotate(-18deg)}
-.grinch-nariz{position:absolute;left:36px;top:43px;width:12px;height:9px;border-radius:50%;background:#6b9f30}
-.grinch-sonrisa{position:absolute;left:20px;top:52px;width:43px;height:14px;border-bottom:3px solid #493626;border-radius:0 0 55% 55%;transform:rotate(-5deg)}
-.grinch-gorro{position:absolute;left:42px;top:7px;width:42px;height:25px;background:#bd263e;border-radius:90% 8% 0 0;transform:rotate(-17deg);z-index:4;border-bottom:5px solid #fff}
-.grinch-gorro:after{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff}
-.grinch-dialogo{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:9px;background:#fff8e9;color:#3d6c27;font-size:.63rem;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:grinchDialogo 2s ease-in-out infinite}
-@keyframes grinchDialogo{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}}
-.grinch-target.golpe .grinch-personaje{animation:grinchImpacto .24s ease}
-@keyframes grinchImpacto{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-9px) rotate(-9deg)}60%{transform:translateX(8px) rotate(8deg)}100%{transform:translateX(0) rotate(0)}}
-.grinch-target.derrotado{opacity:.25;transform:rotate(16deg) scale(.72);pointer-events:none;transition:opacity .5s,transform .5s}
-.grinch-proyectil{position:absolute;left:17%;bottom:62px;z-index:4;font-size:1.55rem;pointer-events:none;animation:grinchLanzamiento .48s cubic-bezier(.2,.8,.3,1) forwards;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
-@keyframes grinchLanzamiento{0%{opacity:0;transform:translate(0,18px) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(190px,-45px) scale(.75)}}
-.grinch-estado{min-height:2.5em;margin:8px 0 0!important;font-size:.83rem;font-weight:700;color:#5c743f}
-.grinch-pista{margin:5px 0 0!important;font-size:.7rem;color:#967d75}
-.grinch-final{padding:10px 4px;text-align:center}
-.grinch-final-icon{font-size:3.5rem;animation:grinchVictoria .8s ease-in-out infinite alternate}
-@keyframes grinchVictoria{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.12) rotate(5deg)}}
-@media(max-width:380px){.grinch-arena{height:205px}.grinch-target{transform:scale(.9);transform-origin:bottom center}.grinch-papa-emoji{font-size:2.8rem}}
-@media(prefers-reduced-motion:reduce){.grinch-personaje,.grinch-papa,.grinch-calendario,.grinch-copito,.grinch-dialogo,.grinch-final-icon{animation:none}.grinch-proyectil{animation:none;display:none}}
+.gr{margin:6px 0 2px}
+.gr-escena{position:relative;height:292px;border-radius:18px;overflow:hidden;isolation:isolate;border:3px solid var(--oro);background:#0b1636;box-shadow:0 0 0 4px var(--rojo),0 10px 24px rgba(5,10,40,.5);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.gr-fondo{position:absolute;inset:0;width:100%;height:100%}
+.gr-estr circle{animation:grTitila 2.8s ease-in-out infinite}
+@keyframes grTitila{0%,100%{opacity:.25}50%{opacity:1}}
+.gr-nieve{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.gr-nieve i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:grCae linear infinite}
+@keyframes grCae{to{transform:translate(var(--dx,14px),310px)}}
+.gr-hud{position:absolute;top:8px;left:8px;right:8px;z-index:9;display:flex;align-items:center;gap:10px;padding:5px 11px;border-radius:99px;background:rgba(6,12,38,.66);border:1px solid rgba(244,208,111,.4);font:800 .74rem Nunito,sans-serif;color:#fff}
+.gr-vidas{display:flex;gap:3px;font-size:.95rem;line-height:1}
+.gr-vidas i{display:inline-block;font-style:normal;transition:filter .3s}
+.gr-vidas i.perdida{filter:grayscale(1) brightness(.55);animation:grPierde .5s ease}
+@keyframes grPierde{25%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.8) rotate(10deg)}}
+.gr-barra{position:relative;flex:1;height:11px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.gr-prog{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#8fe05a,#d8f26a);transition:width .35s ease}
+.gr-cuenta{min-width:2.9em;text-align:right;color:#ffe9a8;font-variant-numeric:tabular-nums}
+.gr-santa{position:absolute;left:2%;bottom:18px;width:84px;z-index:5;animation:grRespira 2.2s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}
+.gr-santa-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+@keyframes grRespira{50%{transform:scaleY(1.025)}}
+.gr-brazo{transform-origin:74px 66px;transform:rotate(-12deg)}
+.gr-santa.lanza .gr-brazo{animation:grLanza .38s ease}
+@keyframes grLanza{0%{transform:rotate(-12deg)}35%{transform:rotate(-58deg)}70%{transform:rotate(28deg)}100%{transform:rotate(-12deg)}}
+.gr-hoyo{position:absolute;width:78px;height:118px;margin-left:-39px;transform:scale(var(--s,1));transform-origin:50% 100%}
+.gr-hueco{position:absolute;left:0;right:0;top:0;bottom:12px;overflow:hidden}
+.gr-monton{position:absolute;left:-6px;right:-6px;bottom:0;height:32px;border-radius:50% 50% 38% 38%/80% 80% 24% 24%;background:radial-gradient(ellipse at 50% 15%,#ffffff,#e2eef8 62%,#b4cde3);box-shadow:inset 0 -5px 8px rgba(70,110,160,.3),0 2px 4px rgba(0,0,0,.25)}
+.gr-grinch{position:absolute;left:50%;bottom:0;width:74px;margin-left:-37px;transform:translateY(112%);transition:transform .2s cubic-bezier(.3,1.5,.5,1);pointer-events:none;cursor:pointer;touch-action:manipulation}
+.gr-grinch.arriba{transform:translateY(0);pointer-events:auto}
+.gr-grinch-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.gr-grinch.golpe .gr-grinch-svg{animation:grGolpe .42s ease}
+@keyframes grGolpe{0%{filter:brightness(2.4)}20%{transform:translateX(-7px) rotate(-8deg)}45%{transform:translateX(7px) rotate(7deg)}70%{transform:translateX(-4px) rotate(-4deg)}100%{transform:none}}
+.gr-grinch.burla .gr-grinch-svg{animation:grBurla .45s ease-in-out infinite}
+@keyframes grBurla{50%{transform:translateY(-4px) rotate(4deg)}}
+.gr-mareo{display:none;position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:.95rem;letter-spacing:.2em;animation:grGira .6s linear infinite}
+.gr-grinch.mareado .gr-mareo{display:block}
+@keyframes grGira{50%{transform:translateY(-3px)}}
+.gr-burla{display:none;position:absolute;top:-4px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:9px;background:#fff8e9;color:#2e6b1e;font:900 .66rem Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.gr-grinch.burla .gr-burla{display:block}
+.gr-bola{position:absolute;left:0;top:0;z-index:7;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6e6f4);box-shadow:0 0 8px rgba(255,255,255,.9);pointer-events:none}
+.gr-chispa{position:absolute;left:0;top:0;z-index:7;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none}
+.gr-velo{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:radial-gradient(circle,rgba(8,14,44,.78),rgba(4,8,28,.92))}
+.gr-velo.on{display:flex;animation:grVelo .4s ease both}
+@keyframes grVelo{from{opacity:0}}
+.gr-titulo{font:400 2.5rem/1.05 var(--cur);color:var(--oro);text-shadow:0 0 16px rgba(244,208,111,.55)}
+.gr-sub{font:700 .92rem/1.45 Nunito,sans-serif;color:#e6eeff;max-width:260px}
+.gr-regla{font:800 .7rem Nunito,sans-serif;letter-spacing:.14em;color:#ffe9a8}
+.gr-icono{font-size:3.2rem;line-height:1;animation:grSalto 1.1s ease-in-out infinite}
+@keyframes grSalto{50%{transform:translateY(-8px) rotate(6deg) scale(1.08)}}
+.gr-boton{margin-top:6px;padding:11px 26px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.3),0 6px 14px rgba(0,0,0,.45);animation:grLate 1.2s ease-in-out infinite}
+@keyframes grLate{50%{transform:scale(1.05)}}
+.gr-pill{padding:5px 14px;border-radius:99px;background:rgba(244,208,111,.18);border:1px solid var(--oro);color:#ffe9a8;font:800 .74rem Nunito,sans-serif}
+.gr-estado{min-height:1.7em;margin:8px 0 0;text-align:center;font:800 .88rem Nunito,sans-serif;color:var(--rojo)}
+@media(max-width:380px){.gr-escena{height:282px}.gr-titulo{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){.gr-estr circle,.gr-nieve i,.gr-santa,.gr-icono,.gr-boton,.gr-grinch.burla .gr-grinch-svg,.gr-mareo{animation:none}}
+/* TALENT SHOW — PUERTA 8 */
+.ts{position:relative;margin:10px 0 4px;border-radius:18px;overflow:hidden;isolation:isolate;border:3px solid var(--oro);background:radial-gradient(ellipse at 50% 0,#4b1a6b 0%,#2a0d44 55%,#14051f 100%);color:#fff;text-align:center;box-shadow:0 0 0 4px var(--rojo),0 10px 26px rgba(40,0,50,.55)}
+.ts:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,rgba(255,215,120,.22));pointer-events:none;z-index:1}
+.ts-luces{position:relative;z-index:4;height:22px;background:radial-gradient(circle,#c9962b 0 4px,transparent 5px) 0 50%/22px 22px repeat-x;border-bottom:2px solid rgba(244,208,111,.35)}
+.ts-luces:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff6c9 0 4px,transparent 5px) 11px 50%/22px 22px repeat-x;filter:drop-shadow(0 0 4px #ffe58d);animation:tsLuz 1s steps(1) infinite}
+@keyframes tsLuz{50%{opacity:.1}}
+.ts-foco{position:absolute;top:22px;display:block;width:130px;height:280px;z-index:0;pointer-events:none;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;opacity:.6}
+.ts-f1{left:6%;background:linear-gradient(180deg,rgba(255,236,160,.6),rgba(255,236,160,0));animation:tsBarrido 4.2s ease-in-out infinite}
+.ts-f2{right:6%;background:linear-gradient(180deg,rgba(255,150,210,.55),rgba(255,150,210,0));animation:tsBarrido 4.2s ease-in-out -2.1s infinite reverse}
+@keyframes tsBarrido{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+.ts-escena{position:relative;z-index:1;min-height:340px;padding:14px 14px 18px}
+.ts-tel{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#6e0b20 0 12px,#a3223d 12px 26px,#7d0f25 26px 36px);box-shadow:inset 0 0 30px rgba(0,0,0,.55);transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}
+.ts-tel.izq{left:0;border-right:3px solid var(--oro2)}
+.ts-tel.der{right:0;border-left:3px solid var(--oro2)}
+.ts.abierto .ts-tel.izq{transform:translateX(-101%)}
+.ts.abierto .ts-tel.der{transform:translateX(101%)}
+.ts-intro{position:absolute;inset:22px 0 0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;transition:opacity .5s,visibility .5s}
+.ts.abierto .ts-intro{opacity:0;visibility:hidden}
+.ts-micro{font-size:3.2rem;animation:tsBota 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ts-show{font:900 1.65rem Nunito,sans-serif;letter-spacing:.16em;color:var(--oro);text-shadow:0 2px 8px rgba(0,0,0,.8),0 0 20px rgba(244,208,111,.7)}
+.ts-lema{font:400 2.2rem/1.1 var(--cur);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.ts-reglas{font:700 .76rem Nunito,sans-serif;color:#ffe9a8;background:rgba(0,0,0,.4);padding:5px 12px;border-radius:99px;line-height:1.4}
+.ts-start{margin-top:12px;padding:12px 22px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 .98rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.5);animation:tsLatido 1.2s ease-in-out infinite}
+.ts-ronda{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;animation:tsEntra .5s ease both}
+.ts-nivel{padding:4px 10px;border-radius:99px;font:900 .68rem Nunito,sans-serif;letter-spacing:.08em;color:#2a0d44;white-space:nowrap}
+.ts-nivel.n1{background:linear-gradient(90deg,#8fe38a,#d7f7a0)}
+.ts-nivel.n2{background:linear-gradient(90deg,#ffb457,#ffe08a)}
+.ts-nivel.n3{background:linear-gradient(90deg,#ff6b81,#ffb199)}
+.ts-num{font:800 .66rem Nunito,sans-serif;letter-spacing:.1em;color:#f4d06f}
+.ts-q{margin:6px 0 14px;animation:tsEntra .55s .1s ease both}
+.ts-qemoji{display:inline-block;font-size:2.6rem;animation:tsBota 1.6s ease-in-out infinite}
+.ts-qtexto{margin-top:2px;font:400 2rem/1.15 var(--cur);color:var(--oro);text-shadow:0 0 14px rgba(244,208,111,.6)}
+.ts-opts{display:grid;gap:9px}
+.ts-opt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:2px solid var(--oro2);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#fff;font:700 .98rem Nunito,sans-serif;text-align:left;cursor:pointer;animation:tsDesliza .5s var(--d,0s) ease both;transition:transform .15s,background .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.ts-opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--oro);color:#4a1620;font:900 .95rem Nunito,sans-serif}
+.ts-opt span{flex:1;line-height:1.25}
+.ts-opt:not(:disabled):hover{transform:scale(1.02);box-shadow:0 0 14px rgba(244,208,111,.55)}
+.ts-opt:not(:disabled):active{transform:scale(.97)}
+.ts-opt:disabled{cursor:default;opacity:.55}
+.ts-opt.elegida{opacity:1;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.6);animation:tsLatido .5s ease-in-out infinite}
+.ts-opt.correcta{opacity:1;animation:none;border-color:#7dffa0;background:linear-gradient(180deg,#2e9d57,#1c6e3d);box-shadow:0 0 20px rgba(125,255,160,.7)}
+.ts-opt.fallo{opacity:1;animation:tsSacude .45s;border-color:#ff6b6b;background:linear-gradient(180deg,#b3262e,#7b141b)}
+.ts-jurado{display:flex;justify-content:center;gap:14px;margin:14px 0 4px;font-size:1.9rem}
+.ts-jurado span{display:inline-block}
+.ts-jurado.ole span{animation:tsSalta .5s ease-in-out infinite alternate}
+.ts-jurado.ole span:nth-child(2){animation-delay:.15s}
+.ts-jurado.ole span:nth-child(3){animation-delay:.3s}
+.ts-jurado.uy span{animation:tsSacude .5s ease 2}
+.ts-texto{min-height:1.6em;margin-top:2px;font:800 .85rem Nunito,sans-serif;letter-spacing:.04em;color:#ffe9a8}
+.ts-veredicto{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ts-buzz{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:tsBuzz 2s ease forwards}
+.ts-buzz.ok{background:radial-gradient(circle,rgba(255,215,90,.8),rgba(255,180,40,.25) 60%,transparent 80%)}
+.ts-buzz.mal{background:radial-gradient(circle,rgba(255,40,50,.72),rgba(160,0,10,.3) 60%,transparent 80%)}
+.ts-buzz-i{font-size:5.5rem;line-height:1;filter:drop-shadow(0 0 18px rgba(255,255,255,.8))}
+.ts-buzz.ok .ts-buzz-i{animation:tsGira 1.4s ease-out}
+.ts-buzz-t{font:900 1.35rem Nunito,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.ts-buzz.ok .ts-buzz-t{font-size:1.7rem;color:#fff6c9;text-shadow:0 0 14px #ffb400,0 2px 8px rgba(0,0,0,.7);animation:tsLatido .5s ease-in-out 3}
+.ts.tiembla{animation:tsSacude .5s}
+.ts-fin{padding:6px 0 4px;animation:tsEntra .5s ease both}
+.ts-trofeo{font-size:3.4rem;animation:tsBota 1.3s ease-in-out infinite}
+.ts-fin-t{font:900 .75rem Nunito,sans-serif;letter-spacing:.3em;color:var(--oro)}
+.ts-marcador{margin:6px 0 2px;font:900 4.4rem/1 Nunito,sans-serif;color:#fff;text-shadow:0 0 22px rgba(244,208,111,.8)}
+.ts-cifra{display:inline-block}
+.ts-cifra.pop{animation:tsPop .45s cubic-bezier(.3,1.6,.5,1)}
+.ts-sobre{font-size:2.2rem;color:var(--oro);margin-left:2px}
+.ts-estrellas{display:flex;justify-content:center;gap:10px;font-size:2.2rem;color:#7d6a8f}
+.ts-est{display:inline-block}
+.ts-est.on{color:#ffd24a;text-shadow:0 0 14px #ffb400;animation:tsPop .5s cubic-bezier(.3,1.6,.5,1)}
+.ts-msg{margin:16px auto 4px;max-width:310px;padding:14px 12px;border-radius:16px;font:400 1.9rem/1.2 var(--cur);animation:tsEntra .7s ease both}
+.ts-msg.oro{background:linear-gradient(135deg,rgba(255,229,141,.22),rgba(244,208,111,.08));border:2px solid var(--oro);color:#ffe58d;text-shadow:0 0 14px rgba(244,208,111,.5)}
+.ts-msg.duelo{background:rgba(0,0,0,.35);border:2px dashed #b36b78;color:#ffc4cc}
+.ts-corazon,.ts-roto{display:block;margin-top:4px;font-size:3rem;line-height:1.2}
+.ts-corazon{animation:tsCorazon 1s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,80,130,.8))}
+.ts-roto{animation:tsRoto 2.4s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(0,0,0,.6))}
+@keyframes tsEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes tsDesliza{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes tsBota{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes tsLatido{50%{transform:scale(1.04)}}
+@keyframes tsSacude{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes tsSalta{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.15)}}
+@keyframes tsPop{from{transform:scale(.3);opacity:.2}to{transform:scale(1);opacity:1}}
+@keyframes tsGira{from{transform:rotate(-360deg) scale(.3)}to{transform:rotate(0) scale(1)}}
+@keyframes tsBuzz{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.08)}24%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+@keyframes tsCorazon{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}40%{transform:scale(1)}60%{transform:scale(1.2)}}
+@keyframes tsRoto{0%,45%,100%{transform:none}5%{transform:translateX(-5px) rotate(-8deg)}10%{transform:translateX(5px) rotate(8deg)}15%{transform:translateX(-4px) rotate(-6deg)}20%{transform:translateX(4px) rotate(6deg)}25%{transform:none}70%{transform:translateY(5px) scale(.92)}}
+@media(max-width:380px){.ts-qtexto{font-size:1.75rem}.ts-marcador{font-size:3.8rem}.ts-lema{font-size:1.9rem}.ts-show{font-size:1.4rem}.ts-msg{font-size:1.65rem}.ts-buzz.ok .ts-buzz-t{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.ts-foco,.ts-luces:after,.ts-micro,.ts-qemoji,.ts-start,.ts-trofeo,.ts-corazon,.ts-roto,.ts-jurado span{animation:none}.ts-tel{transition:none}}
+
+/* UNE LAS ESTRELLAS — PUERTA 9 */
+.es{position:relative;margin:10px 0 4px;padding:12px 10px 14px;border-radius:18px;overflow:hidden;border:3px solid var(--oro);background:radial-gradient(ellipse at 50% 100%,#2b3f7a 0%,#13224d 50%,#080f26 100%);color:#fff;text-align:center;box-shadow:0 0 0 4px var(--rojo),0 10px 26px rgba(10,10,40,.55)}
+.es-hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font:900 .68rem Nunito,sans-serif;letter-spacing:.16em;color:var(--oro)}
+.es-cuenta{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.es-info{min-height:2.6em;margin:6px 0 2px;font:700 .86rem/1.4 Nunito,sans-serif;color:#dfe8ff}
+.es-cielo{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;touch-action:manipulation;user-select:none}
+.es-fondo circle{fill:#fff;opacity:.2;animation:esTitila 2.6s ease-in-out infinite}
+@keyframes esTitila{0%,100%{opacity:.12}50%{opacity:.9}}
+.es-fugaz{stroke:#fff6c9;stroke-width:2;stroke-linecap:round;opacity:0;animation:esFugaz 6s linear infinite}
+@keyframes esFugaz{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}14%{opacity:0;transform:translate(150px,70px)}100%{opacity:0;transform:translate(150px,70px)}}
+.es-linea{stroke:#ffe58d;stroke-width:3;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 5px #ffb400);stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:esTrazo .35s ease forwards}
+@keyframes esTrazo{to{stroke-dashoffset:0}}
+.es.listo .es-linea{stroke:#fff6c9;stroke-width:4.5;stroke-dashoffset:0;filter:drop-shadow(0 0 8px #ffb400) drop-shadow(0 0 18px #ff9a00);animation:esBrilla 1.3s ease-in-out infinite}
+@keyframes esBrilla{50%{opacity:.6}}
+.es-st{cursor:pointer;outline:none}
+.es-st polygon{fill:#ffe58d;stroke:#fff6c9;stroke-width:1;filter:drop-shadow(0 0 4px #ffd24a);transform-box:fill-box;transform-origin:center;transition:fill .3s}
+.es-st text{font:800 11px Nunito,sans-serif;fill:#cfdcff;pointer-events:none;opacity:0;transition:opacity .4s}
+.es-st.sig polygon{animation:esPulso 1s ease-in-out infinite}
+.es-st.hecha polygon{fill:#fff;filter:drop-shadow(0 0 8px #ffb400);animation:esNace .5s ease}
+.es-st.hecha text{fill:#ffe58d}
+.es-st.mal polygon{animation:esMal .4s}
+.es-st.sig text,.es-st.hecha text{opacity:1}
+.es-st:not(.hecha){animation:esBrillo 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+.es.listo .es-st{animation:none}
+.es.listo .es-falsa{opacity:.3;transition:opacity 1s}
+@keyframes esBrillo{0%,100%{opacity:.72}50%{opacity:1}}
+.es.listo .es-st text{opacity:0;transition:opacity .6s}
+@keyframes esPulso{50%{transform:scale(1.45)}}
+@keyframes esNace{0%{transform:scale(2)}100%{transform:scale(1)}}
+@keyframes esMal{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.es-premio{display:none;margin-top:8px}
+.es.listo .es-premio{display:block;animation:esSale .8s cubic-bezier(.3,1.5,.5,1) both}
+.es-etiqueta{font:900 .7rem Nunito,sans-serif;letter-spacing:.3em;color:var(--oro);margin-bottom:8px}
+.es-digito{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#f4d06f 60%,#c9962b);color:#5a0e1e;font:900 3.8rem/1 Nunito,sans-serif;border:4px solid #fff;box-shadow:0 0 0 4px #a3223d,0 0 30px 8px rgba(255,210,74,.7);animation:esLatido 1.2s ease-in-out infinite}
+.es-msg{margin:14px auto 0;max-width:300px;padding:12px;border:2px dashed var(--oro);border-radius:14px;background:rgba(255,255,255,.07);font:700 .9rem/1.6 Nunito,sans-serif;color:#ffe9a8}
+.es-msg b{color:#fff}
+@keyframes esSale{from{opacity:0;transform:translateY(20px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes esLatido{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.es-fondo circle,.es-fugaz,.es-st,.es-st.sig polygon,.es-digito,.es.listo .es-linea{animation:none}}
+
+/* EMOJI ANIMADO DE LA PISTA — PUERTA 25 */
+.pista-feliz{display:inline-block;animation:pistaFeliz 1s ease-in-out infinite}
+@keyframes pistaFeliz{0%,100%{transform:translateY(0) rotate(-10deg) scale(1)}50%{transform:translateY(-4px) rotate(10deg) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.pista-feliz{animation:none}}
 </style>
 </head>
 <body>
@@ -199,15 +327,16 @@ const contenidoPuertas = {
 
   2: {
     emoji:"🎅",
-    titulo:"¡El Grinch ha robado el calendario!",
-    texto:"Paula!!!",
+    titulo:"¡Salva el calendario!",
+    texto:"El Grinch lo ha robado. ¡Ayuda a Papá Noel!",
     foto:"",
     vale:"",
     pin:"2403",
     pista:"¿Cuándo es nuestro aniversario?",
     grinch:{
-      vidaMax:8,
-      mensajeFinal:"¡Lo has conseguido! Has ayudado a Papá Noel a derrotar al Grinch y has recuperado tu calendario de Adviento. ¡Ahora sí que podrás abrir todas las sorpresas!❤️"
+      golpes:10,
+      vidas:3,
+      mensajeFinal:"Has recuperado tu calendario de Adviento. ¡Ahora sí podrás abrir todas las sorpresas! ❤️"
     }
   },
 
@@ -255,9 +384,89 @@ const contenidoPuertas = {
     pista:"Revisa bien tus bolsillos..."
   },
 
-  7:{emoji:"🎁",titulo:"Día 7",texto:"Sorpresa pendiente",foto:"",vale:""},
-  8:{emoji:"🎁",titulo:"Día 8",texto:"Sorpresa pendiente",foto:"",vale:""},
-  9:{emoji:"🎁",titulo:"Día 9",texto:"Sorpresa pendiente",foto:"",vale:""},
+  7:{
+    emoji:"🎟️",
+    titulo:"¡Rasca y gana!",
+    texto:`<style>@keyframes d7sale{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}@keyframes d7bal{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.15)}}.d7c{position:relative;display:block;flex:1 1 0;min-width:0;max-width:112px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:3px solid #c9962b;background:radial-gradient(circle,#fff8ec,#fff1cf);box-shadow:0 4px 10px rgba(90,14,30,.25);transition:opacity .3s}.d7c i{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;font-style:normal}.d7c canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}</style><span id="d7-juego" style="display:block"><span style="display:block;margin:6px 0 12px;font-weight:600;line-height:1.5">Elige una de las tres cartas y rasca hasta descubrir tu sorpresa 🎟️</span><span style="display:flex;gap:8px;justify-content:center"><span class="d7c"><i>🎁</i><canvas width="110" height="110"></canvas></span><span class="d7c"><i>🎄</i><canvas width="110" height="110"></canvas></span><span class="d7c"><i>⭐</i><canvas width="110" height="110"></canvas></span></span><span style="display:block;margin-top:10px;font-size:.85rem;opacity:.8">Solo puedes rascar una... elige bien 😏</span></span><span id="d7-premio" style="display:none;animation:d7sale .7s ease both"><span style="display:block;margin:8px 0 2px;padding:16px 12px 14px;border:3px solid #c9962b;border-radius:16px;background:linear-gradient(135deg,#fff8ec,#fff1cf);box-shadow:0 0 0 5px #a3223d,0 8px 16px rgba(90,14,30,.3)"><span style="display:block;font-size:1.1rem;letter-spacing:.45em">🎟️✨🎟️</span><span style="display:block;margin-top:6px;font:700 .7rem Nunito,sans-serif;letter-spacing:.3em;color:#c9962b">✦ CHEQUE GANADOR ✦</span><span style="display:block;margin:8px 0 4px;font:400 2.6rem/1.05 var(--cur);color:#a3223d;text-shadow:0 1px 0 #f4d06f">¡Has ganado!</span><span style="display:block;margin-top:8px;font-weight:700;line-height:1.6;color:#4a1620">Puede que me arrepienta pero... acabas de ganar un día entero en el que tengo que decir a todo que <b style="color:#a3223d">SÍ</b> <span style="display:inline-block;animation:d7bal 1s ease-in-out infinite">😭</span></span><span style="display:block;margin-top:12px;padding-top:10px;border-top:2px dashed #c9962b;font-weight:700;font-size:.92rem;color:#4a1620">Guárdalo para canjearlo el día que tú prefieras y ten piedaddd <span style="display:inline-block;animation:d7bal 1s ease-in-out infinite">😠</span></span><span style="display:block;margin-top:8px;font-size:1rem;letter-spacing:.3em">🎁💖🎁</span></span></span><img src="x" alt="" style="display:none" onerror="var z=document.getElementById('d7-juego'),cs=z.querySelectorAll('canvas'),done=false,lock=-1;
+function ganar(c){
+if(done)return;
+done=true;
+c.style.transition='opacity .5s';
+c.style.opacity='0';
+try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
+try{window.confetti&&window.confetti({particleCount:90,spread:100,origin:{y:.45},shapes:['star'],scalar:1.2,colors:['#ffd24a','#f4d06f','#ffffff','#c9962b']})}catch(e){}
+setTimeout(function(){z.style.display='none';document.getElementById('d7-premio').style.display='block'},1300)
+}
+cs.forEach(function(c,i){
+var x=c.getContext('2d'),w=c.width,h=c.height,down=false,tick=0;
+var g=x.createLinearGradient(0,0,w,h);
+g.addColorStop(0,'#e8c35a');g.addColorStop(.5,'#fff1b8');g.addColorStop(1,'#c9962b');
+x.fillStyle=g;x.fillRect(0,0,w,h);
+x.fillStyle='rgba(120,70,0,.6)';
+x.font='700 16px Nunito,sans-serif';
+x.textAlign='center';x.textBaseline='middle';
+x.fillText('RASCA',w/2,h/2-11);
+x.fillText('AQUÍ',w/2,h/2+11);
+function raya(e){
+var r=c.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,py=(e.clientY-r.top)*h/r.height;
+x.globalCompositeOperation='destination-out';
+x.beginPath();x.arc(px,py,16,0,6.3);x.fill()
+}
+function pct(){
+var d=x.getImageData(0,0,w,h).data,n=0,t=0;
+for(var k=3;k<d.length;k+=16){t++;if(d[k]<10)n++}
+return n/t
+}
+function check(){if(!done&&pct()>.45)ganar(c)}
+c.addEventListener('pointerdown',function(e){
+if(done||(lock>-1&&lock!==i))return;
+if(lock<0){lock=i;cs.forEach(function(o,j){if(j!==i)o.parentNode.style.opacity='.35'})}
+down=true;
+try{c.setPointerCapture(e.pointerId)}catch(err){}
+raya(e)
+});
+c.addEventListener('pointermove',function(e){
+if(!down||done)return;
+raya(e);tick++;
+if(tick%5===0)check()
+});
+c.addEventListener('pointerup',function(){down=false;check()});
+c.addEventListener('pointercancel',function(){down=false})
+});
+this.remove()">`,
+    foto:"",
+    vale:""
+  },
+
+  8:{
+    emoji:"🎤",
+    titulo:"¡Hoy hay Talent Show!",
+    texto:"Sube al escenario, Paula. El jurado ya está en su sitio... 🎬",
+    foto:"",
+    vale:"",
+    pin:"1492",
+    pista:"¿En qué año se descubrió América?",
+    talent:{
+      preguntas:[
+        {nivel:"FÁCIL", estrellas:1, emoji:"🎨", p:"¿Cuál es mi color favorito?", o:["Negro","Verde","Rojo"], c:1},
+        {nivel:"MEDIO", estrellas:2, emoji:"🍴", p:"¿Cuál es mi comida favorita?", o:["Sopa","Hamburguesa","Patatas"], c:1},
+        {nivel:"DIFÍCIL", estrellas:3, emoji:"🦇", p:"¿Cuál es mi jugador favorito del Albacete?", o:["Higinio","Vallejo","Víctor Valverde (V.V. Da Silva)"], c:2}
+      ],
+      perfecto:"Muy bien hecho, así me gusta jeje",
+      fallo:"Lo peor de la traición..."
+    }
+  },
+  9:{
+    emoji:"🌠",
+    titulo:"Une las estrellas",
+    texto:"Esta noche el cielo guarda un secreto, Paula. Entre tantas estrellas, solo una late cada vez. Tócalas en orden, de la 1 a la 10, y descubre qué número esconde la constelación ✨",
+    foto:"",
+    vale:"",
+    constelacion:{
+      digito:"5",
+      puntos:[[205,50],[100,50],[92,140],[138,124],[192,130],[222,175],[212,225],[172,258],[120,262],[80,240]]
+    }
+  },
   10:{emoji:"🎁",titulo:"Día 10",texto:"Sorpresa pendiente",foto:"",vale:""},
   11:{emoji:"🎁",titulo:"Día 11",texto:"Sorpresa pendiente",foto:"",vale:""},
 
@@ -294,7 +503,9 @@ const contenidoPuertas = {
     titulo:"¡Feliz Navidad, mi amor!",
     texto:"Has llegado a la última puerta. Eres el mejor regalo que me ha dado la vida. Te quiero hoy, mañana y todos los días del año. ❤️",
     foto:"",
-    vale:"Vale por tu regalo final: ¡ábrelo en persona! 🎁"
+    vale:"Vale por tu regalo final: ¡ábrelo en persona! 🎁",
+    pin:"3752",
+    pista:"¡Es el momento de ordenar y usar los dígitos! <span class=\"pista-feliz\">😄</span>"
   }
 };
 
@@ -466,136 +677,935 @@ function quiz(q, el) {
 // ==========================================
 
 function grinch(g, el) {
-  const total = g.vidaMax || 8;
-  let impactos = 0;
-  let bloqueado = false;
-  let terminado = false;
+  const TOTAL = g.golpes || 10;
+  const VIDAS = g.vidas || 3;
 
-  const frases = [
-    "¡A por él! Papá Noel te cubre desde el trineo.",
-    "¡Bien apuntado! El Grinch está perdiendo el calendario.",
-    "¡Sigue así! ¡Ya queda menos para recuperar la Navidad!",
-    "¡El Grinch está acorralado! ¡Un último esfuerzo!"
+  const HOYOS = [
+    {x:40, b:8,  s:1},
+    {x:70, b:8,  s:1},
+    {x:55, b:68, s:.8},
+    {x:88, b:62, s:.8}
   ];
 
+  const FRASES = [
+    "¡Buen tiro!",
+    "¡Directo!",
+    "¡Toma bola de nieve!",
+    "¡Así se hace!",
+    "¡Justo en la nariz!"
+  ];
+
+  const SANTA = `<svg class="gr-santa-svg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="grAbrigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea4a50"/><stop offset="1" stop-color="#a21c26"/></linearGradient></defs>
+<ellipse cx="50" cy="136" rx="34" ry="5" fill="rgba(0,0,0,.28)"/>
+<rect x="27" y="118" width="20" height="18" rx="7" fill="#2b1a12"/>
+<rect x="53" y="118" width="20" height="18" rx="7" fill="#2b1a12"/>
+<rect x="29" y="98" width="16" height="26" rx="4" fill="#b3202a"/>
+<rect x="55" y="98" width="16" height="26" rx="4" fill="#b3202a"/>
+<path d="M26 64 C14 72 14 90 20 100" stroke="#b3202a" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="20" cy="102" r="7" fill="#fff"/>
+<path d="M20 112 C16 74 28 54 50 54 C72 54 84 74 80 112 Z" fill="url(#grAbrigo)"/>
+<rect x="18" y="104" width="64" height="11" rx="5.5" fill="#fff"/>
+<rect x="44" y="58" width="12" height="48" rx="6" fill="#fff"/>
+<rect x="21" y="84" width="58" height="10" fill="#1f1a1a"/>
+<rect x="43" y="82" width="14" height="14" rx="2.5" fill="#f4c542" stroke="#c9962b" stroke-width="1.5"/>
+<rect x="47.5" y="86.5" width="5" height="5" rx="1" fill="#1f1a1a"/>
+<circle cx="50" cy="38" r="17" fill="#ffd9b8"/>
+<circle cx="40" cy="43" r="3.6" fill="#ff9a8a" opacity=".55"/>
+<circle cx="60" cy="43" r="3.6" fill="#ff9a8a" opacity=".55"/>
+<path d="M33 40 C29 64 42 76 50 76 C58 76 71 64 67 40 C62 48 56 50 50 48 C44 50 38 48 33 40Z" fill="#fff"/>
+<path d="M37 45 C41 40 47 43 50 46 C53 43 59 40 63 45 C59 52 53 50 50 48 C47 50 41 52 37 45Z" fill="#fff" stroke="#dbe7f0" stroke-width="1"/>
+<circle cx="50" cy="42" r="3.8" fill="#ff8f7f"/>
+<circle cx="43.5" cy="37" r="2.4" fill="#2a1d18"/><circle cx="56.5" cy="37" r="2.4" fill="#2a1d18"/>
+<circle cx="44.3" cy="36.2" r=".8" fill="#fff"/><circle cx="57.3" cy="36.2" r=".8" fill="#fff"/>
+<path d="M45 55 Q50 59 55 55" stroke="#b3202a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M33 22 C32 6 46 1 58 4 C74 8 80 22 79 36 C72 27 66 24 62 22 Z" fill="url(#grAbrigo)"/>
+<rect x="31" y="19" width="38" height="11" rx="5.5" fill="#fff"/>
+<circle cx="79" cy="38" r="6.5" fill="#fff"/>
+<g class="gr-brazo"><path d="M74 66 C88 64 94 54 95 44" stroke="#b3202a" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="95" cy="41" r="7" fill="#fff"/></g>
+</svg>`;
+  const GRINCH = `<svg class="gr-grinch-svg" viewBox="0 -12 100 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="grPelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be05a"/><stop offset="1" stop-color="#4f9a30"/></linearGradient></defs>
+<path d="M16 120 C10 86 24 62 50 60 C76 62 90 86 84 120 Z" fill="url(#grPelo)"/>
+<path d="M18 70 C8 78 6 92 12 100" stroke="#6bb843" stroke-width="11" stroke-linecap="round" fill="none"/>
+<rect x="3" y="82" width="30" height="30" rx="3" fill="#fff8ec" stroke="#c9962b" stroke-width="2" transform="rotate(-8 15 97)"/>
+<rect x="3" y="82" width="30" height="9" rx="3" fill="#a3223d" transform="rotate(-8 15 97)"/>
+<text x="15" y="106" font-family="Nunito,sans-serif" font-size="12" font-weight="900" fill="#a3223d" text-anchor="middle" transform="rotate(-8 15 97)">25</text>
+<circle cx="12" cy="102" r="6" fill="#6bb843"/>
+<path d="M82 70 C92 78 94 92 88 100" stroke="#6bb843" stroke-width="11" stroke-linecap="round" fill="none"/>
+<circle cx="88" cy="102" r="6" fill="#6bb843"/>
+<ellipse cx="50" cy="42" rx="31" ry="28" fill="url(#grPelo)"/>
+<path d="M22 44 L14 40 L21 36 L13 31 L22 29 Z" fill="#6bb843"/>
+<path d="M78 44 L86 40 L79 36 L87 31 L78 29 Z" fill="#6bb843"/>
+<ellipse cx="36" cy="40" rx="9.5" ry="7.5" fill="#f7e46b" stroke="#2f6b1e" stroke-width="1.6"/>
+<ellipse cx="64" cy="40" rx="9.5" ry="7.5" fill="#f7e46b" stroke="#2f6b1e" stroke-width="1.6"/>
+<ellipse cx="33.5" cy="40" rx="2.4" ry="5.4" fill="#1b1b1b"/>
+<ellipse cx="61.5" cy="40" rx="2.4" ry="5.4" fill="#1b1b1b"/>
+<path d="M23 31 L46 38" stroke="#2f6b1e" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M77 31 L54 38" stroke="#2f6b1e" stroke-width="5.5" stroke-linecap="round"/>
+<ellipse cx="50" cy="49" rx="4.5" ry="3.2" fill="#3f8a28"/>
+<path d="M28 56 Q50 78 74 54 Q50 68 28 56Z" fill="#5c1717" stroke="#2b1a14" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M33 59 L37 64 L41 61 L46 66 L50 62 L55 66 L60 61 L65 63 L69 58 Q50 66 33 59Z" fill="#fff"/>
+<path d="M24 26 C24 4 52 -6 70 2 C86 10 90 28 88 42 C80 30 68 22 24 26Z" fill="#c0272d"/>
+<path d="M18 26 Q50 12 82 28 Q80 38 70 34 Q50 25 28 36 Q18 36 18 26Z" fill="#fff"/>
+<circle cx="88" cy="44" r="8" fill="#fff"/>
+</svg>`;
+
+  const estrellasFondo = [
+    [20,20,1.2],[60,40,1],[95,15,1.4],[140,32,1],[180,12,1.2],[215,38,1],[250,18,1.4],
+    [310,30,1.2],[330,70,1],[40,80,1],[120,70,1],[200,75,1.2],[300,95,1],[70,110,1],[160,100,1]
+  ].map(([x, y, r], j) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(j * .37).toFixed(2)}s"></circle>`
+  ).join("");
+
+  const pino = (x, y, e) => `
+    <g transform="translate(${x} ${y}) scale(${e})">
+      <rect x="-3" y="0" width="6" height="9" fill="#4a2e1d"></rect>
+      <polygon points="0,-76 -24,-34 24,-34" fill="#1d5440"></polygon>
+      <polygon points="0,-58 -30,-8 30,-8" fill="#1d5440"></polygon>
+      <polygon points="0,-36 -36,6 36,6" fill="#17463a"></polygon>
+      <polygon points="0,-76 -7,-64 7,-64" fill="#fff"></polygon>
+      <polygon points="0,-58 -9,-44 9,-44" fill="#fff"></polygon>
+      <polygon points="0,-36 -11,-20 11,-20" fill="#fff"></polygon>
+    </g>`;
+
   el.innerHTML = `
-    <div class="grinch-game">
-      <span class="grinch-kicker">🎄 MISIÓN NAVIDEÑA</span>
-      <h3 class="grinch-titulo">¡Recupera el calendario!</h3>
-      <p class="grinch-instruccion">El Grinch ha robado el calendario. Tócalo para que Papá Noel le lance bolas de nieve. ¡Necesitas ${total} impactos para recuperarlo!</p>
+    <div class="gr">
+      <div class="gr-escena">
+        <svg class="gr-fondo" viewBox="0 0 340 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="grCielo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#070d27"></stop>
+              <stop offset=".55" stop-color="#193463"></stop>
+              <stop offset="1" stop-color="#3f74a8"></stop>
+            </linearGradient>
+            <linearGradient id="grSuelo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4f9fd"></stop>
+              <stop offset="1" stop-color="#a9c6e0"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="290" fill="url(#grCielo)"></rect>
+          <g class="gr-estr" fill="#fff">${estrellasFondo}</g>
+          <circle cx="282" cy="62" r="38" fill="#fff6c9" opacity=".12"></circle>
+          <circle cx="282" cy="62" r="22" fill="#fff6d0"></circle>
+          <circle cx="274" cy="55" r="4.5" fill="#eadca0" opacity=".7"></circle>
+          <circle cx="291" cy="70" r="3.2" fill="#eadca0" opacity=".7"></circle>
+          <path d="M0 176 Q50 142 105 168 T205 162 T340 150 L340 290 L0 290Z" fill="#7da2cc"></path>
+          <g>
+            <rect x="112" y="156" width="36" height="28" fill="#2a3b66"></rect>
+            <polygon points="107,157 130,138 153,157" fill="#e9f2fb"></polygon>
+            <rect x="139" y="140" width="7" height="12" fill="#2a3b66"></rect>
+            <rect x="118" y="164" width="9" height="9" fill="#ffd96a"></rect>
+            <rect x="133" y="164" width="9" height="9" fill="#ffd96a"></rect>
+            <rect x="214" y="150" width="42" height="34" fill="#2a3b66"></rect>
+            <polygon points="208,151 235,128 262,151" fill="#e9f2fb"></polygon>
+            <rect x="224" y="160" width="9" height="9" fill="#ffd96a"></rect>
+            <rect x="240" y="160" width="9" height="9" fill="#ffd96a"></rect>
+          </g>
+          <path d="M0 204 Q80 184 170 198 T340 188 L340 290 L0 290Z" fill="url(#grSuelo)"></path>
+          ${pino(22, 206, .95)}
+          ${pino(322, 200, .8)}
+        </svg>
 
-      <div class="grinch-hud">
-        <span class="grinch-etiqueta">ENERGÍA DEL GRINCH</span>
-        <span class="grinch-contador">0 / ${total} IMPACTOS</span>
-      </div>
-      <div class="grinch-barra"><div class="grinch-progreso"></div></div>
+        <div class="gr-nieve"></div>
 
-      <div class="grinch-arena" aria-label="Escena nevada. Toca al Grinch verde para lanzarle bolas de nieve.">
-        <span class="grinch-copito c1">❄</span>
-        <span class="grinch-copito c2">✧</span>
-        <span class="grinch-copito c3">❄</span>
-
-        <div class="grinch-calendario">📅<small>¡ROBADO!</small></div>
-
-        <div class="grinch-papa">
-          <span class="grinch-papa-emoji">🎅</span>
-          <small>PAPÁ NOEL</small>
+        <div class="gr-hud">
+          <span class="gr-vidas" aria-label="Vidas">${"<i>❤️</i>".repeat(VIDAS)}</span>
+          <span class="gr-barra"><i class="gr-prog"></i></span>
+          <span class="gr-cuenta">0/${TOTAL}</span>
         </div>
 
-        <button class="grinch-target" type="button" aria-label="Lanzar una bola de nieve al Grinch">
-          <span class="grinch-dialogo">¡No me atraparás!</span>
-          <span class="grinch-personaje">
-            <span class="grinch-cuerpo"></span>
-            <span class="grinch-pelo"></span>
-            <span class="grinch-cara">
-              <i class="grinch-ceja izq"></i>
-              <i class="grinch-ceja der"></i>
-              <i class="grinch-ojo izq"></i>
-              <i class="grinch-ojo der"></i>
-              <i class="grinch-nariz"></i>
-              <i class="grinch-sonrisa"></i>
-            </span>
-            <span class="grinch-gorro"></span>
-          </span>
-        </button>
-      </div>
+        <div class="gr-santa">${SANTA}</div>
 
-      <p class="grinch-estado" aria-live="polite">¡Toca al Grinch! Papá Noel está preparado con sus bolas de nieve. ❄️</p>
-      <p class="grinch-pista">Consejo: ¡no dejes que se escape con el calendario!</p>
+        ${HOYOS.map((h, j) => `
+          <div class="gr-hoyo" data-h="${j}" style="left:${h.x}%;bottom:${h.b}px;--s:${h.s};z-index:${h.b > 40 ? 2 : 3}">
+            <div class="gr-hueco"></div>
+            <div class="gr-monton"></div>
+          </div>
+        `).join("")}
+
+        <div class="gr-velo on"></div>
+      </div>
+      <div class="gr-estado" aria-live="polite"></div>
     </div>
   `;
 
-  const arena = el.querySelector(".grinch-arena");
-  const enemigo = el.querySelector(".grinch-target");
-  const barra = el.querySelector(".grinch-progreso");
-  const contador = el.querySelector(".grinch-contador");
-  const estado = el.querySelector(".grinch-estado");
+  const escena = el.querySelector(".gr-escena");
+  const nieve = el.querySelector(".gr-nieve");
+  const santa = el.querySelector(".gr-santa");
+  const velo = el.querySelector(".gr-velo");
+  const estado = el.querySelector(".gr-estado");
+  const prog = el.querySelector(".gr-prog");
+  const cuenta = el.querySelector(".gr-cuenta");
+  const corazones = [...el.querySelectorAll(".gr-vidas i")];
+  const huecos = [...el.querySelectorAll(".gr-hueco")];
 
-  const moverGrinch = () => {
-    enemigo.style.left = (49 + Math.random() * 13) + "%";
-    enemigo.style.bottom = (10 + Math.random() * 18) + "px";
-  };
+  const grinchEl = document.createElement("div");
+  grinchEl.className = "gr-grinch";
+  grinchEl.innerHTML = `${GRINCH}<span class="gr-mareo">⭐⭐⭐</span><span class="gr-burla">¡Jaja!</span>`;
+  huecos[0].appendChild(grinchEl);
 
-  const lanzarBola = () => {
-    const bola = document.createElement("span");
-    bola.className = "grinch-proyectil";
-    bola.textContent = "❄️";
-    arena.appendChild(bola);
-    setTimeout(() => bola.remove(), 520);
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement("i");
+    const t = 2 + Math.random() * 3;
+    c.style.left = (Math.random() * 100) + "%";
+    c.style.width = c.style.height = (2 + Math.random() * 3) + "px";
+    c.style.animationDuration = (3.2 + Math.random() * 3) + "s";
+    c.style.animationDelay = (-Math.random() * 5) + "s";
+    c.style.setProperty("--dx", (Math.random() * 40 - 10) + "px");
+    nieve.appendChild(c);
+  }
+
+  let golpes = 0;
+  let vidas = VIDAS;
+  let activo = false;
+  let jugando = false;
+  let actual = -1;
+  let tVisible = null;
+  let tSig = null;
+  let audio = null;
+
+  const vivo = () => el.isConnected;
+  const vibrar = p => { if (navigator.vibrate) navigator.vibrate(p); };
+
+  const nota = (f, retraso, dur, onda) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const ini = audio.currentTime + retraso;
+      o.type = onda || "triangle";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, ini);
+      v.gain.exponentialRampToValueAtTime(.08, ini + .02);
+      v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+      o.connect(v);
+      v.connect(audio.destination);
+      o.start(ini);
+      o.stop(ini + dur + .05);
+    } catch (e) {}
   };
 
   const actualizar = () => {
-    barra.style.width = (impactos / total * 100) + "%";
-    contador.textContent = `${impactos} / ${total} IMPACTOS`;
+    const resta = 1 - golpes / TOTAL;
+    cuenta.textContent = `${golpes}/${TOTAL}`;
+    prog.style.width = (resta * 100) + "%";
+    prog.style.background = resta > .6
+      ? "linear-gradient(90deg,#8fe05a,#d8f26a)"
+      : resta > .3
+        ? "linear-gradient(90deg,#ffb457,#ffe08a)"
+        : "linear-gradient(90deg,#ff5f5f,#ff9a5f)";
   };
 
-  const golpear = () => {
-    if (bloqueado || terminado) return;
+  const pintarVidas = () => {
+    corazones.forEach((c, i) => c.classList.toggle("perdida", i >= vidas));
+  };
 
-    bloqueado = true;
-    impactos = Math.min(total, impactos + 1);
+  const hundir = () => {
+    grinchEl.classList.remove("arriba", "golpe", "mareado", "burla");
+  };
 
-    lanzarBola();
-    enemigo.classList.remove("golpe");
-    void enemigo.offsetWidth;
-    enemigo.classList.add("golpe");
-    actualizar();
+  const mostrar = html => {
+    velo.innerHTML = html;
+    velo.classList.add("on");
+  };
 
-    if (navigator.vibrate) navigator.vibrate(35);
+  const pop = () => {
+    if (!vivo() || !jugando) return;
 
-    if (impactos >= total) {
-      terminado = true;
-      enemigo.classList.add("derrotado");
-      estado.textContent = "¡El Grinch ha soltado el calendario! 🎁";
-      fiesta();
+    let h;
+    do { h = Math.floor(Math.random() * HOYOS.length); } while (h === actual);
+    actual = h;
 
-      setTimeout(() => {
-        el.innerHTML = `
-          <div class="grinch-final">
-            <div class="grinch-final-icon">🎅🎄</div>
-            <h3>¡Navidad salvada!</h3>
-            <p>${g.mensajeFinal}</p>
-            <div class="vale">📅 Calendario recuperado · Misión completada</div>
-          </div>
-        `;
-      }, 700);
+    hundir();
+    huecos[h].appendChild(grinchEl);
+    void grinchEl.offsetWidth;
+    grinchEl.classList.add("arriba");
+    activo = true;
+
+    tVisible = setTimeout(escapar, Math.max(1050, 1500 - golpes * (450 / Math.max(1, TOTAL - 1))));
+  };
+
+  const escapar = () => {
+    if (!vivo() || !activo || !jugando) return;
+
+    activo = false;
+    grinchEl.classList.add("burla");
+    vidas--;
+    pintarVidas();
+    estado.textContent = "¡Se escapó! 😈";
+    nota(180, 0, .3, "sawtooth");
+    vibrar(120);
+
+    if (vidas <= 0) {
+      jugando = false;
+      tSig = setTimeout(perder, 800);
       return;
     }
 
-    const indiceFrase = Math.min(
-      frases.length - 1,
-      Math.floor((impactos / total) * frases.length)
-    );
-    estado.textContent = frases[indiceFrase];
-
-    setTimeout(() => {
-      enemigo.classList.remove("golpe");
-      moverGrinch();
-      bloqueado = false;
-    }, 280);
+    tSig = setTimeout(() => {
+      hundir();
+      tSig = setTimeout(pop, 350);
+    }, 550);
   };
 
-  enemigo.addEventListener("click", golpear);
+  const lanzar = cb => {
+    santa.classList.remove("lanza");
+    void santa.offsetWidth;
+    santa.classList.add("lanza");
+
+    const er = escena.getBoundingClientRect();
+    const sr = santa.getBoundingClientRect();
+    const gr = grinchEl.getBoundingClientRect();
+    const x0 = sr.left - er.left + sr.width * .93;
+    const y0 = sr.top - er.top + sr.height * .3;
+    const x1 = gr.left - er.left + gr.width * .5;
+    const y1 = gr.top - er.top + gr.height * .38;
+    const mx = (x0 + x1) / 2;
+    const my = Math.min(y0, y1) - 34;
+
+    const bola = document.createElement("span");
+    bola.className = "gr-bola";
+    escena.appendChild(bola);
+
+    if (!bola.animate) {
+      bola.remove();
+      cb(x1, y1);
+      return;
+    }
+
+    bola.animate([
+      {transform:`translate(${x0 - 7}px,${y0 - 7}px) scale(.7)`},
+      {transform:`translate(${mx - 7}px,${my - 7}px) scale(1)`, offset:.5},
+      {transform:`translate(${x1 - 7}px,${y1 - 7}px) scale(.9)`}
+    ], {duration:300, easing:"ease-in", fill:"forwards"}).onfinish = () => {
+      bola.remove();
+      cb(x1, y1);
+    };
+  };
+
+  const impacto = (x, y) => {
+    if (!vivo()) return;
+
+    grinchEl.classList.add("golpe", "mareado");
+
+    for (let i = 0; i < 9; i++) {
+      const p = document.createElement("span");
+      const a = Math.PI * 2 * i / 9;
+      const d = 26 + Math.random() * 16;
+      p.className = "gr-chispa";
+      escena.appendChild(p);
+
+      if (p.animate) {
+        p.animate([
+          {transform:`translate(${x - 3}px,${y - 3}px) scale(1)`, opacity:1},
+          {transform:`translate(${x - 3 + Math.cos(a) * d}px,${y - 3 + Math.sin(a) * d}px) scale(.2)`, opacity:0}
+        ], {duration:480, easing:"ease-out"}).onfinish = () => p.remove();
+      } else {
+        p.remove();
+      }
+    }
+  };
+
+  const golpear = () => {
+    if (!vivo() || !activo || !jugando) return;
+
+    activo = false;
+    clearTimeout(tVisible);
+    golpes++;
+    actualizar();
+
+    nota(660, 0, .15);
+    nota(990, .07, .2);
+    vibrar(25);
+
+    estado.textContent =
+      golpes >= TOTAL ? "¡Lo tienes! 🎉" :
+      golpes === Math.ceil(TOTAL / 2) ? "¡Cada vez más rápido! ⚡" :
+      golpes === TOTAL - 1 ? "¡Uno más!" :
+      FRASES[Math.floor(Math.random() * FRASES.length)];
+
+    lanzar((x, y) => {
+      impacto(x, y);
+
+      if (golpes >= TOTAL) {
+        jugando = false;
+        tSig = setTimeout(ganar, 800);
+        return;
+      }
+
+      tSig = setTimeout(() => {
+        hundir();
+        tSig = setTimeout(pop, 280 + Math.random() * 320);
+      }, 520);
+    });
+  };
+
+  const ganar = () => {
+    if (!vivo()) return;
+
+    hundir();
+    estado.textContent = "";
+
+    mostrar(`
+      <div class="gr-icono">📅</div>
+      <div class="gr-titulo">¡Navidad salvada!</div>
+      <div class="gr-sub">${g.mensajeFinal}</div>
+      <div class="gr-pill">✔ Misión completada</div>
+    `);
+
+    [523,659,784,1047,1319].forEach((f, q) => nota(f, q * .12, .5));
+    vibrar([60,40,60,40,120]);
+
+    if (window.confetti) {
+      confetti({
+        particleCount:90,
+        spread:100,
+        origin:{y:.45},
+        shapes:["star"],
+        scalar:1.2,
+        colors:["#ffd24a","#f4d06f","#ffffff","#c9962b"]
+      });
+    }
+
+    setTimeout(() => {
+      try { audio && audio.close(); } catch (e) {}
+      audio = null;
+    }, 2500);
+  };
+
+  const perder = () => {
+    if (!vivo()) return;
+
+    hundir();
+    estado.textContent = "";
+
+    mostrar(`
+      <div class="gr-icono">😈</div>
+      <div class="gr-titulo">¡Se escapó!</div>
+      <div class="gr-sub">El Grinch huyó con tu calendario.</div>
+      <button class="gr-boton" type="button" data-accion="jugar">Reintentar</button>
+    `);
+  };
+
+  const iniciar = () => {
+    clearTimeout(tVisible);
+    clearTimeout(tSig);
+
+    golpes = 0;
+    vidas = VIDAS;
+    actual = -1;
+    activo = false;
+    jugando = true;
+
+    hundir();
+    actualizar();
+    pintarVidas();
+    velo.classList.remove("on");
+    estado.textContent = "¡Tócalo antes de que se esconda!";
+
+    if (!audio) {
+      try {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+      } catch (e) {
+        audio = null;
+      }
+    }
+
+    tSig = setTimeout(pop, 700);
+  };
+
+  velo.onclick = e => {
+    if (e.target.closest("[data-accion]")) iniciar();
+  };
+
+  grinchEl.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    golpear();
+  });
+
+  mostrar(`
+    <div class="gr-icono">🎅</div>
+    <div class="gr-titulo">¡Atrapa al Grinch!</div>
+    <div class="gr-sub">Tócalo antes de que se esconda.</div>
+    <div class="gr-regla">${TOTAL} IMPACTOS · ${VIDAS} VIDAS</div>
+    <button class="gr-boton" type="button" data-accion="jugar">¡Jugar!</button>
+  `);
+
+  actualizar();
+}
+
+
+// ==========================================
+// TALENT SHOW — PUERTA 8
+// ==========================================
+
+function talent(t, el) {
+  const n = t.preguntas.length;
+  const CARAS_OK = ["🤩","😍","🥳"];
+  const CARAS_MAL = ["😬","😱","🙈"];
+  const CARAS_ESPERA = ["😎","🧐","🤓"];
+  const MELODIAS = {
+    inicio:[[392,0],[523,.12],[659,.24],[784,.36],[1047,.5]],
+    ok:[[659,0],[880,.1],[1175,.2]],
+    mal:[[196,0],[147,.2]],
+    tic:[[880,0]]
+  };
+
+  let i = 0;
+  let aciertos = 0;
+  let bloqueado = false;
+  let audio = null;
+
+  el.innerHTML = `
+    <div class="ts">
+      <div class="ts-luces"></div>
+      <span class="ts-foco ts-f1"></span>
+      <span class="ts-foco ts-f2"></span>
+      <div class="ts-escena" aria-live="polite"></div>
+      <div class="ts-tel izq"></div>
+      <div class="ts-tel der"></div>
+      <div class="ts-intro">
+        <div class="ts-micro">🎤</div>
+        <div class="ts-show">TALENT SHOW</div>
+        <div class="ts-lema">¿Cuánto me conoces?</div>
+        <div class="ts-reglas">${n} preguntas · ${n} niveles · 1 jurado muy exigente 😏</div>
+        <button class="ts-start" type="button">¡Que empiece el show!</button>
+      </div>
+      <div class="ts-veredicto"></div>
+    </div>
+  `;
+
+  const ts = el.querySelector(".ts");
+  const escena = el.querySelector(".ts-escena");
+  const veredicto = el.querySelector(".ts-veredicto");
+
+  const vivo = () => el.isConnected;
+  const cara = lista => lista.map(c => `<span>${c}</span>`).join("");
+
+  const sonido = tipo => {
+    try {
+      if (!audio) return;
+      const tipoOnda = tipo === "mal" ? "sawtooth" : "triangle";
+      MELODIAS[tipo].forEach(([f, retraso]) => {
+        const o = audio.createOscillator();
+        const v = audio.createGain();
+        const ini = audio.currentTime + retraso;
+        o.type = tipoOnda;
+        o.frequency.value = f;
+        v.gain.setValueAtTime(.0001, ini);
+        v.gain.exponentialRampToValueAtTime(.08, ini + .02);
+        v.gain.exponentialRampToValueAtTime(.0001, ini + .35);
+        o.connect(v);
+        v.connect(audio.destination);
+        o.start(ini);
+        o.stop(ini + .4);
+      });
+    } catch (e) {}
+  };
+
+  const cerrarAudio = () => {
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  const pregunta = () => {
+    const p = t.preguntas[i];
+
+    bloqueado = false;
+    ts.classList.remove("tiembla");
+    veredicto.innerHTML = "";
+
+    escena.innerHTML = `
+      <div class="ts-ronda">
+        <span class="ts-nivel n${p.estrellas}">NIVEL ${p.nivel} ${"⭐".repeat(p.estrellas)}</span>
+        <span class="ts-num">PREGUNTA ${i + 1} DE ${n}</span>
+      </div>
+      <div class="ts-q">
+        <span class="ts-qemoji">${p.emoji}</span>
+        <div class="ts-qtexto">${p.p}</div>
+      </div>
+      <div class="ts-opts">
+        ${p.o.map((o, k) => `
+          <button class="ts-opt" type="button" data-k="${k}" style="--d:${k * .12}s">
+            <b>${"ABC"[k]}</b><span>${o}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="ts-jurado">${cara(CARAS_ESPERA)}</div>
+      <div class="ts-texto">El jurado espera tu respuesta...</div>
+    `;
+
+    escena.querySelectorAll(".ts-opt").forEach(b => {
+      b.onclick = () => responder(+b.dataset.k, b);
+    });
+  };
+
+  const responder = (k, b) => {
+    if (bloqueado) return;
+    bloqueado = true;
+
+    const p = t.preguntas[i];
+    const ok = k === p.c;
+    const botones = [...escena.querySelectorAll(".ts-opt")];
+    const jurado = escena.querySelector(".ts-jurado");
+    const texto = escena.querySelector(".ts-texto");
+
+    botones.forEach(x => { x.disabled = true; });
+    b.classList.add("elegida");
+    texto.textContent = "Y el jurado dice... 🥁";
+
+    if (ok) aciertos++;
+
+    setTimeout(() => {
+      if (!vivo()) return;
+
+      b.classList.remove("elegida");
+      botones[p.c].classList.add("correcta");
+      if (!ok) b.classList.add("fallo");
+
+      jurado.classList.add(ok ? "ole" : "uy");
+      jurado.innerHTML = cara(ok ? CARAS_OK : CARAS_MAL);
+      texto.textContent = ok ? "¡CORRECTOOO! 🌟" : "¡Uy! Esa no era... 😬";
+
+      veredicto.innerHTML = ok
+        ? `<div class="ts-buzz ok"><span class="ts-buzz-i">🌟</span><span class="ts-buzz-t">¡CORRECTOOO!</span></div>`
+        : `<div class="ts-buzz mal"><span class="ts-buzz-i">❌</span><span class="ts-buzz-t">¡BZZZZZ!</span></div>`;
+
+      if (!ok) ts.classList.add("tiembla");
+
+      sonido(ok ? "ok" : "mal");
+
+      if (ok && window.confetti) {
+        confetti({
+          particleCount:70,
+          spread:75,
+          origin:{y:.55},
+          colors:["#ffd24a","#f4d06f","#c9962b","#ffffff"]
+        });
+      }
+
+      if (navigator.vibrate) navigator.vibrate(ok ? [40,30,40] : 180);
+
+      setTimeout(() => {
+        if (!vivo()) return;
+        i++;
+        if (i < n) pregunta();
+        else final();
+      }, 2500);
+    }, 1200);
+  };
+
+  const final = () => {
+    const perfecto = aciertos === n;
+
+    veredicto.innerHTML = "";
+    ts.classList.remove("tiembla");
+
+    escena.innerHTML = `
+      <div class="ts-fin">
+        <div class="ts-trofeo">${perfecto ? "🏆" : "🎭"}</div>
+        <div class="ts-fin-t">RESULTADO FINAL</div>
+        <div class="ts-marcador"><span class="ts-cifra">0</span><span class="ts-sobre">/${n}</span></div>
+        <div class="ts-estrellas">
+          ${Array.from({length:n}, () => `<span class="ts-est">☆</span>`).join("")}
+        </div>
+        <div class="ts-resultado"></div>
+      </div>
+    `;
+
+    const cifra = escena.querySelector(".ts-cifra");
+    const estrellas = [...escena.querySelectorAll(".ts-est")];
+    const resultado = escena.querySelector(".ts-resultado");
+    let k = 0;
+
+    const muestra = () => {
+      if (!vivo()) return;
+
+      resultado.innerHTML = perfecto
+        ? `<div class="ts-msg oro">${t.perfecto}<span class="ts-corazon">💖</span></div>`
+        : `<div class="ts-msg duelo">${t.fallo}<span class="ts-roto">💔</span></div>`;
+
+      if (perfecto) {
+        sonido("inicio");
+        fiesta();
+
+        if (window.confetti) {
+          confetti({
+            particleCount:90,
+            spread:100,
+            origin:{y:.45},
+            shapes:["star"],
+            scalar:1.2,
+            colors:["#ffd24a","#f4d06f","#ffffff","#c9962b"]
+          });
+        }
+      } else if (navigator.vibrate) {
+        navigator.vibrate([80,60,160]);
+      }
+
+      setTimeout(cerrarAudio, 2000);
+    };
+
+    const paso = () => {
+      if (!vivo()) return;
+
+      if (k < aciertos) {
+        k++;
+        cifra.textContent = k;
+        cifra.classList.remove("pop");
+        void cifra.offsetWidth;
+        cifra.classList.add("pop");
+        estrellas[k - 1].textContent = "★";
+        estrellas[k - 1].classList.add("on");
+        sonido("tic");
+        if (navigator.vibrate) navigator.vibrate(30);
+        setTimeout(paso, 650);
+      } else {
+        setTimeout(muestra, 600);
+      }
+    };
+
+    setTimeout(paso, 800);
+  };
+
+  el.querySelector(".ts-start").onclick = () => {
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+    } catch (e) {
+      audio = null;
+    }
+
+    sonido("inicio");
+    ts.classList.add("abierto");
+  };
+
+  pregunta();
+}
+
+
+// ==========================================
+// UNE LAS ESTRELLAS — PUERTA 9
+// ==========================================
+
+function constelacion(c, el) {
+  const P = c.puntos;
+  const n = P.length;
+  const NS = "http://www.w3.org/2000/svg";
+  const NOTAS = [523,587,659,784,880,988,1047,1175,1319,1568,1760,1976];
+  const NUM_FALSAS = c.falsas || 26;
+
+  let k = 0;
+  let terminado = false;
+  let audio = null;
+
+  const estrella = (cx, cy, R, r) =>
+    Array.from({length:10}, (_, j) => {
+      const a = -Math.PI / 2 + j * Math.PI / 5;
+      const d = j % 2 ? r : R;
+      return (cx + d * Math.cos(a)).toFixed(1) + "," + (cy + d * Math.sin(a)).toFixed(1);
+    }).join(" ");
+
+  const distSegmento = (px, py, [x1, y1], [x2, y2]) => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  };
+
+  // Estrellas falsas: iguales a las reales, lejos de ellas y del trazo del dibujo.
+  const falsas = [];
+
+  for (let intento = 0; falsas.length < NUM_FALSAS && intento < 4000; intento++) {
+    const x = 18 + Math.random() * 264;
+    const y = 18 + Math.random() * 270;
+
+    const libre =
+      P.every(([px, py]) => Math.hypot(px - x, py - y) > 26) &&
+      P.every((p, j) => j === 0 || distSegmento(x, y, P[j - 1], p) > 16) &&
+      falsas.every(([fx, fy]) => Math.hypot(fx - x, fy - y) > 24);
+
+    if (libre) falsas.push([x, y]);
+  }
+
+  const retraso = () => (-Math.random() * 3).toFixed(2) + "s";
+
+  const fondo = Array.from({length:36}, () =>
+    `<circle cx="${(Math.random() * 300).toFixed(0)}" cy="${(Math.random() * 300).toFixed(0)}" r="${(.6 + Math.random() * 1.2).toFixed(1)}" style="animation-delay:${(Math.random() * 3).toFixed(1)}s"></circle>`
+  ).join("");
+
+  const htmlFalsas = falsas.map(([x, y]) => `
+    <g class="es-st es-falsa" data-j="-1" style="--d:${retraso()}" role="button" tabindex="0" aria-label="Estrella">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent"></circle>
+      <polygon points="${estrella(x, y, 9, 4)}"></polygon>
+    </g>
+  `).join("");
+
+  const htmlReales = P.map(([x, y], j) => `
+    <g class="es-st${j === 0 ? " sig" : ""}" data-j="${j}" style="--d:${retraso()}" role="button" tabindex="0" aria-label="Estrella">
+      <circle cx="${x}" cy="${y}" r="14" fill="transparent"></circle>
+      <polygon points="${estrella(x, y, 9, 4)}"></polygon>
+      <text x="${x}" y="${y - 14}" text-anchor="middle">${j + 1}</text>
+    </g>
+  `).join("");
+
+  el.innerHTML = `
+    <div class="es">
+      <div class="es-hud">
+        <span>✦ CONSTELACIÓN SECRETA ✦</span>
+        <span class="es-cuenta">0 / ${n}</span>
+      </div>
+      <div class="es-info" aria-live="polite">Entre tantas estrellas, solo una late. ¡Tócala para empezar! ✨</div>
+
+      <svg class="es-cielo" viewBox="0 0 300 300" role="group" aria-label="Cielo lleno de estrellas">
+        <g class="es-fondo">${fondo}</g>
+        <line class="es-fugaz" x1="20" y1="20" x2="50" y2="33"></line>
+        <g class="es-lineas"></g>
+        ${htmlFalsas}
+        ${htmlReales}
+      </svg>
+
+      <div class="es-premio">
+        <div class="es-etiqueta">TU NÚMERO SECRETO</div>
+        <div class="es-digito">${c.digito}</div>
+        <div class="es-msg">🔐 <b>Guárdalo muy bien</b>, porque puede que lo necesites en un futuro. No te digo en qué posición va... eso lo irás descubriendo tú 😏</div>
+      </div>
+    </div>
+  `;
+
+  const caja = el.querySelector(".es");
+  const info = el.querySelector(".es-info");
+  const cuenta = el.querySelector(".es-cuenta");
+  const lineas = el.querySelector(".es-lineas");
+  const premio = el.querySelector(".es-premio");
+  const todas = [...el.querySelectorAll(".es-st")];
+  const estrellas = [];
+
+  todas.forEach(g => {
+    const j = +g.dataset.j;
+    if (j >= 0) estrellas[j] = g;
+  });
+
+  const vivo = () => el.isConnected;
+
+  const nota = (f, retraso, dur) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const ini = audio.currentTime + retraso;
+      o.type = "triangle";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, ini);
+      v.gain.exponentialRampToValueAtTime(.08, ini + .02);
+      v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+      o.connect(v);
+      v.connect(audio.destination);
+      o.start(ini);
+      o.stop(ini + dur + .05);
+    } catch (e) {}
+  };
+
+  const tocar = (j, g) => {
+    if (terminado) return;
+    if (j >= 0 && j < k) return;
+
+    if (!audio) {
+      try {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+      } catch (e) {
+        audio = null;
+      }
+    }
+
+    // Una estrella falsa o una real que todavía no toca: se ven iguales.
+    if (j !== k) {
+      const poli = g.querySelector("polygon");
+      poli.classList.remove("mal");
+      g.classList.remove("mal");
+      void g.getBoundingClientRect();
+      g.classList.add("mal");
+      info.textContent = "Esa es una estrella cualquiera... busca la que late ✨";
+      nota(196, 0, .25);
+      if (navigator.vibrate) navigator.vibrate(80);
+      return;
+    }
+
+    if (k > 0) {
+      const [x1, y1] = P[k - 1];
+      const [x2, y2] = P[k];
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("class", "es-linea");
+      l.setAttribute("x1", x1);
+      l.setAttribute("y1", y1);
+      l.setAttribute("x2", x2);
+      l.setAttribute("y2", y2);
+      l.style.setProperty("--l", Math.hypot(x2 - x1, y2 - y1).toFixed(1));
+      lineas.appendChild(l);
+    }
+
+    estrellas[k].classList.remove("sig");
+    estrellas[k].classList.add("hecha");
+    nota(NOTAS[k % NOTAS.length], 0, .4);
+    if (navigator.vibrate) navigator.vibrate(20);
+
+    k++;
+    cuenta.textContent = `${k} / ${n}`;
+
+    if (k < n) {
+      estrellas[k].classList.add("sig");
+      info.textContent = k === Math.floor(n / 2)
+        ? "¡Ya se empieza a ver algo! Sigue la que late (nº " + (k + 1) + ") 👀"
+        : `¡Muy bien! Ahora busca la que late (nº ${k + 1}) ✨`;
+      return;
+    }
+
+    terminado = true;
+    info.textContent = "¡La constelación se está iluminando...! 🌟";
+
+    setTimeout(() => {
+      if (!vivo()) return;
+
+      caja.classList.add("listo");
+      info.textContent = "¡Constelación completada! ✨";
+
+      [523,659,784,1047,1319].forEach((f, q) => nota(f, q * .12, .5));
+
+      if (window.confetti) {
+        confetti({
+          particleCount:90,
+          spread:100,
+          origin:{y:.45},
+          shapes:["star"],
+          scalar:1.2,
+          colors:["#ffd24a","#f4d06f","#ffffff","#c9962b"]
+        });
+      }
+
+      if (navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
+
+      setTimeout(() => {
+        if (!vivo()) return;
+        premio.scrollIntoView({behavior:"smooth", block:"nearest"});
+        try { audio && audio.close(); } catch (e) {}
+        audio = null;
+      }, 900);
+    }, 700);
+  };
+
+  todas.forEach(g => {
+    const j = +g.dataset.j;
+    g.addEventListener("click", () => tocar(j, g));
+    g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        tocar(j, g);
+      }
+    });
+  });
 }
 
 
@@ -709,6 +1719,8 @@ function ver(d) {
 
   if (c.quiz) quiz(c.quiz,$("#qz"));
   if (c.grinch) grinch(c.grinch,$("#qz"));
+  if (c.talent) talent(c.talent,$("#qz"));
+  if (c.constelacion) constelacion(c.constelacion,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
