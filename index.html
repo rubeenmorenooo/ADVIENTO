@@ -333,12 +333,12 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 // ==========================================
 
 const ANIO = 2026;
-const FECHA_PRUEBA = "";
+const FECHA_PRUEBA = "2026-12-13";
 
 // TRUE = modo pruebas. Las puertas no se guardan
 // y vuelven a cerrarse al recargar la página.
 // FALSE = calendario definitivo para Paula.
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ==========================================
@@ -406,13 +406,17 @@ const contenidoPuertas = {
   },
 
   6:{
-    emoji:"📬",
-    titulo:"Un acertijo para ti",
-    texto:`<span style="display:block;margin:6px 0 2px;padding:16px 14px;border:2px dashed #c9962b;border-radius:14px;background:linear-gradient(135deg,#fff8ec,#fff1cf);font-weight:600;font-size:1rem;line-height:1.85;color:#4a1620;box-shadow:0 4px 12px rgba(90,14,30,.18)"><span style="display:block;margin-bottom:8px;font-size:1.2rem;letter-spacing:.4em">🔍❄️🔍</span>Tengo boca y no hablo, guardo secretos sin ser caja fuerte.<br>Me alimentan sin hambre y me visitan sin verme la suerte.<br>Tengo nombre de casa aunque nadie me habita:<br>solo un metal con dientes mi puerta ilumina.<br>Hoy cuido algo hecho para ti, como yo no me muevo ven tú a por mí.<span style="display:block;margin-top:10px;font-size:1.3rem">🎁✨</span></span>`,
+    emoji:"🌠",
+    titulo:"Une las estrellas",
+    texto:"Esta noche el cielo guarda un secreto, Paula. Entre tantas estrellas, solo una late cada vez. Tócalas en orden, de la 1 a la 10, y descubre qué número esconde la constelación ✨",
     foto:"",
     vale:"",
     pin:"4792",
-    pista:"Revisa bien tus bolsillos..."
+    pista:"Revisa bien tus pertenencias",
+    constelacion:{
+      digito:"5",
+      puntos:[[205,50],[100,50],[92,140],[138,124],[192,130],[222,175],[212,225],[172,258],[120,262],[80,240]]
+    }
   },
 
   7:{
@@ -487,17 +491,8 @@ this.remove()">`,
       fallo:"Lo peor de la traición..."
     }
   },
-  9:{
-    emoji:"🌠",
-    titulo:"Une las estrellas",
-    texto:"Esta noche el cielo guarda un secreto, Paula. Entre tantas estrellas, solo una late cada vez. Tócalas en orden, de la 1 a la 10, y descubre qué número esconde la constelación ✨",
-    foto:"",
-    vale:"",
-    constelacion:{
-      digito:"5",
-      puntos:[[205,50],[100,50],[92,140],[138,124],[192,130],[222,175],[212,225],[172,258],[120,262],[80,240]]
-    }
-  },
+  9:{emoji:"🎁",titulo:"Día 9",texto:"Sorpresa pendiente",foto:"",vale:""},
+
   10:{
     emoji:"🤡",
     titulo:"¡Feliz Día del Payaso!",
@@ -523,7 +518,13 @@ this.remove()">`,
       ]
     }
   },
-  11:{emoji:"🎁",titulo:"Día 11",texto:"Sorpresa pendiente",foto:"",vale:""},
+  11:{
+    emoji:"📬",
+    titulo:"Un acertijo para ti",
+    texto:`<span style="display:block;margin:6px 0 2px;padding:16px 14px;border:2px dashed #c9962b;border-radius:14px;background:linear-gradient(135deg,#fff8ec,#fff1cf);font-weight:600;font-size:1rem;line-height:1.85;color:#4a1620;box-shadow:0 4px 12px rgba(90,14,30,.18)"><span style="display:block;margin-bottom:8px;font-size:1.2rem;letter-spacing:.4em">🔍❄️🔍</span>Tengo boca y no hablo, guardo secretos sin ser caja fuerte.<br>Me alimentan sin hambre y me visitan sin verme la suerte.<br>Tengo nombre de casa aunque nadie me habita:<br>solo un metal con dientes mi puerta ilumina.<br>Hoy cuido algo hecho para ti, como yo no me muevo ven tú a por mí.<span style="display:block;margin-top:10px;font-size:1.3rem">🎁✨</span></span>`,
+    foto:"",
+    vale:""
+  },
 
   12:{
     emoji:"⚠️",
