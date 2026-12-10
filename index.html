@@ -308,6 +308,40 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes paPip{0%{opacity:0;transform:translateX(-50%) translateY(26px) scale(.3) rotate(var(--r,-6deg))}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.15) rotate(var(--r,-6deg))}100%{opacity:0;transform:translateX(-50%) translateY(-38px) scale(1) rotate(var(--r,-6deg))}}
 @keyframes paSube{0%{opacity:1;transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--dx,20px),-260px) rotate(5deg)}100%{opacity:0;transform:translate(calc(var(--dx,20px) * -1),-560px) rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){.pa-conf i,.pa-nariz{animation:none}}
+/* PUZLE DE RECUERDOS — PUERTA 11 */
+.pz{position:relative;margin:10px 0 4px;padding:12px 12px 16px;border-radius:18px;overflow:hidden;isolation:isolate;border:3px solid var(--oro);background:radial-gradient(ellipse at 50% 0,#8a2447 0%,#4d0f27 55%,#2a0614 100%);color:#fff;text-align:center;box-shadow:0 0 0 4px var(--rojo),0 10px 26px rgba(40,0,20,.55)}
+.pz-hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font:900 .68rem Nunito,sans-serif;letter-spacing:.14em;color:var(--oro)}
+.pz-mov{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pz-info{min-height:2.7em;margin:8px 0 6px;font:700 .86rem/1.4 Nunito,sans-serif;color:#ffe9a8}
+.pz-marco{position:relative;width:min(100%,300px);margin:6px auto 0;padding:10px 10px 30px;border-radius:6px;background:#fffdf7;box-shadow:0 10px 22px rgba(0,0,0,.5);transform:rotate(-1.5deg);transition:transform .6s}
+.pz-marco:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(244,208,111,.75);transform:rotate(3deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pz-leyenda{position:absolute;left:0;right:0;bottom:3px;font:400 1.5rem/1.2 var(--cur);color:#a3223d}
+.pz-tablero{position:relative;width:100%;aspect-ratio:1/1;background:#e9dccb;overflow:hidden;touch-action:manipulation;user-select:none}
+.pz-t{position:absolute;padding:0;border:0;background-color:#d8c7b0;background-image:var(--img);background-repeat:no-repeat;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:pointer;transition:left .18s ease,top .18s ease,opacity .7s,box-shadow .7s}
+.pz-t:active{filter:brightness(1.12)}
+.pz.mezclando .pz-t{transition-duration:.7s}
+.pz-t.vacia{opacity:0;pointer-events:none}
+.pz-t.mueve{z-index:2}
+.pz-peek{position:absolute;inset:0;z-index:3;background-image:var(--img);background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.pz.viendo .pz-peek{opacity:1}
+.pz-acciones{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pz-btn{padding:10px 20px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 .92rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 6px 14px rgba(0,0,0,.4)}
+.pz-btn.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 0 0 2px rgba(244,208,111,.5);touch-action:manipulation;user-select:none}
+.pz-btn.late{animation:pzLate 1.2s ease-in-out infinite}
+.pz-btn:active{transform:scale(.96)}
+.pz.jugando .pz-mezclar,.pz.resuelto .pz-acciones{display:none}
+.pz:not(.jugando) .pz-ver{display:none}
+.pz.resuelto .pz-t{box-shadow:none}
+.pz.resuelto .pz-marco{transform:rotate(0) scale(1.02);animation:pzBrilla 1.6s ease-in-out infinite}
+.pz-fin{display:none;margin-top:16px}
+.pz.resuelto .pz-fin{display:block;animation:pzSale .8s cubic-bezier(.3,1.5,.5,1) both}
+.pz-fin-t{font:400 2.4rem/1.1 var(--cur);color:var(--oro);text-shadow:0 0 16px rgba(244,208,111,.55)}
+.pz-fin-s{margin-top:4px;font:800 .84rem Nunito,sans-serif;letter-spacing:.06em;color:#ffe9a8}
+.pz-fin-c{margin-top:6px;font-size:1.6rem;letter-spacing:.3em}
+@keyframes pzLate{50%{transform:scale(1.06)}}
+@keyframes pzBrilla{50%{box-shadow:0 0 28px 8px rgba(255,210,74,.55),0 10px 22px rgba(0,0,0,.5)}}
+@keyframes pzSale{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pz-btn.late,.pz.resuelto .pz-marco{animation:none}.pz-t{transition:none}}
 </style>
 </head>
 <body>
@@ -333,12 +367,12 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 // ==========================================
 
 const ANIO = 2026;
-const FECHA_PRUEBA = "";
+const FECHA_PRUEBA = "2026-12-15";
 
 // TRUE = modo pruebas. Las puertas no se guardan
 // y vuelven a cerrarse al recargar la página.
 // FALSE = calendario definitivo para Paula.
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ==========================================
@@ -526,12 +560,25 @@ this.remove()">`,
       ]
     }
   },
-  11:{emoji:"🎁",titulo:"Día 11",texto:"Sorpresa pendiente",foto:"",vale:""},
+  11:{
+    emoji:"🧩",
+    titulo:"Puzle de recuerdos",
+    texto:"Una foto nuestra se ha roto en mil pedazos... ¿me ayudas a recomponerla? 🧩💞",
+    foto:"",
+    vale:"",
+    pin:"1111",
+    pista:"El número de esta puerta, escrito dos veces",
+    puzle:{
+      foto:"fotos/dia11.jpg",
+      tam:3,
+      leyenda:"Nosotros 💞"
+    }
+  },
 
   12:{
     emoji:"⚠️",
     titulo:"",
-    texto:`<style>@keyframes d4pulso{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}@keyframes d4flash{0%,100%{background:#fff0f0}50%{background:#ffc4c4}}@keyframes d4aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}</style><span id="d4-alerta" style="display:block;padding:18px 6px 14px;border-radius:14px;animation:d4flash .5s ease-in-out infinite"><span style="display:grid;place-items:center;width:170px;height:170px;margin:0 auto;border-radius:50%;background:#e10600;color:#fff;font:900 7.5rem/1 Nunito,Arial,sans-serif;border:6px solid #fff;box-shadow:0 0 0 6px #e10600,0 0 32px 12px rgba(225,6,0,.55);animation:d4pulso .45s ease-in-out infinite">!</span><span style="display:block;margin-top:20px;font:900 1.4rem Nunito,sans-serif;letter-spacing:.2em;color:#e10600;animation:d4pulso .45s ease-in-out infinite">¡ATENCIÓN!</span></span><span id="d4-msg" style="display:none;animation:d4aparece .6s ease both"><span style="display:block;margin:4px 0 12px;font:400 2.3rem/1.15 var(--cur);color:#a3223d">No todo iba a ser bueno... 😈</span><span style="display:block;padding:12px;border:2px dashed #c9962b;border-radius:12px;background:#fff1cf;font-weight:600;line-height:1.6">Para continuar con el calendario deberás conseguir un total de <b style="color:#a3223d">10 puntos sorpresa</b> a lo largo del día. Para conseguir estos puntos solicita información al <b>señor Moreno</b>. 🕵️</span><span style="display:block;margin-top:14px;font:400 1.9rem/1.2 var(--cur);color:#a3223d">Buena suerte... porque la necesitarás 🍀😏</span></span><img src="x" alt="" style="display:none" onerror="var A=null;try{A=new(window.AudioContext||window.webkitAudioContext)();A.resume();var n=0;(function b(){if(n>=6||!document.getElementById('d4-alerta'))return;var o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=n%2?660:880;g.gain.value=.07;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.22);n++;setTimeout(b,520)})()}catch(e){}setTimeout(function(){var a=document.getElementById('d4-alerta'),m=document.getElementById('d4-msg');if(a)a.style.display='none';if(m)m.style.display='block';try{A&&A.close()}catch(e){}},5000);this.remove()">`,
+    texto:`<style>@keyframes d4pulso{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}@keyframes d4flash{0%,100%{background:#fff0f0}50%{background:#ffc4c4}}@keyframes d4aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}</style><span id="d4-alerta" style="display:block;padding:18px 6px 14px;border-radius:14px;animation:d4flash .5s ease-in-out infinite"><span style="display:grid;place-items:center;width:170px;height:170px;margin:0 auto;border-radius:50%;background:#e10600;color:#fff;font:900 7.5rem/1 Nunito,Arial,sans-serif;border:6px solid #fff;box-shadow:0 0 0 6px #e10600,0 0 32px 12px rgba(225,6,0,.55);animation:d4pulso .45s ease-in-out infinite">!</span><span style="display:block;margin-top:20px;font:900 1.4rem Nunito,sans-serif;letter-spacing:.2em;color:#e10600;animation:d4pulso .45s ease-in-out infinite">¡ATENCIÓN!</span></span><span id="d4-msg" style="display:none;animation:d4aparece .6s ease both"><span style="display:block;margin:4px 0 12px;font:400 2.3rem/1.15 var(--cur);color:#a3223d">No todo iba a ser bueno... 😈</span><span style="display:block;padding:12px;border:2px dashed #c9962b;border-radius:12px;background:#fff1cf;font-weight:600;line-height:1.6">Para continuar con el calendario deberás conseguir un total de <b style="color:#a3223d">5 puntos sorpresa</b> a lo largo del día. Para conseguir estos puntos solicita información al <b>señor Moreno</b>. 🕵️</span><span style="display:block;margin-top:14px;font:400 1.9rem/1.2 var(--cur);color:#a3223d">Buena suerte... porque la necesitarás 🍀😏</span></span><img src="x" alt="" style="display:none" onerror="var A=null;try{A=new(window.AudioContext||window.webkitAudioContext)();A.resume();var n=0;(function b(){if(n>=6||!document.getElementById('d4-alerta'))return;var o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=n%2?660:880;g.gain.value=.07;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.22);n++;setTimeout(b,520)})()}catch(e){}setTimeout(function(){var a=document.getElementById('d4-alerta'),m=document.getElementById('d4-msg');if(a)a.style.display='none';if(m)m.style.display='block';try{A&&A.close()}catch(e){}},5000);this.remove()">`,
     foto:"",
     vale:""
   },
@@ -1845,6 +1892,255 @@ function payaso(c, el) {
 
 
 // ==========================================
+// PUZLE DE RECUERDOS — PUERTA 11
+// ==========================================
+
+function puzle(c, el) {
+  const N = c.tam || 3;
+  const TOT = N * N;
+  const VACIA = TOT - 1;
+  const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2314d"/><stop offset="1" stop-color="#f4d06f"/></linearGradient></defs>' +
+    '<rect width="600" height="600" fill="url(#g)"/>' +
+    '<text x="300" y="350" font-size="240" text-anchor="middle">💞</text>' +
+    '<text x="300" y="500" font-size="64" font-family="Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">Paula + Rubén</text></svg>'
+  );
+
+  let slots = Array.from({length:TOT}, (_, i) => i);
+  let fase = "listo";
+  let movs = 0;
+  let iw = 1;
+  let ih = 1;
+  let audio = null;
+  let tAudio = null;
+
+  el.innerHTML = `
+    <div class="pz listo">
+      <div class="pz-hud">
+        <span>🧩 PUZLE DE RECUERDOS</span>
+        <span class="pz-mov">0 movs</span>
+      </div>
+      <div class="pz-info">${c.intro || "Esta foto se ha roto en pedazos... Pulsa «Mezclar» y ayúdame a recomponerla 💞"}</div>
+      <div class="pz-marco">
+        <div class="pz-tablero">
+          ${Array.from({length:TOT}, (_, id) => `<button class="pz-t${id === VACIA ? " vacia" : ""}" type="button" data-id="${id}" aria-label="Pieza ${id + 1}"></button>`).join("")}
+          <div class="pz-peek"></div>
+        </div>
+        <div class="pz-leyenda">${c.leyenda || "Nosotros 💞"}</div>
+      </div>
+      <div class="pz-acciones">
+        <button class="pz-btn pz-mezclar late" type="button">🔀 ¡Mezclar!</button>
+        <button class="pz-btn sec pz-ver" type="button">👁 Mantén para ver la foto</button>
+      </div>
+      <div class="pz-fin">
+        <div class="pz-fin-t">¡Puzle completado!</div>
+        <div class="pz-fin-s"></div>
+        <div class="pz-fin-c">💞🧩💞</div>
+      </div>
+    </div>
+  `;
+
+  const caja = el.querySelector(".pz");
+  const tablero = el.querySelector(".pz-tablero");
+  const info = el.querySelector(".pz-info");
+  const contador = el.querySelector(".pz-mov");
+  const finTxt = el.querySelector(".pz-fin-s");
+  const tiles = [...el.querySelectorAll(".pz-t")];
+
+  const vivo = () => el.isConnected;
+  const fila = s => Math.floor(s / N);
+  const col = s => s % N;
+  const vecina = (a, b) => Math.abs(fila(a) - fila(b)) + Math.abs(col(a) - col(b)) === 1;
+
+  const pintar = () => {
+    tiles.forEach((t, id) => {
+      const s = slots.indexOf(id);
+      t.style.left = (col(s) * 100 / N) + "%";
+      t.style.top = (fila(s) * 100 / N) + "%";
+      t.style.width = (100 / N) + "%";
+      t.style.height = (100 / N) + "%";
+    });
+  };
+
+  const ajustar = () => {
+    const px = tablero.clientWidth;
+    if (!px) return;
+
+    const esc = px / Math.min(iw, ih);
+    const bw = iw * esc;
+    const bh = ih * esc;
+    const ox = (bw - px) / 2;
+    const oy = (bh - px) / 2;
+    const lado = px / N;
+
+    tiles.forEach((t, id) => {
+      t.style.backgroundSize = `${bw}px ${bh}px`;
+      t.style.backgroundPosition = `${-(col(id) * lado + ox)}px ${-(fila(id) * lado + oy)}px`;
+    });
+  };
+
+  const usarImagen = (src, w, h) => {
+    iw = w || 1;
+    ih = h || 1;
+    caja.style.setProperty("--img", `url("${src}")`);
+    ajustar();
+  };
+
+  const cargar = src => {
+    const img = new Image();
+    img.onload = () => { if (vivo()) usarImagen(src, img.naturalWidth, img.naturalHeight); };
+    img.onerror = () => {
+      if (src === FALLBACK) return;
+      cargar(FALLBACK);
+    };
+    img.src = src;
+  };
+
+  const nota = (f, retraso, dur) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const ini = audio.currentTime + retraso;
+      o.type = "triangle";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, ini);
+      v.gain.exponentialRampToValueAtTime(.07, ini + .015);
+      v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+      o.connect(v);
+      v.connect(audio.destination);
+      o.start(ini);
+      o.stop(ini + dur + .05);
+    } catch (e) {}
+  };
+
+  const prepararAudio = () => {
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      clearTimeout(tAudio);
+      tAudio = setTimeout(() => {
+        try { audio && audio.close(); } catch (e) {}
+        audio = null;
+      }, 6000);
+    } catch (e) {
+      audio = null;
+    }
+  };
+
+  const resuelto = () => slots.every((id, s) => id === s);
+
+  const mezclar = () => {
+    let previo = -1;
+
+    for (let intento = 0; intento < 20; intento++) {
+      slots = Array.from({length:TOT}, (_, i) => i);
+      previo = -1;
+
+      for (let q = 0; q < 160; q++) {
+        const b = slots.indexOf(VACIA);
+        const opciones = slots.map((_, s) => s).filter(s => vecina(s, b) && s !== previo);
+        const s = opciones[Math.floor(Math.random() * opciones.length)];
+        slots[b] = slots[s];
+        slots[s] = VACIA;
+        previo = b;
+      }
+
+      if (!resuelto()) break;
+    }
+  };
+
+  const empezar = () => {
+    prepararAudio();
+    nota(392, 0, .15);
+    nota(523, .1, .2);
+
+    caja.classList.add("mezclando");
+    mezclar();
+    pintar();
+
+    movs = 0;
+    contador.textContent = "0 movs";
+    fase = "jugando";
+    caja.classList.remove("listo");
+    caja.classList.add("jugando");
+    info.textContent = "Toca una pieza al lado del hueco para moverla. ¡Que quede como la foto original! ✨";
+
+    setTimeout(() => caja.classList.remove("mezclando"), 800);
+  };
+
+  const ganar = () => {
+    fase = "resuelto";
+    caja.classList.remove("jugando");
+    caja.classList.add("resuelto");
+    info.textContent = "¡Ahí está nuestro recuerdo! 💖";
+    finTxt.textContent = `Lo has resuelto en ${movs} movimientos`;
+
+    [523,659,784,1047,1319].forEach((f, q) => nota(f, q * .12, .5));
+    if (navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
+
+    if (window.confetti) {
+      confetti({
+        particleCount:90,
+        spread:100,
+        origin:{y:.5},
+        shapes:["star"],
+        scalar:1.2,
+        colors:["#ffd24a","#f4d06f","#ffffff","#c9962b"]
+      });
+    }
+
+    setTimeout(() => {
+      if (!vivo()) return;
+      caja.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }, 400);
+  };
+
+  const mover = id => {
+    if (fase !== "jugando") return;
+
+    const s = slots.indexOf(id);
+    const b = slots.indexOf(VACIA);
+
+    if (!vecina(s, b)) {
+      const t = tiles[id];
+      if (t.animate) t.animate([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}], {duration:180});
+      return;
+    }
+
+    slots[b] = id;
+    slots[s] = VACIA;
+    movs++;
+    contador.textContent = `${movs} movs`;
+    pintar();
+    nota(520 + Math.min(movs, 40) * 6, 0, .08);
+    if (navigator.vibrate) navigator.vibrate(12);
+
+    if (resuelto()) setTimeout(() => { if (vivo()) ganar(); }, 250);
+  };
+
+  tiles.forEach((t, id) => {
+    t.addEventListener("click", () => mover(id));
+  });
+
+  el.querySelector(".pz-mezclar").addEventListener("click", empezar);
+
+  const ver = el.querySelector(".pz-ver");
+  const mostrar = v => () => caja.classList.toggle("viendo", v);
+  ["pointerdown"].forEach(ev => ver.addEventListener(ev, mostrar(true)));
+  ["pointerup","pointerleave","pointercancel"].forEach(ev => ver.addEventListener(ev, mostrar(false)));
+
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe(tablero);
+  else addEventListener("resize", ajustar);
+
+  pintar();
+  usarImagen(FALLBACK, 600, 600);
+  cargar(c.foto || FALLBACK);
+}
+
+
+// ==========================================
 // CÓDIGO QR
 // ==========================================
 
@@ -1957,6 +2253,7 @@ function ver(d) {
   if (c.talent) talent(c.talent,$("#qz"));
   if (c.constelacion) constelacion(c.constelacion,$("#qz"));
   if (c.payaso) payaso(c.payaso,$("#qz"));
+  if (c.puzle) puzle(c.puzle,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
