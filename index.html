@@ -385,12 +385,9 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 .vl-btn.sec{animation:none;background:rgba(255,255,255,.14);color:#fff;box-shadow:0 0 0 2px rgba(244,208,111,.5)}
 .vl-btn:active{transform:scale(.96)}
 .vl-fin{animation:vlSale .8s cubic-bezier(.3,1.5,.5,1) both}
-.vl-fin-e{position:relative;display:inline-block;margin-top:8px;font-size:3.8rem;animation:vlBalanceo 2s ease-in-out infinite}
-.vl-fin.llora .vl-fin-e{font-size:4.6rem;animation:vlLlora 1.2s ease-in-out infinite}
-.vl-lag{position:absolute;top:58%;font-size:1.2rem;text-decoration:none;opacity:0;animation:vlLag 1.2s ease-in infinite}
-.vl-lag.l1{left:10%}.vl-lag.l2{right:10%;animation-delay:.5s}
-.vl-fin-n{font:900 3.6rem/1.1 Nunito,sans-serif;letter-spacing:.04em;color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.6)}
-.vl-fin-t{margin:4px 0;font:400 2rem/1.1 var(--cur);color:#ffe9a8}
+.vl-fin-e{margin-top:8px;font-size:3.6rem;animation:vlBalanceo 2s ease-in-out infinite}
+.vl-fin-n{font:400 2.8rem/1.1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.6)}
+.vl-fin-s{margin:6px 0;font-size:2rem;letter-spacing:.25em}
 .vl-fin-c{margin:8px 0 0;font-size:1.7rem;letter-spacing:.3em}
 @keyframes vlNieve{to{background-position:0 90px,20px 90px,50px 140px}}
 @keyframes vlFoco{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
@@ -401,10 +398,44 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes vlSale{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes vlLate{50%{transform:scale(1.06)}}
 @keyframes vlBalanceo{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes vlLlora{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}25%{transform:translateY(3px) rotate(4deg) scale(1.04)}50%{transform:translateY(0) rotate(-4deg) scale(1)}75%{transform:translateY(3px) rotate(4deg) scale(1.04)}}
-@keyframes vlLag{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
 @keyframes vlTiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@media(prefers-reduced-motion:reduce){.vl::before,.vl-foco,.vl-luces i,.vl-disco,.vl-eq u,.vl-btn,.vl-fin-e,.vl-fin.llora .vl-fin-e,.vl-lag,.vl-opt.correcta,.vl-prog span.act{animation:none}.vl-opt{opacity:1;animation:none}.vl-pant span{opacity:1;transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.vl::before,.vl-foco,.vl-luces i,.vl-disco,.vl-eq u,.vl-btn,.vl-fin-e,.vl-opt.correcta,.vl-prog span.act{animation:none}.vl-opt{opacity:1;animation:none}.vl-pant span{opacity:1;transform:none;animation:none}}
+
+/* ===== PUERTA 14 · LA CAJA FUERTE ===== */
+.cf{position:relative;margin:12px 0 4px;color:#fff;text-align:center;user-select:none;-webkit-user-select:none}
+.cf-caja{position:relative;perspective:1000px;border-radius:24px;background:#120508;box-shadow:0 0 0 4px #5a0e1e,0 0 0 6px rgba(244,208,111,.7),0 16px 34px rgba(0,0,0,.55)}
+.cf-puerta{position:relative;z-index:2;padding:14px 12px 16px;border-radius:22px;background:linear-gradient(145deg,#6b7280 0,#3b414c 28%,#2a2f38 55%,#4b515c 80%,#2d323b 100%);border:2px solid #8b93a1;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),inset 0 2px 8px rgba(255,255,255,.25),inset 0 -14px 30px rgba(0,0,0,.45);transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.65,0,.3,1),opacity .5s ease 1s}
+.cf-puerta::before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px)}
+.cf-rem{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a8afbb 45%,#4b515c);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.cf-rem.a{top:10px;left:10px}.cf-rem.b{top:10px;right:10px}.cf-rem.c{bottom:10px;left:10px}.cf-rem.d{bottom:10px;right:10px}
+.cf-top{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 8px}
+.cf-lcd{min-width:70px;padding:6px 12px;border-radius:10px;background:#0a1a10;border:2px solid #000;box-shadow:inset 0 0 12px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.18);font:900 1.9rem/1 "Courier New",monospace;letter-spacing:.08em;color:#5dff8a;text-shadow:0 0 10px rgba(93,255,138,.8)}
+.cf-lamps{display:flex;gap:8px}
+.cf-lamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a2a2a,#2a0a0a);border:2px solid #111;box-shadow:0 0 0 2px rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.6);font:900 1.1rem Nunito,Arial,sans-serif;color:rgba(255,255,255,.55);transition:background .3s,box-shadow .3s,color .3s}
+.cf-lamp.act{color:#ffe9a8;box-shadow:0 0 0 2px rgba(244,208,111,.8),0 0 12px rgba(244,208,111,.55),inset 0 -3px 6px rgba(0,0,0,.6)}
+.cf-lamp.ok{background:radial-gradient(circle at 35% 30%,#b8ffcf,#1fb85a 55%,#0a5a2a);color:#fff;box-shadow:0 0 0 2px #fff,0 0 18px 4px rgba(60,255,120,.7)}
+.cf-lamp.mal{animation:cfMal .5s ease}
+.cf-dialwrap{position:relative;width:236px;max-width:100%;margin:0 auto}
+.cf-marca{position:absolute;top:-8px;left:50%;z-index:3;width:0;height:0;margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #ffd24a;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.cf-dial{display:block;width:100%;height:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.cf-dial:active{cursor:grabbing}
+.cf-dialwrap.late .cf-aro{animation:cfLate 1.6s ease-in-out infinite}
+.cf-dialwrap.flash .cf-dial{animation:cfFlash .5s ease}
+.cf-nota{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:4px 4px 14px 4px;background:linear-gradient(180deg,#fff4a8,#ffe066);color:#4a1620;font:900 1.15rem Nunito,sans-serif;letter-spacing:.14em;box-shadow:0 6px 12px rgba(0,0,0,.45);transform:rotate(-2.5deg)}
+.cf-interior{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:22px;overflow:hidden;background:radial-gradient(100% 80% at 50% 40%,#9b2640 0,#5a0e1e 55%,#2c0811 100%);opacity:0;transition:opacity .6s ease .5s}
+.cf-rayos{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(from 0deg,rgba(255,224,130,.22) 0 8deg,transparent 8deg 20deg);animation:cfGira 18s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%)}
+.cf-dig-t{position:relative;font:900 .78rem Nunito,sans-serif;letter-spacing:.32em;color:#ffe9a8}
+.cf-dig{position:relative;font:900 9.5rem/1 Nunito,sans-serif;background:linear-gradient(180deg,#fff7c9,#ffd24a 45%,#b8801c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,210,74,.75)) drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.cf-oro{position:relative;font-size:1.7rem;letter-spacing:.3em}
+.cf.abierta .cf-puerta{transform:rotateY(-118deg);opacity:0;pointer-events:none}
+.cf.abierta .cf-interior{opacity:1}
+.cf.abierta .cf-dig{animation:cfSale 1s cubic-bezier(.3,1.6,.5,1) .9s both}
+@keyframes cfMal{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes cfLate{50%{opacity:.35}}
+@keyframes cfFlash{0%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}40%{filter:drop-shadow(0 0 22px rgba(255,236,150,.95))}100%{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}}
+@keyframes cfGira{to{transform:rotate(360deg)}}
+@keyframes cfSale{from{opacity:0;transform:scale(.2) rotate(-14deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cf-rayos,.cf-dialwrap.late .cf-aro{animation:none}.cf-puerta{transition:none}}
 </style>
 </head>
 <body>
@@ -664,7 +695,20 @@ this.remove()">`,
       ]
     }
   },
-  14:{emoji:"🎁",titulo:"Día 14",texto:"Sorpresa pendiente",foto:"",vale:""},
+  14:{
+    emoji:"🔐",
+    titulo:"La caja fuerte",
+    texto:"🔐 ¿Podrás abrirla? 🔐",
+    foto:"",
+    vale:"",
+    pin:"0011",
+    pista:"¿Cuántos días faltan para Navidad? (Sin contar hoy 🎅)",
+    caja:{
+      codigo:[11,25,14],
+      dir:[1,-1,1],
+      digito:"3"
+    }
+  },
   15:{emoji:"🎁",titulo:"Día 15",texto:"Sorpresa pendiente",foto:"",vale:""},
   16:{emoji:"🎁",titulo:"Día 16",texto:"Sorpresa pendiente",foto:"",vale:""},
   17:{emoji:"🎁",titulo:"Día 17",texto:"Sorpresa pendiente",foto:"",vale:""},
@@ -2335,6 +2379,7 @@ function ver(d) {
   if (c.payaso) payaso(c.payaso,$("#qz"));
   if (c.puzle) puzle(c.puzle,$("#qz"));
   if (c.villancicos) villancicos(c.villancicos,$("#qz"));
+  if (c.caja) cajaFuerte(c.caja,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
@@ -2351,7 +2396,7 @@ function villancicos(c, el) {
   const PREMIOS = ["🦌","🥁","🐟","🔔"];
 
   let i = 0;
-  let aciertos = 0;
+  let fallos = 0;
   let bloqueado = true;
   let audio = null;
 
@@ -2427,7 +2472,7 @@ function villancicos(c, el) {
     cuerpo.querySelector(".vl-start").onclick = () => {
       try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
       i = 0;
-      aciertos = 0;
+      fallos = 0;
       ronda();
     };
   };
@@ -2436,7 +2481,6 @@ function villancicos(c, el) {
     const p = c.canciones[i];
     const opciones = mezclar(p.o);
     const tReveal = 300 + p.emojis.length * 400;
-    let falla = false;
 
     bloqueado = true;
     buzz.classList.remove("ver");
@@ -2477,7 +2521,6 @@ function villancicos(c, el) {
 
         if (ok) {
           bloqueado = true;
-          if (!falla) aciertos++;
           botones.forEach(x => { x.disabled = true; });
           b.classList.add("correcta");
           disco.classList.add("rapido");
@@ -2494,7 +2537,7 @@ function villancicos(c, el) {
             else final();
           }, 1900);
         } else {
-          falla = true;
+          fallos++;
           b.disabled = true;
           b.classList.add("fallo");
           caja.classList.remove("tiembla");
@@ -2510,15 +2553,15 @@ function villancicos(c, el) {
   const final = () => {
     bloqueado = true;
     buzz.classList.remove("ver");
+    sonido("fin");
 
-    const perfecto = aciertos === n;
-    sonido(perfecto ? "fin" : "mal");
+    const estrellas = fallos === 0 ? 3 : fallos <= 3 ? 2 : 1;
 
     cuerpo.innerHTML = `
-      <div class="vl-fin ${perfecto ? "" : "llora"}">
-        <div class="vl-fin-e">${perfecto ? "🏆" : "😭"}${perfecto ? "" : '<u class="vl-lag l1">💧</u><u class="vl-lag l2">💧</u>'}</div>
-        <div class="vl-fin-n">${aciertos}/${n}</div>
-        ${perfecto ? `<div class="vl-fin-t">${c.final || "¡Lo lograste!"}</div>` : ""}
+      <div class="vl-fin">
+        <div class="vl-fin-e">🏆</div>
+        <div class="vl-fin-n">${c.final || "¡Lo lograste!"}</div>
+        <div class="vl-fin-s">${"⭐".repeat(estrellas)}</div>
         <div class="vl-fin-c">${PREMIOS.slice(0, n).join(" ")}</div>
         <button class="vl-btn sec vl-otra" type="button">🔁</button>
       </div>
@@ -2526,11 +2569,11 @@ function villancicos(c, el) {
 
     cuerpo.querySelector(".vl-otra").onclick = () => {
       i = 0;
-      aciertos = 0;
+      fallos = 0;
       ronda();
     };
 
-    if (perfecto && window.confetti) {
+    if (window.confetti) {
       const colores = ["#ffd24a","#f4d06f","#ffffff","#e10600","#2e9e5b"];
       confetti({particleCount:110, spread:100, origin:{y:.55}, colors:colores});
       setTimeout(() => { if (vivo()) confetti({particleCount:70, angle:60, spread:70, origin:{x:0,y:.7}, colors:colores}); }, 350);
@@ -2542,6 +2585,272 @@ function villancicos(c, el) {
 
   const vigila = setInterval(() => {
     if (!vivo()) { clearInterval(vigila); cerrarAudio(); }
+  }, 1000);
+}
+
+// ==========================================
+// LA CAJA FUERTE — PUERTA 14
+// ==========================================
+
+function cajaFuerte(c, el) {
+  const N = 40;
+  const GRADO = 360 / N;
+  const codigo = c.codigo;
+  const dirs = c.dir;
+  const FLECHA = {"1":"↻", "-1":"↺"};
+
+  let theta = 0;
+  let numero = 0;
+  let paso = 0;
+  let ultimaDir = 0;
+  let ultimoAng = 0;
+  let activo = false;
+  let abierta = false;
+  let audio = null;
+  let tDwell = null;
+
+  const pos = (n, r) => {
+    const a = -n * GRADO * Math.PI / 180;
+    return [(Math.sin(a) * r).toFixed(2), (-Math.cos(a) * r).toFixed(2)];
+  };
+
+  let marcas = "";
+  for (let n = 0; n < N; n++) {
+    const grande = n % 5 === 0;
+    const [x1, y1] = pos(n, 93);
+    const [x2, y2] = pos(n, grande ? 80 : 86);
+    marcas += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${grande ? "#ffe9a8" : "#b9bfcb"}" stroke-width="${grande ? 2.4 : 1.2}" stroke-linecap="round"/>`;
+    if (grande) {
+      const [tx, ty] = pos(n, 66);
+      marcas += `<text x="${tx}" y="${ty}" transform="rotate(${(-n * GRADO).toFixed(1)} ${tx} ${ty})" text-anchor="middle" dominant-baseline="central" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="13" fill="#fff6d6">${n}</text>`;
+    }
+  }
+
+  let agarres = "";
+  for (let k = 0; k < 12; k++) {
+    const a = k * 30 * Math.PI / 180;
+    agarres += `<circle cx="${(Math.sin(a) * 34).toFixed(2)}" cy="${(-Math.cos(a) * 34).toFixed(2)}" r="4.2" fill="url(#cfAg)"/>`;
+  }
+
+  el.innerHTML = `
+    <div class="cf">
+      <div class="cf-caja">
+        <div class="cf-interior">
+          <div class="cf-rayos"></div>
+          <div class="cf-dig-t">DÍGITO SECRETO</div>
+          <div class="cf-dig">${c.digito}</div>
+          <div class="cf-oro">🔑✨🔑</div>
+        </div>
+        <div class="cf-puerta">
+          <i class="cf-rem a"></i><i class="cf-rem b"></i><i class="cf-rem c"></i><i class="cf-rem d"></i>
+          <div class="cf-top">
+            <div class="cf-lcd">00</div>
+            <div class="cf-lamps">
+              ${dirs.map((d, k) => `<span class="cf-lamp${k === 0 ? " act" : ""}">${FLECHA[d]}</span>`).join("")}
+            </div>
+          </div>
+          <div class="cf-dialwrap late">
+            <span class="cf-marca"></span>
+            <svg class="cf-dial" viewBox="-120 -120 240 240" role="img" aria-label="Rueda de la caja fuerte">
+              <defs>
+                <radialGradient id="cfMet" cx="35%" cy="30%" r="90%">
+                  <stop offset="0" stop-color="#f4f6fa"/><stop offset=".35" stop-color="#9aa2b0"/><stop offset=".7" stop-color="#4b515c"/><stop offset="1" stop-color="#252a33"/>
+                </radialGradient>
+                <radialGradient id="cfCara" cx="50%" cy="40%" r="75%">
+                  <stop offset="0" stop-color="#3a1220"/><stop offset="1" stop-color="#14060b"/>
+                </radialGradient>
+                <radialGradient id="cfKnob" cx="35%" cy="28%" r="85%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c3c9d4"/><stop offset=".75" stop-color="#5b616d"/><stop offset="1" stop-color="#2b3039"/>
+                </radialGradient>
+                <radialGradient id="cfAg" cx="35%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6c7380"/>
+                </radialGradient>
+                <radialGradient id="cfOro" cx="35%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#fff2b0"/><stop offset=".6" stop-color="#e0a82a"/><stop offset="1" stop-color="#8a5a10"/>
+                </radialGradient>
+              </defs>
+              <circle r="118" fill="url(#cfMet)"/>
+              <circle class="cf-aro" r="112" fill="none" stroke="#ffd24a" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle r="104" fill="#14060b" stroke="#000" stroke-width="2"/>
+              <g class="cf-rot">
+                <circle r="100" fill="url(#cfCara)"/>
+                ${marcas}
+                <circle r="48" fill="url(#cfKnob)" stroke="#20242c" stroke-width="2"/>
+                ${agarres}
+                <circle r="21" fill="url(#cfOro)" stroke="#5a3a08" stroke-width="2"/>
+                <path d="M0 -17 L5 -4 L-5 -4 Z" fill="#5a0e1e"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cf-nota">11 · 25 · 14</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const caja = el.querySelector(".cf");
+  const puerta = el.querySelector(".cf-puerta");
+  const wrap = el.querySelector(".cf-dialwrap");
+  const svg = el.querySelector(".cf-dial");
+  const rot = el.querySelector(".cf-rot");
+  const lcd = el.querySelector(".cf-lcd");
+  const lamparas = [...el.querySelectorAll(".cf-lamp")];
+  const vivo = () => el.isConnected;
+
+  const tono = (f, retraso, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const ini = audio.currentTime + retraso;
+      o.type = tipo || "triangle";
+      o.frequency.setValueAtTime(f, ini);
+      v.gain.setValueAtTime(.0001, ini);
+      v.gain.exponentialRampToValueAtTime(vol || .08, ini + .01);
+      v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+      o.connect(v);
+      v.connect(audio.destination);
+      o.start(ini);
+      o.stop(ini + dur + .05);
+    } catch (e) {}
+  };
+
+  const sonido = tipo => {
+    if (tipo === "tic") tono(2300, 0, .03, "square", .025);
+    if (tipo === "clic") {
+      tono(130, 0, .16, "sine", .22);
+      tono(2700, 0, .05, "square", .06);
+      tono(1700, .08, .06, "square", .04);
+    }
+    if (tipo === "mal") tono(170, 0, .18, "sawtooth", .05);
+    if (tipo === "abrir") {
+      tono(90, 0, .6, "sawtooth", .08);
+      tono(140, .25, .5, "sawtooth", .06);
+      [659,880,1175,1568].forEach((f, k) => tono(f, .9 + k * .11, .45, "triangle", .08));
+    }
+  };
+
+  const mod = (a, m) => ((a % m) + m) % m;
+
+  const dibujar = () => {
+    rot.setAttribute("transform", `rotate(${theta.toFixed(2)})`);
+  };
+
+  const refrescarLamparas = () => {
+    lamparas.forEach((l, k) => {
+      l.classList.toggle("ok", k < paso);
+      l.classList.toggle("act", k === paso && !abierta);
+    });
+  };
+
+  const exito = () => {
+    clearTimeout(tDwell);
+    lamparas[paso].classList.remove("mal");
+    paso++;
+    sonido("clic");
+    wrap.classList.remove("flash");
+    void wrap.offsetWidth;
+    wrap.classList.add("flash");
+    refrescarLamparas();
+    if (paso >= codigo.length) setTimeout(abrir, 750);
+  };
+
+  const intentar = () => {
+    if (abierta || paso >= codigo.length) return;
+    if (numero !== codigo[paso]) return;
+
+    if (ultimaDir === dirs[paso]) {
+      exito();
+    } else {
+      const l = lamparas[paso];
+      l.classList.remove("mal");
+      void l.offsetWidth;
+      l.classList.add("mal");
+      sonido("mal");
+    }
+  };
+
+  const abrir = () => {
+    if (!vivo()) return;
+    abierta = true;
+    activo = false;
+    refrescarLamparas();
+    sonido("abrir");
+    caja.classList.add("abierta");
+
+    setTimeout(() => {
+      if (!vivo() || !window.confetti) return;
+      const colores = ["#ffd24a","#f4d06f","#ffffff","#e10600","#2e9e5b"];
+      confetti({particleCount:120, spread:100, origin:{y:.55}, colors:colores});
+      setTimeout(() => { if (vivo()) confetti({particleCount:70, angle:60, spread:70, origin:{x:0,y:.7}, colors:colores}); }, 300);
+      setTimeout(() => { if (vivo()) confetti({particleCount:70, angle:120, spread:70, origin:{x:1,y:.7}, colors:colores}); }, 500);
+    }, 1200);
+  };
+
+  const angulo = e => {
+    const r = svg.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    return Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI;
+  };
+
+  const actualizarNumero = () => {
+    const n = Math.round(mod(theta, 360) / GRADO) % N;
+    if (n === numero) return;
+    numero = n;
+    lcd.textContent = String(n).padStart(2, "0");
+    sonido("tic");
+    clearTimeout(tDwell);
+    if (activo && !abierta) tDwell = setTimeout(intentar, 650);
+  };
+
+  svg.addEventListener("pointerdown", e => {
+    if (abierta) return;
+    e.preventDefault();
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+    if (!audio) {
+      try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {}
+    }
+    try { audio && audio.resume(); } catch (x) {}
+    wrap.classList.remove("late");
+    activo = true;
+    ultimoAng = angulo(e);
+  });
+
+  svg.addEventListener("pointermove", e => {
+    if (!activo || abierta) return;
+    const a = angulo(e);
+    let d = a - ultimoAng;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    ultimoAng = a;
+    if (Math.abs(d) < .05) return;
+    theta += d;
+    ultimaDir = d > 0 ? 1 : -1;
+    dibujar();
+    actualizarNumero();
+  });
+
+  const soltar = () => {
+    if (!activo) return;
+    activo = false;
+    clearTimeout(tDwell);
+    intentar();
+  };
+
+  svg.addEventListener("pointerup", soltar);
+  svg.addEventListener("pointercancel", soltar);
+  svg.addEventListener("contextmenu", e => e.preventDefault());
+
+  dibujar();
+
+  const vigila = setInterval(() => {
+    if (!vivo()) {
+      clearInterval(vigila);
+      clearTimeout(tDwell);
+      try { audio && audio.close(); } catch (e) {}
+      audio = null;
+    }
   }, 1000);
 }
 
