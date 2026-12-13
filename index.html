@@ -342,6 +342,69 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes pzBrilla{50%{box-shadow:0 0 28px 8px rgba(255,210,74,.55),0 10px 22px rgba(0,0,0,.5)}}
 @keyframes pzSale{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.pz-btn.late,.pz.resuelto .pz-marco{animation:none}.pz-t{transition:none}}
+
+/* ===== PUERTA 13 · ADIVINA EL VILLANCICO ===== */
+.vl{position:relative;overflow:hidden;margin-top:14px;padding:14px 14px 18px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#27070f 100%);border:2px solid rgba(244,208,111,.65);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.4);color:#fff;text-align:center;isolation:isolate}
+.vl::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,#fff 0 2px,transparent 2.6px);background-size:90px 90px,60px 60px,130px 130px;background-position:0 0,20px 30px,50px 10px;animation:vlNieve 14s linear infinite}
+.vl-foco{position:absolute;top:-10px;width:150px;height:300px;z-index:-1;pointer-events:none;background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(255,236,170,.22) 180deg,transparent 200deg);transform-origin:50% 0;animation:vlFoco 6s ease-in-out infinite}
+.vl-foco.f1{left:-20px}.vl-foco.f2{right:-20px;animation-delay:-3s}
+.vl.tiembla{animation:vlTiembla .45s ease}
+.vl-luces{display:flex;justify-content:space-between;margin:-2px -2px 10px}
+.vl-luces i{width:11px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:vlLuz 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.vl-sub{margin-top:4px;font:900 .72rem Nunito,sans-serif;letter-spacing:.3em;color:#ffe9a8}
+.vl-disco{position:relative;width:118px;height:118px;margin:10px auto 4px;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.06) 31%,transparent 33%),repeating-radial-gradient(circle,#0d0d0d 0 2px,#212121 3px 4px);box-shadow:0 0 0 4px #000,0 0 0 6px rgba(244,208,111,.5),0 12px 24px rgba(0,0,0,.6);animation:vlGira 4s linear infinite}
+.vl-disco::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.2) 25%,transparent 30% 70%,rgba(255,255,255,.2) 75%,transparent 80%)}
+.vl-disco i{position:absolute;inset:40px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#ffe58d,#c9962b);font:900 1.05rem Nunito,sans-serif;font-style:normal;color:#4a1620;box-shadow:0 0 0 3px #000}
+.vl-disco.rapido{animation-duration:.9s}
+.vl-brazo{position:absolute;top:-2px;right:-14px;width:56px;height:5px;border-radius:6px;background:linear-gradient(90deg,#ccc,#888);transform-origin:100% 50%;transform:rotate(-132deg);transition:transform .8s}
+.vl-wrap{position:relative;width:118px;margin:0 auto}
+.vl-wrap.on .vl-brazo{transform:rotate(-150deg)}
+.vl-pant{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,#14090c,#2a1016);border:2px solid rgba(244,208,111,.5);box-shadow:inset 0 0 22px rgba(0,0,0,.8),0 0 18px rgba(244,208,111,.15)}
+.vl-pant span{font-size:2.5rem;line-height:1;opacity:0;transform:scale(.2) rotate(-25deg);animation:vlPop .5s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:var(--d);filter:drop-shadow(0 0 8px rgba(255,220,120,.5))}
+.vl-eq{display:flex;align-items:flex-end;gap:3px;height:34px}
+.vl-eq u{width:5px;border-radius:3px;background:linear-gradient(0deg,#e10600,#ffd24a);height:30%;animation:vlEq .7s ease-in-out infinite;animation-delay:var(--d)}
+.vl-prog{display:flex;justify-content:center;gap:10px;margin:12px 0 0;font-size:1.3rem}
+.vl-prog span{filter:grayscale(1) opacity(.35);transition:filter .4s,transform .4s}
+.vl-prog span.hecho{filter:none;transform:scale(1.2)}
+.vl-prog span.act{filter:grayscale(.3) opacity(.9);animation:vlLate 1.2s ease-in-out infinite}
+.vl-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;pointer-events:none}
+.vl-opts.listo{pointer-events:auto}
+.vl-opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:70px;padding:10px 8px;border:2px solid rgba(244,208,111,.6);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));color:#fff;font:800 .9rem/1.15 Nunito,sans-serif;cursor:pointer;touch-action:manipulation;opacity:0;animation:vlSale .5s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d);transition:transform .15s}
+.vl-opt b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oro);color:#4a1620;font-size:.8rem;font-weight:900}
+.vl-opt:active{transform:scale(.95)}
+.vl-opt.fallo{border-color:#ff6b6b;background:linear-gradient(180deg,rgba(225,6,0,.5),rgba(110,0,0,.4));animation:vlTiembla .45s ease both;opacity:.85}
+.vl-opt.fallo b{background:#ff6b6b;color:#fff}
+.vl-opt.correcta{border-color:#ffe58d;background:linear-gradient(180deg,rgba(255,210,74,.6),rgba(201,150,43,.4));box-shadow:0 0 24px 5px rgba(255,210,74,.55);animation:vlLate .8s ease-in-out infinite;opacity:1}
+.vl-opt:disabled:not(.fallo):not(.correcta){opacity:.4;cursor:default}
+.vl-buzz{position:absolute;inset:0;z-index:5;display:none;place-items:center;pointer-events:none;background:rgba(20,4,8,.55)}
+.vl-buzz.ver{display:grid;animation:vlSale .45s cubic-bezier(.3,1.7,.5,1) both}
+.vl-buzz-c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vl-buzz-i{font-size:4.2rem;animation:vlBalanceo .8s ease-in-out infinite}
+.vl-buzz-t{font:900 2rem/1.1 Nunito,sans-serif;letter-spacing:.04em;color:#ffe58d;text-shadow:0 0 20px rgba(255,210,74,.8),0 3px 0 rgba(0,0,0,.4)}
+.vl-btn{margin-top:16px;padding:12px 30px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 1.05rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 16px rgba(0,0,0,.4);touch-action:manipulation;animation:vlLate 1.4s ease-in-out infinite}
+.vl-btn.sec{animation:none;background:rgba(255,255,255,.14);color:#fff;box-shadow:0 0 0 2px rgba(244,208,111,.5)}
+.vl-btn:active{transform:scale(.96)}
+.vl-fin{animation:vlSale .8s cubic-bezier(.3,1.5,.5,1) both}
+.vl-fin-e{position:relative;display:inline-block;margin-top:8px;font-size:3.8rem;animation:vlBalanceo 2s ease-in-out infinite}
+.vl-fin.llora .vl-fin-e{font-size:4.6rem;animation:vlLlora 1.2s ease-in-out infinite}
+.vl-lag{position:absolute;top:58%;font-size:1.2rem;text-decoration:none;opacity:0;animation:vlLag 1.2s ease-in infinite}
+.vl-lag.l1{left:10%}.vl-lag.l2{right:10%;animation-delay:.5s}
+.vl-fin-n{font:900 3.6rem/1.1 Nunito,sans-serif;letter-spacing:.04em;color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.6)}
+.vl-fin-t{margin:4px 0;font:400 2rem/1.1 var(--cur);color:#ffe9a8}
+.vl-fin-c{margin:8px 0 0;font-size:1.7rem;letter-spacing:.3em}
+@keyframes vlNieve{to{background-position:0 90px,20px 90px,50px 140px}}
+@keyframes vlFoco{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes vlLuz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85)}}
+@keyframes vlGira{to{transform:rotate(360deg)}}
+@keyframes vlEq{0%,100%{height:20%}50%{height:100%}}
+@keyframes vlPop{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes vlSale{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes vlLate{50%{transform:scale(1.06)}}
+@keyframes vlBalanceo{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes vlLlora{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}25%{transform:translateY(3px) rotate(4deg) scale(1.04)}50%{transform:translateY(0) rotate(-4deg) scale(1)}75%{transform:translateY(3px) rotate(4deg) scale(1.04)}}
+@keyframes vlLag{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+@keyframes vlTiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.vl::before,.vl-foco,.vl-luces i,.vl-disco,.vl-eq u,.vl-btn,.vl-fin-e,.vl-fin.llora .vl-fin-e,.vl-lag,.vl-opt.correcta,.vl-prog span.act{animation:none}.vl-opt{opacity:1;animation:none}.vl-pant span{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
@@ -367,12 +430,12 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 // ==========================================
 
 const ANIO = 2026;
-const FECHA_PRUEBA = "";
+const FECHA_PRUEBA = "2026-12-15";
 
 // TRUE = modo pruebas. Las puertas no se guardan
 // y vuelven a cerrarse al recargar la página.
 // FALSE = calendario definitivo para Paula.
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ==========================================
@@ -583,7 +646,24 @@ this.remove()">`,
     vale:""
   },
 
-  13:{emoji:"🎁",titulo:"Día 13",texto:"Sorpresa pendiente",foto:"",vale:""},
+  13:{
+    emoji:"🎶",
+    titulo:"Adivina el villancico",
+    texto:"🎄 ¿Los reconoces? 🎄",
+    foto:"",
+    vale:"",
+    pin:"0005",
+    pista:"¿Cuántos puntos conseguiste ayer? 🤔",
+    villancicos:{
+      final:"¡Lo lograste!",
+      canciones:[
+        {emojis:["🦌","🔴","👃","✨"], o:["Rodolfo el reno","Frosty el muñeco de nieve","Jingle Bells","Santa Claus llegó a la ciudad"]},
+        {emojis:["🥁","🥁","👦","🌟"], o:["El tamborilero","Los campanilleros","Ande, ande, ande la marimorena","Noche de paz"]},
+        {emojis:["🐟","🌊","👩‍🦰","💇‍♀️"], o:["Los peces en el río","Mi burrito sabanero","Hacia Belén va una burra","Los campanilleros"]},
+        {emojis:["🔔","🔔","🪟","👶"], o:["Campana sobre campana","Din, don, dan","Zagalillos","Navidad, Navidad"]}
+      ]
+    }
+  },
   14:{emoji:"🎁",titulo:"Día 14",texto:"Sorpresa pendiente",foto:"",vale:""},
   15:{emoji:"🎁",titulo:"Día 15",texto:"Sorpresa pendiente",foto:"",vale:""},
   16:{emoji:"🎁",titulo:"Día 16",texto:"Sorpresa pendiente",foto:"",vale:""},
@@ -2254,9 +2334,215 @@ function ver(d) {
   if (c.constelacion) constelacion(c.constelacion,$("#qz"));
   if (c.payaso) payaso(c.payaso,$("#qz"));
   if (c.puzle) puzle(c.puzle,$("#qz"));
+  if (c.villancicos) villancicos(c.villancicos,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
+}
+
+
+// ==========================================
+// ADIVINA EL VILLANCICO — PUERTA 13
+// ==========================================
+
+function villancicos(c, el) {
+  const n = c.canciones.length;
+  const COLORES = ["#ff4d4d","#ffd24a","#4dd27a","#4da6ff","#ff7ad9"];
+  const PREMIOS = ["🦌","🥁","🐟","🔔"];
+
+  let i = 0;
+  let aciertos = 0;
+  let bloqueado = true;
+  let audio = null;
+
+  const luces = Array.from({length:12}, (_, k) =>
+    `<i style="--c:${COLORES[k % COLORES.length]};--d:${(k * .17).toFixed(2)}s"></i>`
+  ).join("");
+
+  const ecualizador = () => Array.from({length:7}, (_, k) =>
+    `<u style="--d:${(k * .11).toFixed(2)}s"></u>`
+  ).join("");
+
+  el.innerHTML = `
+    <div class="vl">
+      <span class="vl-foco f1"></span>
+      <span class="vl-foco f2"></span>
+      <div class="vl-luces">${luces}</div>
+      <div class="vl-sub">NAVIDAD FM</div>
+      <div class="vl-cuerpo"></div>
+      <div class="vl-buzz"></div>
+    </div>
+  `;
+
+  const caja = el.querySelector(".vl");
+  const cuerpo = el.querySelector(".vl-cuerpo");
+  const buzz = el.querySelector(".vl-buzz");
+  const vivo = () => el.isConnected;
+
+  const tono = (f, retraso, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const ini = audio.currentTime + retraso;
+      o.type = tipo || "triangle";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, ini);
+      v.gain.exponentialRampToValueAtTime(vol || .08, ini + .02);
+      v.gain.exponentialRampToValueAtTime(.0001, ini + dur);
+      o.connect(v);
+      v.connect(audio.destination);
+      o.start(ini);
+      o.stop(ini + dur + .05);
+    } catch (e) {}
+  };
+
+  const sonido = tipo => {
+    if (tipo === "ok") [659,880,1175,1568].forEach((f, k) => tono(f, k * .09, .35));
+    if (tipo === "mal") { tono(196, 0, .3, "sawtooth", .06); tono(147, .18, .35, "sawtooth", .06); }
+    if (tipo === "pop") tono(900 + Math.random() * 500, 0, .12, "sine", .05);
+    if (tipo === "fin") [523,659,784,1047,1319,1568].forEach((f, k) => tono(f, k * .12, .5));
+  };
+
+  const cerrarAudio = () => {
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  const mezclar = lista => {
+    const a = lista.map((txt, orig) => ({txt, orig}));
+    for (let k = a.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [a[k], a[j]] = [a[j], a[k]];
+    }
+    return a;
+  };
+
+  const portada = () => {
+    bloqueado = true;
+    cuerpo.innerHTML = `
+      <div class="vl-wrap"><div class="vl-disco"><i>🎶</i></div></div>
+      <button class="vl-btn vl-start" type="button">▶ PLAY</button>
+    `;
+    cuerpo.querySelector(".vl-start").onclick = () => {
+      try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+      i = 0;
+      aciertos = 0;
+      ronda();
+    };
+  };
+
+  const ronda = () => {
+    const p = c.canciones[i];
+    const opciones = mezclar(p.o);
+    const tReveal = 300 + p.emojis.length * 400;
+    let falla = false;
+
+    bloqueado = true;
+    buzz.classList.remove("ver");
+
+    cuerpo.innerHTML = `
+      <div class="vl-wrap on"><div class="vl-disco"><i>${i + 1}/${n}</i></div><span class="vl-brazo"></span></div>
+      <div class="vl-pant">
+        <div class="vl-eq">${ecualizador()}</div>
+        ${p.emojis.map((e, k) => `<span style="--d:${(.3 + k * .4).toFixed(2)}s">${e}</span>`).join("")}
+        <div class="vl-eq">${ecualizador()}</div>
+      </div>
+      <div class="vl-opts">
+        ${opciones.map((o, k) => `
+          <button class="vl-opt" type="button" data-k="${k}" style="--d:${((tReveal + k * 110) / 1000).toFixed(2)}s">
+            <b>${"ABCD"[k]}</b><span>${o.txt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="vl-prog">${PREMIOS.slice(0, n).map((e, k) => `<span class="${k < i ? "hecho" : k === i ? "act" : ""}">${e}</span>`).join("")}</div>
+    `;
+
+    const botones = [...cuerpo.querySelectorAll(".vl-opt")];
+    const disco = cuerpo.querySelector(".vl-disco");
+    const opts = cuerpo.querySelector(".vl-opts");
+
+    p.emojis.forEach((e, k) => setTimeout(() => { if (vivo()) sonido("pop"); }, 300 + k * 400));
+
+    setTimeout(() => {
+      if (!vivo()) return;
+      opts.classList.add("listo");
+      bloqueado = false;
+    }, tReveal + 400);
+
+    botones.forEach((b, k) => {
+      b.onclick = () => {
+        if (bloqueado || b.disabled) return;
+        const ok = opciones[k].orig === 0;
+
+        if (ok) {
+          bloqueado = true;
+          if (!falla) aciertos++;
+          botones.forEach(x => { x.disabled = true; });
+          b.classList.add("correcta");
+          disco.classList.add("rapido");
+          sonido("ok");
+          if (navigator.vibrate) navigator.vibrate([60,40,60]);
+
+          buzz.innerHTML = `<div class="vl-buzz-c"><span class="vl-buzz-i">${PREMIOS[i] || "🌟"}</span><span class="vl-buzz-t">¡CORRECTOOO!</span></div>`;
+          buzz.classList.add("ver");
+
+          setTimeout(() => {
+            if (!vivo()) return;
+            i++;
+            if (i < n) ronda();
+            else final();
+          }, 1900);
+        } else {
+          falla = true;
+          b.disabled = true;
+          b.classList.add("fallo");
+          caja.classList.remove("tiembla");
+          void caja.offsetWidth;
+          caja.classList.add("tiembla");
+          sonido("mal");
+          if (navigator.vibrate) navigator.vibrate(120);
+        }
+      };
+    });
+  };
+
+  const final = () => {
+    bloqueado = true;
+    buzz.classList.remove("ver");
+
+    const perfecto = aciertos === n;
+    sonido(perfecto ? "fin" : "mal");
+
+    cuerpo.innerHTML = `
+      <div class="vl-fin ${perfecto ? "" : "llora"}">
+        <div class="vl-fin-e">${perfecto ? "🏆" : "😭"}${perfecto ? "" : '<u class="vl-lag l1">💧</u><u class="vl-lag l2">💧</u>'}</div>
+        <div class="vl-fin-n">${aciertos}/${n}</div>
+        ${perfecto ? `<div class="vl-fin-t">${c.final || "¡Lo lograste!"}</div>` : ""}
+        <div class="vl-fin-c">${PREMIOS.slice(0, n).join(" ")}</div>
+        <button class="vl-btn sec vl-otra" type="button">🔁</button>
+      </div>
+    `;
+
+    cuerpo.querySelector(".vl-otra").onclick = () => {
+      i = 0;
+      aciertos = 0;
+      ronda();
+    };
+
+    if (perfecto && window.confetti) {
+      const colores = ["#ffd24a","#f4d06f","#ffffff","#e10600","#2e9e5b"];
+      confetti({particleCount:110, spread:100, origin:{y:.55}, colors:colores});
+      setTimeout(() => { if (vivo()) confetti({particleCount:70, angle:60, spread:70, origin:{x:0,y:.7}, colors:colores}); }, 350);
+      setTimeout(() => { if (vivo()) confetti({particleCount:70, angle:120, spread:70, origin:{x:1,y:.7}, colors:colores}); }, 550);
+    }
+  };
+
+  portada();
+
+  const vigila = setInterval(() => {
+    if (!vivo()) { clearInterval(vigila); cerrarAudio(); }
+  }, 1000);
 }
 
 
