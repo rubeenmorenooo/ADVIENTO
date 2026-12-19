@@ -672,6 +672,127 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes insLlama{0%,100%{transform:scale(1,1) rotate(-2deg)}25%{transform:scale(.92,1.08) rotate(2deg)}50%{transform:scale(1.06,.94) rotate(-1deg)}75%{transform:scale(.95,1.06) rotate(3deg)}}
 @keyframes insHalo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.ins-halo,.ins-llama{animation:none}}
+
+/* ===== PUERTA 22 · EL GORDO DEL AMOR ===== */
+.lt{position:relative;overflow:hidden;margin-top:12px;padding:14px 12px 16px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#220610 100%);border:2px solid rgba(244,208,111,.7);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.45);color:#fff;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.lt-bokeh{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lt-bokeh i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.5),rgba(255,200,120,.08) 70%,transparent);animation:ltSube var(--t) linear infinite;animation-delay:var(--d)}
+.lt-nieve{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.4;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.6px);background-size:90px 90px,60px 60px;background-position:0 0,20px 30px;animation:ltNieve 16s linear infinite}
+.lt-tit{font:400 2.4rem/1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.55)}
+.lt-sub{margin-top:3px;font:900 .6rem Nunito,sans-serif;letter-spacing:.26em;color:#ffe9a8}
+.lt-cuerpo{margin-top:10px;transition:opacity .5s,transform .5s}
+.lt-cuerpo.fuera{opacity:0;transform:scale(.94) translateY(10px)}
+.lt-pant{position:relative;overflow:hidden;display:grid;place-items:center;min-height:46px;padding:8px 12px;border-radius:10px;background:#140409;border:2px solid #c9962b;box-shadow:inset 0 0 16px rgba(0,0,0,.95),0 0 0 2px rgba(0,0,0,.5)}
+.lt-pant::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.lt-pant span{display:block;font:900 .86rem/1.25 Nunito,sans-serif;letter-spacing:.1em;color:#ffb347;text-shadow:0 0 8px rgba(255,160,40,.85);animation:ltLed .5s ease both}
+.lt-pant.ok span{color:#ffe58d;text-shadow:0 0 10px rgba(255,220,90,.95)}
+.lt-cv{display:block;width:100%;max-width:310px;margin:10px auto 0;aspect-ratio:310/290;touch-action:manipulation}
+.lt-bandeja{position:relative;display:flex;justify-content:center;gap:12px;max-width:310px;margin:-4px auto 0;padding:10px 12px;border-radius:16px;background:linear-gradient(#3a0c18,#1d0610);border:2px solid rgba(244,208,111,.55);box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 6px 14px rgba(0,0,0,.4)}
+.lt-hueco{position:relative;width:66px;height:66px;flex:0 0 auto;border-radius:50%;border:2px dashed rgba(244,208,111,.42);display:grid;place-items:center;color:rgba(244,208,111,.45);font:900 1.2rem Nunito,sans-serif}
+.lt-bola{position:absolute;inset:-2px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#fffbe6 0,#ffe08a 36%,#d9a22a 72%,#a8761c);box-shadow:0 5px 10px rgba(0,0,0,.55),inset 0 -5px 8px rgba(120,60,0,.35);color:#7a1a2e;font:900 .66rem/1 Nunito,sans-serif;letter-spacing:.02em;animation:ltCae .95s cubic-bezier(.3,1.3,.5,1) both}
+.lt-bola::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px solid rgba(122,26,46,.35)}
+.lt-bola::after{content:"";position:absolute;left:14%;top:10%;width:34%;height:20%;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(1px);transform:rotate(-30deg)}
+.lt-bola b{position:relative;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.lt-btn{margin-top:14px;padding:12px 28px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 1.02rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 16px rgba(0,0,0,.4);touch-action:manipulation;animation:ltLate 1.4s ease-in-out infinite}
+.lt-btn:active{transform:scale(.96)}
+.lt-btn:disabled{opacity:.55;animation:none;cursor:default}
+.lt-dec{animation:ltEntra .85s cubic-bezier(.3,1.2,.5,1) both}
+.lt-cinta{display:inline-block;margin:0 auto 12px;padding:7px 18px;border-radius:99px;background:linear-gradient(#ffe58d,#c9962b);color:#4a1620;font:900 .86rem Nunito,sans-serif;letter-spacing:.03em;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.4)}
+.lt-ticket{position:relative;max-width:300px;margin:0 auto;padding:14px 16px 14px;border-radius:12px;color:#5a1424;text-align:center;background:repeating-radial-gradient(circle at 22% 30%,rgba(201,150,43,.13) 0 2px,transparent 2px 8px),linear-gradient(135deg,#fffaf0,#fbe9c3 55%,#f4d99a);border:2px solid #c9962b;box-shadow:0 0 0 3px #7a1a2e,0 16px 30px rgba(0,0,0,.6),inset 0 0 22px rgba(201,150,43,.25)}
+.lt-ticket::before,.lt-ticket::after{content:"";position:absolute;top:10px;bottom:10px;width:8px;background:radial-gradient(circle,#3a0c18 0 3.2px,transparent 3.7px) 0 0/8px 14px repeat-y}
+.lt-ticket::before{left:-5px}.lt-ticket::after{right:-5px}
+.lt-t-cab{font:900 .64rem Nunito,sans-serif;letter-spacing:.24em;color:#a3223d}
+.lt-t-cab small{display:block;margin-top:2px;font:700 .62rem Nunito,sans-serif;letter-spacing:.06em;color:#7a4a34}
+.lt-t-num{margin:8px 0 2px;font:700 2.1rem/1 var(--num);letter-spacing:.2em;padding-left:.2em;color:#7a1a2e;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.lt-t-para{font:700 .64rem Nunito,sans-serif;letter-spacing:.08em;color:#7a4a34}
+.lt-t-nom{font:400 1.7rem/1.1 var(--cur);color:#a3223d;margin-bottom:8px}
+.lt-vent-t{margin:2px 0 5px;font:900 .6rem Nunito,sans-serif;letter-spacing:.22em;color:#7a1a2e}
+.lt-vcaja{position:relative;height:104px;border-radius:12px;overflow:hidden;border:3px solid #c9962b;background:radial-gradient(circle at 50% 40%,#a3223d,#4a0f1c 82%);box-shadow:inset 0 0 18px rgba(0,0,0,.65),0 2px 0 rgba(255,255,255,.6)}
+.lt-vdig{position:absolute;inset:0;display:grid;place-items:center;font:900 4.8rem/1 Nunito,sans-serif;color:#ffe58d;text-shadow:0 0 22px rgba(255,210,90,.9),0 3px 0 #a8761c}
+.lt-vcaja.listo .lt-vdig{animation:ltDig 1.6s ease-in-out infinite}
+.lt-rasca{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.lt-prog{height:6px;margin:8px 4px 0;border-radius:99px;background:rgba(122,26,46,.18);overflow:hidden}
+.lt-prog b{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffe58d,#c9962b,#a3223d);transition:width .25s}
+.lt-t-pie{display:flex;justify-content:space-between;gap:6px;margin-top:9px;font:700 .56rem Nunito,sans-serif;letter-spacing:.05em;color:#7a4a34;text-align:left}
+.lt-t-pie span:last-child{text-align:right}
+.lt-sello{position:absolute;right:6px;top:58px;padding:3px 10px;border:3px double #c0152f;border-radius:6px;color:#c0152f;font:900 .95rem Nunito,sans-serif;letter-spacing:.1em;background:rgba(255,250,240,.55);opacity:0;transform:rotate(-14deg);pointer-events:none}
+.lt-sello.on{animation:ltSello .55s cubic-bezier(.3,1.5,.5,1) forwards}
+.lt-ayuda{margin-top:12px;font:800 .86rem Nunito,sans-serif;color:#ffe9a8;animation:ltLate 1.6s ease-in-out infinite}
+.lt-digito{margin-top:12px;padding:12px 12px 14px;border-radius:14px;background:linear-gradient(180deg,#1a0a10,#2e1119);border:2px solid #c9962b;box-shadow:inset 0 0 22px rgba(0,0,0,.8);animation:ltEntra .8s cubic-bezier(.3,1.3,.5,1) both}
+.lt-dig-t{font:900 .66rem Nunito,sans-serif;letter-spacing:.3em;color:#ffe9a8}
+.lt-dig{margin:2px 0;font:900 4.2rem/1.05 Nunito,sans-serif;color:#ffe58d;text-shadow:0 0 24px rgba(255,210,90,.95),0 3px 0 #a8761c;animation:ltDig 1.6s ease-in-out infinite}
+.lt-frase{font:700 .92rem/1.45 Nunito,sans-serif;color:#fff}
+@keyframes ltSube{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-420px);opacity:0}}
+@keyframes ltNieve{to{background-position:90px 220px,80px 190px}}
+@keyframes ltLed{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ltLate{50%{transform:scale(1.05)}}
+@keyframes ltCae{0%{transform:translateY(-130px) scale(.5);opacity:0}35%{opacity:1}62%{transform:translateY(0) scale(1.1)}80%{transform:translateY(-9px) scale(1)}100%{transform:none;opacity:1}}
+@keyframes ltEntra{from{opacity:0;transform:translateY(34px) rotate(-3deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes ltSello{from{opacity:0;transform:rotate(-14deg) scale(2.4)}to{opacity:.92;transform:rotate(-14deg) scale(1)}}
+@media(max-width:340px){.lt-hueco{width:58px;height:58px}.lt-bandeja{gap:8px;padding:10px 8px}.lt-tit{font-size:2.1rem}}
+@keyframes ltDig{50%{transform:scale(1.08);filter:brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){.lt-bokeh i,.lt-nieve,.lt-btn,.lt-ayuda,.lt-dig,.lt-vcaja.listo .lt-vdig{animation:none}}
+
+/* ===== PUERTA 19 · DECORA EL ÁRBOL ===== */
+.ar{position:relative;overflow:hidden;margin-top:12px;padding:14px 12px 16px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#220610 100%);border:2px solid rgba(244,208,111,.7);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.45);color:#fff;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.ar-nieve{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.4;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.6px);background-size:90px 90px,60px 60px;background-position:0 0,20px 30px;animation:arNieve 16s linear infinite}
+.ar.magia .ar-nieve{opacity:.85;animation-duration:6s}
+.ar-bokeh{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ar-bokeh i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.5),rgba(255,200,120,.08) 70%,transparent);animation:arSube var(--t) linear infinite;animation-delay:var(--d)}
+.ar-tit{font:400 2.3rem/1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.55)}
+.ar-sub{margin-top:3px;font:900 .6rem Nunito,sans-serif;letter-spacing:.26em;color:#ffe9a8}
+.ar-puntos{display:flex;justify-content:center;gap:7px;margin:10px 0 2px}
+.ar-puntos i{width:11px;height:11px;border-radius:50%;border:2px solid #c9962b;background:transparent;transition:background .3s,box-shadow .3s}
+.ar-puntos i.on{background:#ffe58d;box-shadow:0 0 8px #ffd24a}
+.ar-arbol{position:relative;width:100%;max-width:300px;aspect-ratio:300/340;margin:6px auto 0;touch-action:manipulation}
+.ar-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ar-aura{position:absolute;left:50%;top:44%;width:120%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,160,70,.18) 45%,transparent 70%);opacity:0;transition:opacity 1.6s;pointer-events:none}
+.ar-arbol.on .ar-aura{opacity:1;animation:arAura 3s ease-in-out infinite}
+.ar-luz{fill:#41634f;transition:fill .6s}
+.ar-arbol.on .ar-luz{fill:var(--c);filter:drop-shadow(0 0 3px var(--c));animation:arParp 1.3s ease-in-out infinite;animation-delay:var(--d)}
+.ar-gar{fill:none;stroke:url(#arOro);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-in-out}
+.ar-gar.on{stroke-dashoffset:0}
+.ar-bri{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1.5 5;opacity:0;transition:opacity 1s}
+.ar-bri.on{opacity:.85}
+.ar-capa{position:absolute;inset:0;pointer-events:none}
+.ar-hueco{position:absolute;width:12.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px dashed rgba(255,233,168,.5);animation:arHueco 2.4s ease-in-out infinite}
+.ar-arbol.arr .ar-hueco{border-color:#ffe58d;box-shadow:0 0 12px rgba(255,229,141,.75)}
+.ar-hueco.cerca{background:rgba(255,229,141,.38);scale:1.25}
+.ar-hueco.ocupado{display:none}
+.ar-colg{position:absolute;width:13.2%;aspect-ratio:40/52;translate:-50% -60%}
+.ar-colg svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 0;animation:arCuelga 1.9s ease-out both;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.ar-chis{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px #ffd24a;animation:arChis .7s ease-out forwards}
+.ar-top{position:absolute;left:50%;top:6%;width:17%;aspect-ratio:1;translate:-50% -50%;opacity:0;pointer-events:none}
+.ar-top svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,120,150,.95))}
+.ar-top.on{animation:arSube2 1.4s cubic-bezier(.3,1.4,.5,1) forwards}
+.ar-top.on svg{animation:arLate 1.3s ease-in-out 1.4s infinite}
+.ar-cartel{position:relative;min-height:54px;margin:10px auto 0;padding:9px 14px;max-width:310px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(#1a0a10,#2e1119);border:2px solid #c9962b;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.ar-cartel span{display:block;font:800 .94rem/1.35 Nunito,sans-serif;color:#ffe9a8;animation:arTxt .5s ease both}
+.ar-cartel.adj span{display:grid;gap:0}
+.ar-cartel.adj small{font:900 .64rem Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffe9a8;opacity:.85}
+.ar-cartel.adj b{font:400 2.2rem/1.05 var(--cur);color:#ffe58d;text-shadow:0 0 14px rgba(255,210,90,.7)}
+.ar-cartel.fin span{font:400 1.9rem/1.1 var(--cur);color:#ffe58d;text-shadow:0 0 14px rgba(255,210,90,.7)}
+.ar-bandeja{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:310px;margin:12px auto 0;padding:10px;border-radius:16px;background:linear-gradient(#3a0c18,#1d0610);border:2px solid rgba(244,208,111,.55);box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 6px 14px rgba(0,0,0,.4);max-height:260px;overflow:hidden;transition:max-height .8s,opacity .6s,margin .8s,padding .8s,border-width .8s}
+.ar-bandeja.fin{max-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
+.ar-orn{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,233,168,.16),rgba(0,0,0,.25));border:1.5px solid rgba(244,208,111,.3);touch-action:none;cursor:grab}
+.ar-orn svg{width:62%;height:auto;aspect-ratio:40/52;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));transition:transform .2s}
+.ar-orn:hover svg{transform:scale(1.1)}
+.ar-orn.usado{visibility:hidden}
+.ar-orn.arr{opacity:.35}
+.ar-flota{position:fixed;left:0;top:0;width:58px;height:75px;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5));transition:scale .15s}
+.ar-flota svg{width:100%;height:100%;overflow:visible}
+@keyframes arSube{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-420px);opacity:0}}
+@keyframes arNieve{to{background-position:90px 220px,80px 190px}}
+@keyframes arHueco{50%{opacity:.55}}
+@keyframes arCuelga{0%{transform:translateY(-26px) rotate(0);opacity:0}30%{transform:translateY(4px) rotate(0);opacity:1}45%{transform:rotate(16deg)}62%{transform:rotate(-11deg)}78%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes arChis{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes arTxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes arParp{50%{opacity:.45}}
+@keyframes arAura{50%{opacity:.7;transform:scale(1.04)}}
+@keyframes arSube2{0%{opacity:0;transform:translateY(140px) scale(.2) rotate(-35deg)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes arLate{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.ar-nieve,.ar-bokeh i,.ar-hueco,.ar-arbol.on .ar-luz,.ar-arbol.on .ar-aura,.ar-top.on svg{animation:none}}
+@media(max-width:340px){.ar-tit{font-size:2.05rem}.ar-bandeja{gap:6px;padding:8px}}
 </style>
 </head>
 <body>
@@ -1007,10 +1128,44 @@ this.remove()">`,
       digito:"7"
     }
   },
-  19:{emoji:"🎁",titulo:"Día 19",texto:"Sorpresa pendiente",foto:"",vale:""},
+  19:{
+    emoji:"🎄",
+    titulo:"El árbol de Navidad",
+    texto:"🎄 Cuelga cada adorno en su sitio 🎄",
+    foto:"",
+    vale:"",
+    palabra:"espumillon",
+    pista:"Largo y brillante me enredo en las ramas; me llaman como la espuma, pero no vivo en el mar. ¿Quién soy? 🎄",
+    arbol:{
+      prefijo:"Eres",
+      final:"Feliz Navidad, mi amor 💖",
+      adornos:[
+        {t:"bola",     frase:"Cariñosa"},
+        {t:"dorada",   frase:"Dulce"},
+        {t:"baston",   frase:"Divertida"},
+        {t:"corazon",  frase:"Detallista"},
+        {t:"estrella", frase:"Preciosa"},
+        {t:"campana",  frase:"Decidida"},
+        {t:"copo",     frase:"Atenta"},
+        {t:"regalo",   frase:"Valiente"}
+      ]
+    }
+  },
   20:{emoji:"🎁",titulo:"Día 20",texto:"Sorpresa pendiente",foto:"",vale:""},
   21:{emoji:"🎁",titulo:"Día 21",texto:"Sorpresa pendiente",foto:"",vale:""},
-  22:{emoji:"🎁",titulo:"Día 22",texto:"Sorpresa pendiente",foto:"",vale:""},
+  22:{
+    emoji:"🍀",
+    titulo:"Sorteo de Navidad",
+    texto:"🍀 Hoy se canta el premio gordo 🍀",
+    foto:"",
+    vale:"",
+    loteria:{
+      palabras:["MI","PREMIO","GORDO"],
+      mensaje:"Mi premio gordo eres tú 💖",
+      numero:"07331",
+      digito:"2"
+    }
+  },
   23:{emoji:"🎁",titulo:"Día 23",texto:"Sorpresa pendiente",foto:"",vale:""},
 
   24:{
@@ -4060,6 +4215,8 @@ function ver(d) {
   if (c.certificado) certificado(c.certificado,$("#qz"));
   if (c.caducidad) caducidad17(c.caducidad,$("#qz"));
   if (c.piano) pianoNavidad(c.piano,$("#qz"));
+  if (c.loteria) loteriaNavidad(c.loteria,$("#qz"));
+  if (c.arbol) arbolNavidad(c.arbol,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
@@ -4532,6 +4689,1266 @@ function cajaFuerte(c, el) {
       audio = null;
     }
   }, 1000);
+}
+
+
+// ==========================================
+// DECORA EL ÁRBOL — PUERTA 19
+// ==========================================
+
+function arbolNavidad(c, el) {
+  const ADORNOS = c.adornos;
+  const N = ADORNOS.length;
+  const HUECOS = [
+    [150, 100], [122, 152], [180, 156], [104, 214],
+    [150, 228], [196, 214], [72, 264], [228, 264]
+  ];
+  const COLORES = ["#ff4d4d", "#ffd24a", "#4dd27a", "#4da6ff", "#ff7ad9"];
+  const ESCALA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+
+  let audio = null;
+  let master = null;
+  let ruido = null;
+  let relojes = [];
+  let uid = 0;
+  let colgados = 0;
+  let ocupados = Array(HUECOS.length).fill(false);
+  let arrastre = null;
+  let terminado = false;
+
+  const vivo = () => el.isConnected;
+
+  // ---------- ICONOS ----------
+  const icono = tipo => {
+    const id = "ar" + (++uid);
+    const cuerda = (y) => `<line x1="20" y1="0" x2="20" y2="${y}" stroke="#e9c25a" stroke-width="1.5"/>`;
+    const grad = (a, b, d) => `<radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
+    let cuerpo = "";
+
+    if (tipo === "bola") {
+      cuerpo = `<defs>${grad("#ff9aa8", "#d6283f", "#7a1020")}</defs>${cuerda(9)}
+        <rect x="15.5" y="7" width="9" height="6" rx="1.5" fill="#e9c25a"/>
+        <circle cx="20" cy="31" r="17" fill="url(#${id})"/>
+        <path d="M5 27 Q20 36 35 27" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/>
+        <ellipse cx="13" cy="23" rx="3.6" ry="6" fill="rgba(255,255,255,.6)" transform="rotate(25 13 23)"/>`;
+    } else if (tipo === "dorada") {
+      cuerpo = `<defs>${grad("#fff3b8", "#e0a21a", "#8a5f14")}</defs>${cuerda(9)}
+        <rect x="15.5" y="7" width="9" height="6" rx="1.5" fill="#a3223d"/>
+        <circle cx="20" cy="31" r="17" fill="url(#${id})"/>
+        <path d="M20 14 L30 31 L20 48 L10 31Z" fill="none" stroke="#a3223d" stroke-width="2" opacity=".75"/>
+        <circle cx="20" cy="31" r="3" fill="#a3223d"/>
+        <ellipse cx="13" cy="23" rx="3.6" ry="6" fill="rgba(255,255,255,.65)" transform="rotate(25 13 23)"/>`;
+    } else if (tipo === "baston") {
+      cuerpo = `<line x1="17" y1="0" x2="17" y2="7" stroke="#e9c25a" stroke-width="1.5"/>
+        <path d="M27 50 V19 A9 9 0 0 0 9 19 V22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <path d="M27 50 V19 A9 9 0 0 0 9 19 V22" fill="none" stroke="#d6283f" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 6"/>
+        <path d="M27 48 V19 A9 9 0 0 0 11 15" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6" stroke-linecap="round"/>`;
+    } else if (tipo === "corazon") {
+      cuerpo = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fa6"/><stop offset=".55" stop-color="#e0314f"/><stop offset="1" stop-color="#8a1228"/></linearGradient></defs>${cuerda(17)}
+        <path d="M20 49 C2 36 3 19 13 16 C17.5 14.8 20 18 20 20.5 C20 18 22.5 14.8 27 16 C37 19 38 36 20 49Z" fill="url(#${id})"/>
+        <ellipse cx="12" cy="23" rx="3" ry="5" fill="rgba(255,255,255,.55)" transform="rotate(25 12 23)"/>`;
+    } else if (tipo === "estrella") {
+      const pts = Array.from({length:10}, (_, k) => {
+        const r = k % 2 ? 7.6 : 18;
+        const a = -Math.PI / 2 + k * Math.PI / 5;
+        return (20 + Math.cos(a) * r).toFixed(1) + "," + (31 + Math.sin(a) * r).toFixed(1);
+      }).join(" ");
+      cuerpo = `<defs>${grad("#fffbd0", "#ffd24a", "#b8801c")}</defs>${cuerda(14)}
+        <polygon points="${pts}" fill="url(#${id})" stroke="#b8801c" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="20" cy="31" r="2.6" fill="#fff" opacity=".8"/>`;
+    } else if (tipo === "campana") {
+      cuerpo = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8801c"/><stop offset=".4" stop-color="#fff0a8"/><stop offset="1" stop-color="#a8761c"/></linearGradient></defs>${cuerda(12)}
+        <path d="M20 12 C12 12 12 22 10.5 30 C9.5 36 6 38 6 41 H34 C34 38 30.5 36 29.5 30 C28 22 28 12 20 12Z" fill="url(#${id})" stroke="#a8761c" stroke-width="1"/>
+        <circle cx="20" cy="44" r="3.8" fill="#d9a22a"/>
+        <path d="M14 9 Q20 14 26 9 Q20 5 14 9Z" fill="#d6283f"/>`;
+    } else if (tipo === "copo") {
+      const brazo = `<line x1="0" y1="0" x2="0" y2="-16"/><line x1="0" y1="-8" x2="-4.5" y2="-12.5"/><line x1="0" y1="-8" x2="4.5" y2="-12.5"/>`;
+      cuerpo = `${cuerda(13)}<g transform="translate(20 31)" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 3px #9ad8ff)">
+        ${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})">${brazo}</g>`).join("")}</g>`;
+    } else {
+      cuerpo = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8465e"/><stop offset="1" stop-color="#8a1228"/></linearGradient></defs>${cuerda(21)}
+        <rect x="7" y="25" width="26" height="22" rx="2.5" fill="url(#${id})"/>
+        <rect x="7" y="25" width="26" height="6" rx="2" fill="#a3223d"/>
+        <rect x="17.5" y="25" width="5" height="22" fill="#ffd24a"/>
+        <rect x="7" y="34" width="26" height="4.5" fill="#ffd24a" opacity=".9"/>
+        <path d="M20 25 C12 14 6 22 20 25 C34 22 28 14 20 25Z" fill="#ffd24a" stroke="#b8801c" stroke-width="1"/>`;
+    }
+    return `<svg viewBox="0 0 40 52" aria-hidden="true">${cuerpo}</svg>`;
+  };
+
+  // ---------- ESCENA ----------
+  const luces = (() => {
+    const tiers = [[38, 130, 56], [86, 206, 86], [150, 280, 112]];
+    const dentro = (x, y) => tiers.some(([ay, by, w]) =>
+      y > ay + 14 && y < by - 14 && Math.abs(x - 150) < w * (y - ay) / (by - ay) - 12);
+    const out = [];
+    let s = 7;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (let k = 0; k < 2000 && out.length < 20; k++) {
+      const x = 40 + rnd() * 220, y = 44 + rnd() * 236;
+      if (!dentro(x, y)) continue;
+      if (HUECOS.some(([hx, hy]) => Math.hypot(hx - x, hy - y) < 26)) continue;
+      if (out.some(([ox, oy]) => Math.hypot(ox - x, oy - y) < 21)) continue;
+      out.push([x, y]);
+    }
+    return out;
+  })();
+
+  const bokeh = Array.from({length:9}, (_, k) =>
+    `<i style="--s:${24 + (k * 13) % 38}px;--x:${(k * 11 + 4) % 92}%;--t:${9 + (k * 3) % 8}s;--d:${(-k * 1.7).toFixed(1)}s"></i>`
+  ).join("");
+
+  el.innerHTML = `
+    <div class="ar">
+      <div class="ar-bokeh">${bokeh}</div>
+      <div class="ar-nieve"></div>
+      <div class="ar-tit">Decora el árbol</div>
+      <div class="ar-sub">CUELGA CADA ADORNO EN EL ÁRBOL</div>
+      <div class="ar-puntos">${ADORNOS.map(() => "<i></i>").join("")}</div>
+      <div class="ar-arbol">
+        <div class="ar-aura"></div>
+        <svg class="ar-svg" viewBox="0 0 300 340" aria-hidden="true">
+          <defs>
+            <linearGradient id="arV1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34a468"/><stop offset="1" stop-color="#16603f"/></linearGradient>
+            <linearGradient id="arV2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a56"/><stop offset="1" stop-color="#10492f"/></linearGradient>
+            <linearGradient id="arV3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#217549"/><stop offset="1" stop-color="#0b3a28"/></linearGradient>
+            <linearGradient id="arTronco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2214"/><stop offset=".5" stop-color="#8a4a2a"/><stop offset="1" stop-color="#3a1a10"/></linearGradient>
+            <linearGradient id="arOro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#e0a21a"/><stop offset="1" stop-color="#ffe58d"/></linearGradient>
+            <radialGradient id="arSuelo" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d7ea"/></radialGradient>
+          </defs>
+          <rect x="133" y="270" width="34" height="50" rx="4" fill="url(#arTronco)"/>
+          <path d="M150 150 L262 280 Q150 306 38 280 Z" fill="url(#arV3)" stroke="#0b3a28" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M150 86 L236 206 Q150 228 64 206 Z" fill="url(#arV2)" stroke="#0e3d29" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M150 38 L206 130 Q150 148 94 130 Z" fill="url(#arV1)" stroke="#12503a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M150 44 L112 108 M150 92 L96 178 M150 156 L74 250" stroke="rgba(255,255,255,.1)" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="150" cy="322" rx="132" ry="15" fill="url(#arSuelo)"/>
+          <rect x="52" y="299" width="30" height="24" rx="3" fill="#a3223d"/><rect x="64" y="299" width="6" height="24" fill="#ffd24a"/><rect x="52" y="308" width="30" height="5" fill="#ffd24a" opacity=".9"/>
+          <rect x="222" y="304" width="28" height="20" rx="3" fill="#e0a21a"/><rect x="233" y="304" width="6" height="20" fill="#a3223d"/>
+          ${luces.map(([x, y], k) => `<circle class="ar-luz" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" style="--c:${COLORES[k % COLORES.length]};--d:${((k * .23) % 1.3).toFixed(2)}s"/>`).join("")}
+          ${["M126 88 Q150 114 176 92", "M104 138 Q150 178 198 138", "M66 206 Q150 262 234 206", "M56 262 Q150 302 244 262"].map(d =>
+            `<path class="ar-gar" pathLength="1" d="${d}"/><path class="ar-bri" d="${d}"/>`).join("")}
+        </svg>
+        <div class="ar-capa">
+          ${HUECOS.map(([x, y], k) => `<span class="ar-hueco" data-k="${k}" style="left:${(x / 3).toFixed(2)}%;top:${(y / 3.4).toFixed(2)}%"></span>`).join("")}
+        </div>
+        <div class="ar-top"><svg viewBox="0 0 40 40"><defs><linearGradient id="arCor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3c4"/><stop offset=".5" stop-color="#ff4d78"/><stop offset="1" stop-color="#b3122e"/></linearGradient></defs><path d="M20 37 C2 25 3 9 12 6.5 C16.5 5.3 20 8.5 20 11.5 C20 8.5 23.5 5.3 28 6.5 C37 9 38 25 20 37Z" fill="url(#arCor)" stroke="#ffe58d" stroke-width="1.4"/><ellipse cx="12" cy="14" rx="3" ry="4.6" fill="rgba(255,255,255,.6)" transform="rotate(25 12 14)"/></svg></div>
+      </div>
+      <div class="ar-cartel"><span>Arrastra un adorno hasta el árbol 👆</span></div>
+      <div class="ar-bandeja">
+        ${ADORNOS.map((a, k) => `<div class="ar-orn" data-k="${k}" role="button" aria-label="Adorno ${k + 1}">${icono(a.t)}</div>`).join("")}
+      </div>
+    </div>
+  `;
+
+  const raiz = el.querySelector(".ar");
+  const arbol = el.querySelector(".ar-arbol");
+  const capa = el.querySelector(".ar-capa");
+  const cartel = el.querySelector(".ar-cartel");
+  const bandeja = el.querySelector(".ar-bandeja");
+  const puntos = [...el.querySelectorAll(".ar-puntos i")];
+  const huecos = [...el.querySelectorAll(".ar-hueco")];
+
+  // ---------- AUDIO ----------
+  const impulso = () => {
+    const dur = 2.2;
+    const n = Math.floor(audio.sampleRate * dur);
+    const buf = audio.createBuffer(2, n, audio.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 2.6);
+    }
+    return buf;
+  };
+
+  const iniciarAudio = () => {
+    if (audio) { try { audio.resume(); } catch (e) {} return; }
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      master = audio.createGain();
+      master.gain.value = .9;
+      const rev = audio.createConvolver();
+      rev.buffer = impulso();
+      const mojado = audio.createGain();
+      mojado.gain.value = .32;
+      master.connect(audio.destination);
+      master.connect(rev);
+      rev.connect(mojado);
+      mojado.connect(audio.destination);
+      const n = Math.floor(audio.sampleRate * .6);
+      ruido = audio.createBuffer(1, n, audio.sampleRate);
+      const dn = ruido.getChannelData(0);
+      for (let k = 0; k < n; k++) dn[k] = Math.random() * 2 - 1;
+    } catch (e) { audio = null; }
+  };
+
+  const tono = (f, ret, dur, tipo, vol) => {
+    if (audio) tonoAbs(f, audio.currentTime + ret, dur, tipo, vol);
+  };
+
+  const tonoAbs = (f, t, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      o.type = tipo || "sine";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol || .1, t + .012);
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(v);
+      v.connect(master);
+      o.start(t);
+      o.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const campana = (f, ret, vol) => {
+    [[1, 1, 1.5], [2.76, .32, .9], [5.4, .12, .5]].forEach(([k, a, d]) => tono(f * k, ret || 0, d, "sine", (vol || .1) * a));
+  };
+
+  // «Campana sobre campana» (villancico tradicional), en Fa mayor,
+  // con melodía de celesta, arpegios, bajo y cascabeles.
+  const C4 = 261.63, E4 = 329.63, F4 = 349.23, G4 = 392, A4 = 440, Bb4 = 466.16, B4 = 493.88;
+  const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46;
+
+  const ACORDES = {
+    F:  {b: 87.31,  t: [174.61, 220, 261.63]},
+    C:  {b: 130.81, t: [196, 261.63, 329.63]},
+    Gm: {b: 98,     t: [196, 233.08, 293.66]},
+    Bb: {b: 116.54, t: [233.08, 293.66, 349.23]}
+  };
+
+  const L1 = {n: [F4,F4,F4,F4,E4,F4,G4,E4,C4], d: [1,1,1,1,1,1,1,2,3], a: [[0,"F"],[4,"C"]]};
+  const L2 = {n: [G4,G4,A4,Bb4,A4,G4,A4,G4,F4], d: [1,1,1,1,1,1,1,2,3], a: [[0,"Gm"],[4,"C"],[7,"F"]]};
+  const L3 = {n: [A4,C5,C5,D5,C5,Bb4,D5,C5], d: [1,1,1,1,1,1,2,4], a: [[0,"F"],[3,"Bb"],[6,"F"]]};
+  const L4 = {n: [C5,D5,C5,D5,E5,F5,A4], d: [1,1,1,1,1,2,5], a: [[0,"C"],[5,"F"]]};
+  const L5 = {n: [D5,C5,Bb4,A4,G4,F4], d: [1,1,1,1,2,6], a: [[0,"Bb"],[3,"F"]]};
+  const M1 = {n: [A4,Bb4,A4,G4,F4,C5,D5,C5,Bb4,A4], d: [1,1,1,1,2,1,1,1,1,2], a: [[0,"F"],[5,"Bb"]]};
+  const M2 = {n: [C5,C5,B4,G4,C5,Bb4,A4,G4,F4], d: [1,1,1,1,1,1,1,2,3], a: [[0,"C"],[5,"F"]]};
+
+  const SECCIONES = [
+    {fr: [L1], mel: .11, oct: .3, arp: .034, bajo: .06, cas: .012}
+  ];
+
+  const celesta = (f, t, dur, vol) => {
+    tonoAbs(f, t, dur, "sine", vol);
+    tonoAbs(f * 2, t, dur * .55, "sine", vol * .34);
+    tonoAbs(f * 3, t, dur * .3, "sine", vol * .14);
+    tonoAbs(f * 5.4, t, .09, "sine", vol * .05);
+  };
+
+  const pluck = (f, t, vol) => {
+    tonoAbs(f, t, .55, "triangle", vol);
+    tonoAbs(f * 2, t, .25, "sine", vol * .3);
+  };
+
+  const cascabel = (t, vol) => {
+    try {
+      if (!audio || !ruido || vol <= 0) return;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      s.buffer = ruido;
+      f.type = "highpass";
+      f.frequency.value = 6200;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol, t + .004);
+      v.gain.exponentialRampToValueAtTime(.0001, t + .07);
+      s.connect(f);
+      f.connect(v);
+      v.connect(master);
+      s.start(t, Math.random() * .5);
+      s.stop(t + .09);
+    } catch (e) {}
+  };
+
+  const villancico = () => {
+    const P = .24;
+    const inicio = audio.currentTime + .2;
+    const T0 = inicio + .55;
+    const trabajos = [];
+    let beat = 0;
+
+    SECCIONES.forEach(sec => sec.fr.forEach(fr => {
+      const total = fr.d.reduce((x, y) => x + y, 0);
+      trabajos.push({t: T0 + beat * P, fr, sec, total});
+      beat += total;
+    }));
+    const fin = T0 + beat * P;
+
+    // Introducción con un arpegio de celesta.
+    [F4, A4, C5, F5].forEach((f, k) => {
+      celesta(f, inicio + k * .11, 1.2, .09);
+      pluck(f / 2, inicio + k * .11, .03);
+    });
+    cascabel(inicio, .02); cascabel(inicio + .11, .015); cascabel(inicio + .22, .015); cascabel(inicio + .33, .02);
+
+    const programar = tr => {
+      const {t, fr, sec, total} = tr;
+      const inicios = [];
+      let acc = 0;
+      fr.n.forEach((f, k) => {
+        inicios.push(acc);
+        const tt = t + acc * P;
+        const dur = fr.d[k] * P * 1.9;
+        celesta(f, tt, dur, sec.mel);
+        if (sec.oct) celesta(f * 2, tt, dur * .8, sec.mel * sec.oct);
+        acc += fr.d[k];
+      });
+
+      for (let e = 0; e < total; e++) {
+        const k = inicios.filter(x => x <= e).length - 1;
+        let nom = fr.a[0][1];
+        fr.a.forEach(([desde, n]) => { if (desde <= k) nom = n; });
+        const ac = ACORDES[nom];
+        const te = t + e * P;
+        const pos = e % 6;
+
+        if (pos === 0) tonoAbs(ac.b, te, .7, "sine", sec.bajo);
+        if (pos === 3) tonoAbs(ac.b, te, .4, "sine", sec.bajo * .55);
+        pluck(ac.t[[0, 1, 2, 1, 2, 1][pos]], te, sec.arp);
+        if (sec.cas) cascabel(te, pos % 3 === 0 ? sec.cas * 1.5 : sec.cas);
+      }
+    };
+
+    let sig = 0;
+    const reloj = setInterval(() => {
+      if (!audio || !vivo()) { clearInterval(reloj); return; }
+      while (sig < trabajos.length && audio.currentTime + 3 > trabajos[sig].t) programar(trabajos[sig++]);
+      if (sig >= trabajos.length) clearInterval(reloj);
+    }, 300);
+    relojes.push(reloj);
+
+    // Cierre: acorde de Fa y destello final.
+    setTimeout(() => {
+      if (!audio || !vivo()) return;
+      const t = audio.currentTime + .05;
+      [F4, A4, C5, F5].forEach((f, k) => celesta(f, t + k * .08, 2.2, .1));
+      [87.31, 174.61, 220, 261.63].forEach(f => tonoAbs(f, t, 2.4, "sine", .05));
+      cascabel(t, .03); cascabel(t + .1, .02); cascabel(t + .2, .02);
+      [1396.9, 1760, 2093].forEach((f, k) => celesta(f, t + .35 + k * .14, 1.2, .04));
+    }, Math.max(0, (fin - audio.currentTime) * 1000));
+
+    return fin - audio.currentTime + 1;
+  };
+
+  const cerrarAudio = () => {
+    relojes.forEach(clearInterval);
+    relojes = [];
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  // ---------- LÓGICA ----------
+  const cartelTxt = (txt, fin, adj) => {
+    cartel.classList.toggle("fin", !!fin);
+    cartel.classList.toggle("adj", !!adj);
+    cartel.innerHTML = adj
+      ? `<span><small>${c.prefijo || "Eres"}</small><b>${txt}</b></span>`
+      : `<span>${txt}</span>`;
+  };
+
+  const chispas = (x, y) => {
+    for (let k = 0; k < 8; k++) {
+      const i = document.createElement("i");
+      const a = k / 8 * Math.PI * 2;
+      i.className = "ar-chis";
+      i.style.left = (x / 3).toFixed(2) + "%";
+      i.style.top = (y / 3.4).toFixed(2) + "%";
+      i.style.setProperty("--dx", Math.round(Math.cos(a) * 28) + "px");
+      i.style.setProperty("--dy", Math.round(Math.sin(a) * 28) + "px");
+      capa.appendChild(i);
+      setTimeout(() => i.remove(), 800);
+    }
+  };
+
+  const colgar = (k, h) => {
+    if (ocupados[h] || terminado) return;
+    ocupados[h] = true;
+    const [x, y] = HUECOS[h];
+    const orn = el.querySelector(`.ar-orn[data-k="${k}"]`);
+    orn.classList.add("usado");
+    huecos[h].classList.add("ocupado");
+
+    const d = document.createElement("div");
+    d.className = "ar-colg";
+    d.style.left = (x / 3).toFixed(2) + "%";
+    d.style.top = (y / 3.4).toFixed(2) + "%";
+    d.innerHTML = icono(ADORNOS[k].t);
+    capa.appendChild(d);
+    chispas(x, y);
+
+    puntos[colgados].classList.add("on");
+    campana(ESCALA[colgados % ESCALA.length], 0, .11);
+    campana(ESCALA[colgados % ESCALA.length] * 2, .08, .05);
+    if (navigator.vibrate) navigator.vibrate(35);
+
+    colgados++;
+    const frase = ADORNOS[k].frase;
+    if (/\s/.test(frase.trim())) cartelTxt("✦ " + frase + " ✦");
+    else cartelTxt(frase, false, true);
+
+    if (colgados === N) {
+      terminado = true;
+      setTimeout(final, 2600);
+    }
+  };
+
+  const cercano = (px, py) => {
+    const r0 = arbol.getBoundingClientRect();
+    const esc = r0.width / 300;
+    let mejor = -1, md = 1e9;
+    HUECOS.forEach(([x, y], h) => {
+      if (ocupados[h]) return;
+      const d = Math.hypot(r0.left + x * esc - px, r0.top + y * esc - py);
+      if (d < md) { md = d; mejor = h; }
+    });
+    const umbral = Math.max(46, 40 * esc + 18);
+    return md <= umbral ? mejor : -1;
+  };
+
+  const libreOrden = () => {
+    const h = ocupados.findIndex(o => !o);
+    return h;
+  };
+
+  bandeja.querySelectorAll(".ar-orn").forEach(orn => {
+    orn.addEventListener("pointerdown", e => {
+      if (terminado || orn.classList.contains("usado") || arrastre) return;
+      e.preventDefault();
+      iniciarAudio();
+      const k = +orn.dataset.k;
+      const flota = document.createElement("div");
+      flota.className = "ar-flota";
+      flota.innerHTML = icono(ADORNOS[k].t);
+      document.body.appendChild(flota);
+      orn.classList.add("arr");
+      arbol.classList.add("arr");
+      arrastre = {k, orn, flota, x0: e.clientX, y0: e.clientY, mov: false, h: -1, id: e.pointerId};
+      mover(e);
+      window.addEventListener("pointermove", mover);
+      window.addEventListener("pointerup", soltar);
+      window.addEventListener("pointercancel", soltar);
+    });
+    orn.addEventListener("contextmenu", e => e.preventDefault());
+  });
+
+  function mover(e) {
+    if (!arrastre) return;
+    const a = arrastre;
+    if (Math.hypot(e.clientX - a.x0, e.clientY - a.y0) > 8) a.mov = true;
+    a.flota.style.transform = `translate(${e.clientX - 29}px, ${e.clientY - 56}px)`;
+    const h = cercano(e.clientX, e.clientY);
+    if (h !== a.h) {
+      huecos.forEach(x => x.classList.remove("cerca"));
+      if (h >= 0) huecos[h].classList.add("cerca");
+      a.h = h;
+    }
+  }
+
+  function soltar(e) {
+    if (!arrastre) return;
+    const a = arrastre;
+    arrastre = null;
+    window.removeEventListener("pointermove", mover);
+    window.removeEventListener("pointerup", soltar);
+    window.removeEventListener("pointercancel", soltar);
+    huecos.forEach(x => x.classList.remove("cerca"));
+    arbol.classList.remove("arr");
+    a.orn.classList.remove("arr");
+    a.flota.remove();
+
+    if (!vivo()) return;
+    let h = a.mov ? cercano(e.clientX, e.clientY) : libreOrden();
+    if (h >= 0) colgar(a.k, h);
+  }
+
+  // ---------- FINAL ----------
+  const final = () => {
+    if (!vivo()) return;
+    cartelTxt("✨ ¡Falta la magia final! ✨", false, false);
+    bandeja.classList.add("fin");
+
+    const gar = [...arbol.querySelectorAll(".ar-gar")];
+    const bri = [...arbol.querySelectorAll(".ar-bri")];
+    gar.forEach((g, k) => {
+      g.style.transitionDelay = (.6 + k * .55) + "s";
+      setTimeout(() => { if (vivo()) { g.classList.add("on"); tono(660 + k * 110, 0, .5, "triangle", .05); } }, 10);
+    });
+    setTimeout(() => { if (vivo()) bri.forEach(b => b.classList.add("on")); }, 3200);
+
+    setTimeout(() => {
+      if (!vivo()) return;
+      arbol.classList.add("on");
+      raiz.classList.add("magia");
+      [1046, 1318, 1568, 2093].forEach((f, k) => tono(f, k * .1, .6, "sine", .06));
+    }, 3600);
+
+    setTimeout(() => {
+      if (!vivo()) return;
+      raiz.querySelector(".ar-top").classList.add("on");
+      cartelTxt(c.final || "Feliz Navidad, mi amor 💖", true);
+      const dur = villancico();
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 140]);
+      if (window.confetti) {
+        const oro = ["#ffd24a","#f4d06f","#ffe58d","#c9962b"];
+        confetti({particleCount:110, spread:100, origin:{y:.45}, shapes:["star"], scalar:1.3, colors:oro});
+        setTimeout(() => confetti({particleCount:60, angle:60, spread:70, origin:{x:0, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+        setTimeout(() => confetti({particleCount:60, angle:120, spread:70, origin:{x:1, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+      }
+      setTimeout(cerrarAudio, (dur + 2) * 1000);
+    }, 4700);
+  };
+
+  const vigila = setInterval(() => {
+    if (!vivo()) {
+      clearInterval(vigila);
+      cerrarAudio();
+      if (arrastre) { try { arrastre.flota.remove(); } catch (e) {} arrastre = null; }
+    }
+  }, 1000);
+}
+
+
+// ==========================================
+// EL GORDO DEL AMOR — PUERTA 22
+// ==========================================
+
+function loteriaNavidad(c, el) {
+  const W = 310, H = 290, CX = 145, CY = 138, R = 106, RB = 12.5, G = 1100;
+  const PAL = c.palabras || ["MI", "PREMIO", "GORDO"];
+  const N_DEC = 11;
+  const FIJO = 1 / 180;
+  const OMEGA = 2.8;
+
+  let audio = null;
+  let master = null;
+  let ruidoBuf = null;
+  let rumble = null;
+  let ronda = 0;
+  let fase = "bombo";
+  let omega = 0;
+  let objetivo = 0;
+  let theta = 0;
+  let acc = 0;
+  let tAnt = 0;
+  let raf = 0;
+  let ultClack = 0;
+  let bolas = [];
+  let sal = null;
+  let reproduce = true;
+
+  const vivo = () => el.isConnected;
+
+  const bokeh = Array.from({length:9}, (_, k) =>
+    `<i style="--s:${24 + (k * 13) % 38}px;--x:${(k * 11 + 4) % 92}%;--t:${9 + (k * 3) % 8}s;--d:${(-k * 1.7).toFixed(1)}s"></i>`
+  ).join("");
+
+  el.innerHTML = `
+    <div class="lt">
+      <div class="lt-bokeh">${bokeh}</div>
+      <div class="lt-nieve"></div>
+      <div class="lt-tit">El Gordo del Amor</div>
+      <div class="lt-sub">SORTEO EXTRAORDINARIO · 22 DE DICIEMBRE</div>
+      <div class="lt-cuerpo"></div>
+    </div>
+  `;
+
+  const cuerpo = el.querySelector(".lt-cuerpo");
+  const q = s => cuerpo.querySelector(s);
+
+  // ---------- AUDIO ----------
+  const iniciarAudio = () => {
+    if (audio) { try { audio.resume(); } catch (e) {} return; }
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      master = audio.createGain();
+      master.gain.value = .9;
+      master.connect(audio.destination);
+      const n = audio.sampleRate;
+      ruidoBuf = audio.createBuffer(1, n, audio.sampleRate);
+      const d = ruidoBuf.getChannelData(0);
+      for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1;
+    } catch (e) { audio = null; }
+  };
+
+  const tono = (f, ret, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      const t = audio.currentTime + ret;
+      o.type = tipo || "sine";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol || .1, t + .015);
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(v);
+      v.connect(master);
+      o.start(t);
+      o.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const campana = (f, ret) => {
+    [[1, 1, 1.7], [2.76, .35, 1], [5.4, .15, .55]].forEach(([k, a, d]) => tono(f * k, ret || 0, d, "sine", .1 * a));
+  };
+
+  const soplo = (tipo, freq, vol, dur) => {
+    try {
+      if (!audio) return null;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      const t = audio.currentTime;
+      s.buffer = ruidoBuf;
+      s.loop = true;
+      f.type = tipo;
+      f.frequency.value = freq;
+      f.Q.value = .7;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol, t + .12);
+      s.connect(f);
+      f.connect(v);
+      v.connect(master);
+      s.start(t);
+      const parar = (rapido) => {
+        try {
+          const t2 = audio.currentTime;
+          v.gain.cancelScheduledValues(t2);
+          v.gain.setValueAtTime(Math.max(.0001, v.gain.value), t2);
+          v.gain.exponentialRampToValueAtTime(.0001, t2 + (rapido ? .08 : .6));
+          s.stop(t2 + (rapido ? .1 : .7));
+        } catch (e) {}
+      };
+      if (dur) setTimeout(() => parar(true), dur);
+      return {parar};
+    } catch (e) { return null; }
+  };
+
+  const clack = (fuerza) => {
+    const ahora = performance.now();
+    if (ahora - ultClack < 45 || !audio) return;
+    ultClack = ahora;
+    tono(180 + Math.random() * 260, 0, .06, "triangle", Math.min(.07, .02 + fuerza / 9000));
+  };
+
+  const fanfarria = () => {
+    [523, 659, 784, 1047, 1319, 1568].forEach((f, k) => tono(f, k * .11, .6, "triangle", .08));
+    [523, 659, 784].forEach(f => tono(f, .75, 1.4, "sine", .06));
+  };
+
+  const cerrarAudio = () => {
+    try { rumble && rumble.parar(true); } catch (e) {}
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  // ---------- BOMBO: FÍSICA ----------
+  const crearBolas = () => {
+    bolas = [];
+    const total = PAL.length + N_DEC;
+    for (let k = 0; k < total; k++) {
+      const esp = k < PAL.length ? k : null;
+      bolas.push({
+        x: CX + (Math.random() - .5) * 120,
+        y: CY + 18 + Math.random() * 60,
+        vx: 0, vy: 0, a: Math.random() * 6,
+        n: String(Math.floor(Math.random() * 90) + 5).padStart(2, "0"),
+        esp
+      });
+    }
+    // Mezclamos el orden para que las especiales no queden siempre al fondo.
+    bolas.sort(() => Math.random() - .5);
+    for (let k = 0; k < 260; k++) paso(FIJO, true);
+  };
+
+  function paso(dt, silencio) {
+    omega += (objetivo - omega) * Math.min(1, dt * 3);
+    theta += omega * dt;
+
+    for (const b of bolas) {
+      b.vy += G * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.a += (b.vx / RB) * dt;
+
+      // Eje central del bombo.
+      let dx = b.x - CX, dy = b.y - CY, d = Math.hypot(dx, dy) || .001;
+      const hub = RB + 14;
+      if (d < hub) {
+        const nx = dx / d, ny = dy / d;
+        b.x = CX + nx * hub;
+        b.y = CY + ny * hub;
+        const vn = b.vx * nx + b.vy * ny;
+        if (vn < 0) { b.vx -= 1.4 * vn * nx; b.vy -= 1.4 * vn * ny; }
+      }
+
+      // Pared del bombo.
+      dx = b.x - CX; dy = b.y - CY; d = Math.hypot(dx, dy) || .001;
+      const lim = R - RB - 2;
+      if (d > lim) {
+        const nx = dx / d, ny = dy / d;
+        b.x = CX + nx * lim;
+        b.y = CY + ny * lim;
+        const vn = b.vx * nx + b.vy * ny;
+        if (vn > 0) {
+          if (!silencio && vn > 230) clack(vn);
+          b.vx -= 1.45 * vn * nx;
+          b.vy -= 1.45 * vn * ny;
+        }
+        const tx = -ny, ty = nx;
+        const vt = b.vx * tx + b.vy * ty;
+        const pared = omega * lim;
+        const mu = Math.min(1, dt * 14);
+        const dv = (pared - vt) * mu;
+        b.vx += dv * tx;
+        b.vy += dv * ty;
+      }
+      b.vx *= (1 - dt * .12);
+      b.vy *= (1 - dt * .12);
+    }
+
+    for (let i = 0; i < bolas.length; i++) {
+      for (let j = i + 1; j < bolas.length; j++) {
+        const A = bolas[i], B = bolas[j];
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const min = RB * 2;
+        if (dx > min || dx < -min || dy > min || dy < -min) continue;
+        const d = Math.hypot(dx, dy);
+        if (d >= min || d < .001) continue;
+        const nx = dx / d, ny = dy / d;
+        const sol = (min - d) / 2;
+        A.x -= nx * sol; A.y -= ny * sol;
+        B.x += nx * sol; B.y += ny * sol;
+        const vn = (A.vx - B.vx) * nx + (A.vy - B.vy) * ny;
+        if (vn > 0) {
+          const imp = vn * .68;
+          A.vx -= imp * nx; A.vy -= imp * ny;
+          B.vx += imp * nx; B.vy += imp * ny;
+          if (!silencio && vn > 190) clack(vn * .6);
+        }
+      }
+    }
+  }
+
+  // ---------- BOMBO: DIBUJO ----------
+  const cvs = document.createElement("canvas");
+  cvs.className = "lt-cv";
+  cvs.width = W * 2;
+  cvs.height = H * 2;
+  const ctx = cvs.getContext("2d");
+
+  const bola = (x, y, r, b, glow) => {
+    ctx.save();
+    ctx.translate(x, y);
+    if (glow) {
+      ctx.shadowColor = "rgba(255,225,120,.95)";
+      ctx.shadowBlur = 18;
+    } else {
+      ctx.shadowColor = "rgba(0,0,0,.35)";
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 2;
+    }
+    const gr = ctx.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
+    if (b.esp !== null) {
+      gr.addColorStop(0, "#fff3b8");
+      gr.addColorStop(.45, "#f0b83a");
+      gr.addColorStop(1, "#a8761c");
+    } else {
+      gr.addColorStop(0, "#fffef6");
+      gr.addColorStop(.55, "#f3e2b4");
+      gr.addColorStop(1, "#c9a05a");
+    }
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, 7);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.rotate(b.a);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#7a1a2e";
+    if (b.esp !== null) {
+      ctx.font = "900 15px Nunito, sans-serif";
+      ctx.fillText("♥", 0, 1);
+    } else {
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      ctx.fillRect(-r * .72, -r * .3, r * 1.44, r * .6);
+      ctx.fillStyle = "#7a1a2e";
+      ctx.font = "900 10px Nunito, sans-serif";
+      ctx.fillText(b.n, 0, 1);
+    }
+    ctx.restore();
+  };
+
+  const dibujar = (now) => {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Patas y base.
+    ctx.lineCap = "round";
+    [[-1, "#4a2214"], [1, "#4a2214"]].forEach(([s]) => {
+      const gp = ctx.createLinearGradient(CX, 0, CX + s * 100, 0);
+      gp.addColorStop(0, "#7a3b22");
+      gp.addColorStop(1, "#3a1a10");
+      ctx.strokeStyle = gp;
+      ctx.lineWidth = 15;
+      ctx.beginPath();
+      ctx.moveTo(CX + s * 84, CY + 76);
+      ctx.lineTo(CX + s * 100, H - 12);
+      ctx.stroke();
+    });
+    const gb = ctx.createLinearGradient(0, H - 18, 0, H);
+    gb.addColorStop(0, "#e9c25a");
+    gb.addColorStop(1, "#8a5f14");
+    ctx.fillStyle = gb;
+    ctx.beginPath();
+    ctx.moveTo(CX - 128, H - 18); ctx.lineTo(CX + 128, H - 18);
+    ctx.quadraticCurveTo(CX + 134, H - 3, CX + 118, H - 3);
+    ctx.lineTo(CX - 118, H - 3);
+    ctx.quadraticCurveTo(CX - 134, H - 3, CX - 128, H - 18);
+    ctx.fill();
+
+    // Embudo de salida.
+    const ge = ctx.createLinearGradient(CX - 24, 0, CX + 24, 0);
+    ge.addColorStop(0, "#a8761c"); ge.addColorStop(.5, "#ffe58d"); ge.addColorStop(1, "#a8761c");
+    ctx.fillStyle = ge;
+    ctx.beginPath();
+    ctx.moveTo(CX - 26, CY + R - 4); ctx.lineTo(CX + 26, CY + R - 4);
+    ctx.lineTo(CX + 15, CY + R + 26); ctx.lineTo(CX - 15, CY + R + 26);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#2a0812";
+    ctx.beginPath();
+    ctx.ellipse(CX, CY + R + 26, 15, 4, 0, 0, 7);
+    ctx.fill();
+
+    // Cristal del bombo.
+    const gc = ctx.createRadialGradient(CX - 30, CY - 40, 10, CX, CY, R);
+    gc.addColorStop(0, "rgba(255,246,214,.34)");
+    gc.addColorStop(.7, "rgba(255,226,170,.14)");
+    gc.addColorStop(1, "rgba(120,30,50,.38)");
+    ctx.fillStyle = gc;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, 7);
+    ctx.fill();
+
+    // Radios giratorios.
+    ctx.strokeStyle = "rgba(201,150,43,.5)";
+    ctx.lineWidth = 3;
+    for (let k = 0; k < 6; k++) {
+      const a = theta + k * Math.PI / 3;
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(a) * 16, CY + Math.sin(a) * 16);
+      ctx.lineTo(CX + Math.cos(a) * (R - 3), CY + Math.sin(a) * (R - 3));
+      ctx.stroke();
+    }
+
+    // Bolas.
+    for (const b of bolas) bola(b.x, b.y, RB, b, false);
+
+    // Bola que sale.
+    if (sal) bola(sal.x, sal.y, sal.r, sal.b, true);
+
+    // Eje central.
+    const gh = ctx.createRadialGradient(CX - 4, CY - 4, 2, CX, CY, 16);
+    gh.addColorStop(0, "#fff0b0"); gh.addColorStop(.6, "#d9a22a"); gh.addColorStop(1, "#8a5f14");
+    ctx.fillStyle = gh;
+    ctx.beginPath();
+    ctx.arc(CX, CY, 15, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = "#7a1a2e";
+    ctx.font = "900 14px Nunito, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("♥", CX, CY + 1);
+
+    // Brillo del cristal.
+    ctx.strokeStyle = "rgba(255,255,255,.4)";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R - 8, Math.PI * 1.08, Math.PI * 1.42);
+    ctx.stroke();
+
+    // Aro dorado con bombillas.
+    const gr = ctx.createLinearGradient(CX - R, CY - R, CX + R, CY + R);
+    gr.addColorStop(0, "#fff0b0"); gr.addColorStop(.45, "#d9a22a"); gr.addColorStop(1, "#7a5010");
+    ctx.strokeStyle = gr;
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R + 6, 0, 7);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(90,14,30,.7)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R - 1, 0, 7);
+    ctx.stroke();
+    const fase8 = Math.floor(now / (fase === "girando" ? 140 : 380));
+    for (let k = 0; k < 24; k++) {
+      const a = k / 24 * Math.PI * 2 - Math.PI / 2;
+      const on = (k + fase8) % 2 === 0;
+      ctx.save();
+      ctx.shadowColor = on ? "rgba(255,240,150,.95)" : "transparent";
+      ctx.shadowBlur = on ? 8 : 0;
+      ctx.fillStyle = on ? "#fffbe0" : "#9a6a14";
+      ctx.beginPath();
+      ctx.arc(CX + Math.cos(a) * (R + 6), CY + Math.sin(a) * (R + 6), 2.6, 0, 7);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Manivela.
+    const MX = CX + R + 20;
+    const gm = ctx.createLinearGradient(0, CY - 6, 0, CY + 6);
+    gm.addColorStop(0, "#fff0b0"); gm.addColorStop(1, "#8a5f14");
+    ctx.fillStyle = gm;
+    ctx.fillRect(CX + R + 10, CY - 5, 14, 10);
+    ctx.fillStyle = "#d9a22a";
+    ctx.beginPath(); ctx.arc(MX, CY, 8, 0, 7); ctx.fill();
+    const ma = theta * 1.4;
+    const kx = MX + Math.cos(ma) * 14, ky = CY + Math.sin(ma) * 14;
+    ctx.strokeStyle = "#c9962b"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(MX, CY); ctx.lineTo(kx, ky); ctx.stroke();
+    ctx.fillStyle = "#a3223d";
+    ctx.beginPath(); ctx.arc(kx, ky, 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = "900 7px Nunito, sans-serif";
+    ctx.fillText("♥", kx, ky + .5);
+  };
+
+  const bucle = (now) => {
+    if (!vivo()) return limpiar();
+    const dt = Math.min(.05, (now - tAnt) / 1000 || .016);
+    tAnt = now;
+    acc += dt;
+    let n = 0;
+    while (acc >= FIJO && n++ < 8) { paso(FIJO); acc -= FIJO; }
+
+    if (sal) {
+      sal.t = Math.min(1, sal.t + dt / .95);
+      const u = sal.t < .5 ? 4 * sal.t ** 3 : 1 - Math.pow(-2 * sal.t + 2, 3) / 2;
+      sal.x = sal.x0 + (CX - sal.x0) * u;
+      sal.y = sal.y0 + (CY + R + 14 - sal.y0) * u;
+      sal.r = RB * (1 + .25 * u);
+      if (sal.t >= 1) {
+        const hecha = sal.b;
+        sal = null;
+        bolaFuera(hecha);
+      }
+    }
+
+    dibujar(now);
+    if (reproduce) raf = requestAnimationFrame(bucle);
+  };
+
+  function limpiar() {
+    reproduce = false;
+    cancelAnimationFrame(raf);
+    cerrarAudio();
+  }
+
+  // ---------- FLUJO DEL SORTEO ----------
+  const pantalla = (txt, ok) => {
+    const p = q(".lt-pant");
+    if (!p) return;
+    p.classList.toggle("ok", !!ok);
+    p.innerHTML = `<span>${txt}</span>`;
+  };
+
+  const montarBombo = () => {
+    fase = "bombo";
+    cuerpo.innerHTML = `
+      <div class="lt-pant"><span></span></div>
+      <div class="lt-bandeja">
+        ${PAL.map((p, k) => `<div class="lt-hueco" data-k="${k}">${k + 1}</div>`).join("")}
+      </div>
+      <button class="lt-btn" type="button">🎰 ¡GIRAR EL BOMBO!</button>
+    `;
+    q(".lt-pant").insertAdjacentElement("afterend", cvs);
+    pantalla("PULSA PARA GIRAR EL BOMBO");
+    q(".lt-btn").onclick = girar;
+    crearBolas();
+    reproduce = true;
+    tAnt = performance.now();
+    raf = requestAnimationFrame(bucle);
+  };
+
+  const girar = () => {
+    if (fase !== "bombo") return;
+    fase = "girando";
+    iniciarAudio();
+    const btn = q(".lt-btn");
+    btn.disabled = true;
+    pantalla("🎶 ¡GIRANDO EL BOMBO!");
+    objetivo = OMEGA;
+    rumble = soplo("bandpass", 520, .09);
+    if (navigator.vibrate) navigator.vibrate(60);
+    setTimeout(() => {
+      if (!vivo()) return;
+      objetivo = 0;
+      try { rumble && rumble.parar(false); } catch (e) {}
+      rumble = null;
+      pantalla("🤞 ¡ATENTOS... SALE UNA BOLA!");
+      setTimeout(sacar, 1500);
+    }, 3000);
+  };
+
+  const sacar = () => {
+    if (!vivo()) return;
+    fase = "sacando";
+    const idx = bolas.findIndex(b => b.esp === ronda);
+    const b = bolas.splice(idx, 1)[0];
+    sal = {b, x: b.x, y: b.y, x0: b.x, y0: b.y, r: RB, t: 0};
+    tono(660, 0, .25, "triangle", .06);
+  };
+
+  const bolaFuera = (b) => {
+    const hueco = q(`.lt-hueco[data-k="${ronda}"]`);
+    hueco.style.borderStyle = "solid";
+    hueco.style.borderColor = "rgba(244,208,111,.9)";
+    hueco.innerHTML = `<div class="lt-bola"><b>${PAL[ronda]}</b></div>`;
+    campana([784, 988, 1175][ronda] || 880, 0);
+    campana(1568, .12);
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+    pantalla(`🔔 BOLA ${ronda + 1}: «${PAL[ronda]}»`, true);
+    ronda++;
+
+    if (ronda < PAL.length) {
+      fase = "bombo";
+      setTimeout(() => {
+        if (!vivo()) return;
+        const btn = q(".lt-btn");
+        btn.disabled = false;
+        btn.textContent = ronda === PAL.length - 1 ? "🎰 ¡LA ÚLTIMA BOLA!" : "🎰 ¡OTRA VUELTA!";
+        pantalla("PULSA PARA SEGUIR GIRANDO");
+      }, 1500);
+    } else {
+      fase = "mensaje";
+      q(".lt-btn").style.display = "none";
+      setTimeout(() => {
+        if (!vivo()) return;
+        pantalla(PAL.join(" ") + "...", true);
+      }, 1500);
+      setTimeout(() => {
+        if (!vivo()) return;
+        pantalla(c.mensaje || "MI PREMIO GORDO ERES TÚ 💖", true);
+        fanfarria();
+        if (window.confetti) {
+          confetti({particleCount:60, spread:80, origin:{y:.5}, colors:["#ffd24a","#f4d06f","#ffffff","#a3223d"]});
+        }
+      }, 3200);
+      setTimeout(() => {
+        if (!vivo()) return;
+        cuerpo.classList.add("fuera");
+        setTimeout(() => {
+          if (!vivo()) return;
+          limpiarBombo();
+          montarRasca();
+          cuerpo.classList.remove("fuera");
+        }, 520);
+      }, 6200);
+    }
+  };
+
+  const limpiarBombo = () => {
+    reproduce = false;
+    cancelAnimationFrame(raf);
+    bolas = [];
+  };
+
+  // ---------- DÉCIMO Y RASCA ----------
+  const montarRasca = () => {
+    fase = "rasca";
+    const num = String(c.numero || "07331").split("").join(" ");
+
+    cuerpo.innerHTML = `
+      <div class="lt-dec">
+        <div class="lt-cinta">${c.mensaje || "Mi premio gordo eres tú 💖"}</div>
+        <div class="lt-ticket">
+          <div class="lt-t-cab">LOTERÍA DE NAVIDAD<small>Sorteo extraordinario · 22 de diciembre de 2026</small></div>
+          <div class="lt-t-num">${num}</div>
+          <div class="lt-t-para">DÉCIMO EXCLUSIVO PARA</div>
+          <div class="lt-t-nom">Paula Plaza Villar</div>
+          <div class="lt-vent-t">✦ TU NÚMERO DE LA SUERTE ✦</div>
+          <div class="lt-vcaja">
+            <div class="lt-vdig">${c.digito}</div>
+            <canvas class="lt-rasca"></canvas>
+          </div>
+          <div class="lt-prog"><b></b></div>
+          <div class="lt-t-pie"><span>Serie 22 · Fracción 1.ª de 1<br>Único e irrepetible</span><span>Premio: toda una vida<br>juntos 💖</span></div>
+          <div class="lt-sello">¡PREMIADO!</div>
+        </div>
+        <div class="lt-ayuda">👆 Rasca con el dedo</div>
+      </div>
+    `;
+
+    const caja = q(".lt-vcaja");
+    const lienzo = q(".lt-rasca");
+    const barra = q(".lt-prog b");
+    const w = Math.max(120, caja.clientWidth);
+    const h = Math.max(60, caja.clientHeight);
+    lienzo.width = w * 2;
+    lienzo.height = h * 2;
+    const x = lienzo.getContext("2d");
+    x.scale(2, 2);
+
+    const placa = (px, py, pw, ph, r) => {
+      x.beginPath();
+      x.moveTo(px + r, py);
+      x.arcTo(px + pw, py, px + pw, py + ph, r);
+      x.arcTo(px + pw, py + ph, px, py + ph, r);
+      x.arcTo(px, py + ph, px, py, r);
+      x.arcTo(px, py, px + pw, py, r);
+      x.closePath();
+    };
+
+    const pintarFoil = () => {
+      const gr = x.createLinearGradient(0, 0, w, h);
+      [[0, "#eef0f4"], [.22, "#aab1bb"], [.45, "#f7f8fb"], [.7, "#9aa2ad"], [1, "#e4e7ec"]]
+        .forEach(([o, col]) => gr.addColorStop(o, col));
+      x.fillStyle = gr;
+      x.fillRect(0, 0, w, h);
+      for (let k = 0; k < 320; k++) {
+        x.fillStyle = k % 2 ? "rgba(255,255,255,.55)" : "rgba(90,100,112,.25)";
+        x.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+      }
+      x.font = "700 13px Nunito, sans-serif";
+      x.fillStyle = "rgba(163,34,61,.38)";
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      for (let yy = 12, f = 0; yy < h + 12; yy += 24, f++) {
+        for (let xx = f % 2 ? 12 : 0; xx < w + 12; xx += 24) x.fillText("♥", xx, yy);
+      }
+      const pw = Math.min(w - 24, 190), ph = 34;
+      x.save();
+      x.shadowColor = "rgba(0,0,0,.25)";
+      x.shadowBlur = 6;
+      x.shadowOffsetY = 2;
+      placa((w - pw) / 2, (h - ph) / 2, pw, ph, 17);
+      x.fillStyle = "rgba(255,250,240,.88)";
+      x.fill();
+      x.restore();
+      placa((w - pw) / 2, (h - ph) / 2, pw, ph, 17);
+      x.strokeStyle = "#c9962b";
+      x.lineWidth = 2;
+      x.stroke();
+      x.fillStyle = "#7a1a2e";
+      x.font = "900 15px Nunito, sans-serif";
+      x.fillText("♥ RASCA AQUÍ ♥", w / 2, h / 2 + 1);
+    };
+    pintarFoil();
+
+    let rascando = false;
+    let prev = null;
+    let revelado = false;
+    let tProg = 0;
+    let tSon = 0;
+
+    const pos = e => {
+      const r = lienzo.getBoundingClientRect();
+      return {x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (h / r.height)};
+    };
+
+    const progreso = () => {
+      const d = x.getImageData(0, 0, lienzo.width, lienzo.height).data;
+      let vacios = 0, total = 0;
+      for (let i = 3; i < d.length; i += 64) { total++; if (d[i] < 40) vacios++; }
+      return vacios / total;
+    };
+
+    const revelar = () => {
+      if (revelado) return;
+      revelado = true;
+      barra.style.width = "100%";
+      lienzo.style.transition = "opacity .7s";
+      lienzo.style.opacity = "0";
+      lienzo.style.pointerEvents = "none";
+      caja.classList.add("listo");
+      q(".lt-sello").classList.add("on");
+      const ay = q(".lt-ayuda");
+      if (ay) ay.remove();
+      fanfarria();
+      campana(1568, 0);
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 140]);
+      if (window.confetti) {
+        confetti({particleCount:110, spread:100, origin:{y:.45}, shapes:["star"], scalar:1.2, colors:["#ffd24a","#f4d06f","#ffffff","#c9962b"]});
+        setTimeout(() => confetti({particleCount:60, angle:60, spread:70, origin:{x:0,y:.7}, colors:["#ffd24a","#a3223d","#ffffff"]}), 350);
+        setTimeout(() => confetti({particleCount:60, angle:120, spread:70, origin:{x:1,y:.7}, colors:["#ffd24a","#a3223d","#ffffff"]}), 350);
+      }
+      const dec = q(".lt-dec");
+      dec.insertAdjacentHTML("beforeend", `
+        <div class="lt-digito">
+          <div class="lt-dig-t">✦ DÍGITO SECRETO ✦</div>
+          <div class="lt-dig">${c.digito}</div>
+          <div class="lt-frase">${c.frase || "¡Te ha tocado el premio gordo, mi amor! 🍀<br>Guarda este número para la última puerta 🎁"}</div>
+        </div>
+      `);
+      setTimeout(() => {
+        const dg = q(".lt-digito");
+        if (dg && dg.scrollIntoView) dg.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }, 500);
+      setTimeout(cerrarAudio, 4000);
+    };
+
+    const actualizar = () => {
+      const p = progreso();
+      barra.style.width = Math.min(100, Math.round(p / .5 * 100)) + "%";
+      if (p >= .5) revelar();
+    };
+
+    const trazo = (a, b) => {
+      x.globalCompositeOperation = "destination-out";
+      x.lineCap = "round";
+      x.lineJoin = "round";
+      x.lineWidth = 30;
+      x.beginPath();
+      x.moveTo(a.x, a.y);
+      x.lineTo(b.x + .01, b.y + .01);
+      x.stroke();
+      x.globalCompositeOperation = "source-over";
+    };
+
+    lienzo.addEventListener("pointerdown", e => {
+      if (revelado) return;
+      e.preventDefault();
+      iniciarAudio();
+      try { lienzo.setPointerCapture(e.pointerId); } catch (err) {}
+      rascando = true;
+      prev = pos(e);
+      trazo(prev, prev);
+    });
+
+    lienzo.addEventListener("pointermove", e => {
+      if (!rascando || revelado) return;
+      e.preventDefault();
+      const p = pos(e);
+      trazo(prev, p);
+      prev = p;
+      const ahora = performance.now();
+      if (ahora - tSon > 70) {
+        tSon = ahora;
+        soplo("highpass", 2600, .035, 70);
+      }
+      if (ahora - tProg > 140) {
+        tProg = ahora;
+        actualizar();
+      }
+    });
+
+    const soltar = () => {
+      if (!rascando) return;
+      rascando = false;
+      actualizar();
+    };
+    lienzo.addEventListener("pointerup", soltar);
+    lienzo.addEventListener("pointercancel", soltar);
+    lienzo.addEventListener("contextmenu", e => e.preventDefault());
+  };
+
+  montarBombo();
 }
 
 
