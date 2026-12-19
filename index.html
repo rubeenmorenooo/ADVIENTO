@@ -793,6 +793,159 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes arLate{50%{transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){.ar-nieve,.ar-bokeh i,.ar-hueco,.ar-arbol.on .ar-luz,.ar-arbol.on .ar-aura,.ar-top.on svg{animation:none}}
 @media(max-width:340px){.ar-tit{font-size:2.05rem}.ar-bandeja{gap:6px;padding:8px}}
+
+/* ===== PUERTA 20 · LA NOCHE DE REYES ===== */
+.rr{position:relative;overflow:hidden;margin-top:12px;padding:12px 10px 14px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#220610 100%);border:2px solid rgba(244,208,111,.7);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.45);color:#fff;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.rr-tit{font:400 2.3rem/1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.55)}
+.rr-sub{margin:3px 0 8px;font:900 .6rem Nunito,sans-serif;letter-spacing:.26em;color:#ffe9a8}
+.rr-esc{position:relative;width:100%;max-width:320px;aspect-ratio:300/380;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #c9962b;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.55);background:#0a0620;touch-action:manipulation}
+.rr-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rr-fade{position:absolute;inset:0;background:#030210;opacity:0;pointer-events:none;transition:opacity 1.1s;display:grid;place-items:center;font:400 2rem var(--cur);color:#ffe9a8}
+.rr-fade.on{opacity:1}
+.rr-cielo-n,.rr-cielo-a,.rr-estrellas,.rr-luna,.rr-noche-sombra,.rr-alba-luz{transition:opacity 2.4s}
+.rr-cielo-n,.rr-cielo-a,.rr-estrellas,.rr-luna,.rr-noche-sombra,.rr-alba-luz,.rr-glow-farol,.rr-luz-suelo,.rr-estrella-or,.rr-fugaz,.rr-regalos-zap,.rr-pajaros{opacity:0}
+.rr-esc.noche .rr-cielo-n,.rr-esc.noche .rr-estrellas,.rr-esc.noche .rr-luna,.rr-esc.noche .rr-noche-sombra{opacity:1}
+.rr-esc.alba .rr-cielo-n,.rr-esc.alba .rr-estrellas,.rr-esc.alba .rr-luna,.rr-esc.alba .rr-noche-sombra{opacity:0}
+.rr-esc.alba .rr-cielo-a,.rr-esc.alba .rr-alba-luz,.rr-esc.alba .rr-regalos-zap,.rr-esc.alba .rr-pajaros{opacity:1}
+.rr-luna{transform:translateY(40px);transition:opacity 2.4s,transform 4s ease-out}
+.rr-esc.noche .rr-luna{transform:none}
+.rr-esc.alba .rr-luna{transform:translateY(40px)}
+.rr-glow-farol,.rr-luz-suelo{opacity:1;transition:opacity 1.2s}
+.rr-esc.noche .rr-glow-farol,.rr-esc.noche .rr-luz-suelo{opacity:0}
+.rr-esc.alba .rr-luz-suelo{opacity:.5}
+.rr-estrellas circle{animation:rrTitila 3s ease-in-out infinite;animation-delay:var(--d)}
+.rr-win{transition:opacity 1.5s}
+.rr-hueco{fill:rgba(255,229,141,.0);stroke:rgba(255,233,168,.0);stroke-width:2;stroke-dasharray:5 4;transition:fill .2s,stroke .2s}
+.rr-esc.arr .rr-hueco.mio{stroke:#ffe58d;fill:rgba(255,229,141,.16);animation:rrHueco 1.3s ease-in-out infinite}
+.rr-hueco.cerca{fill:rgba(255,229,141,.42)!important}
+.rr-obj{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.rr-obj.on{opacity:1;animation:rrPon .7s cubic-bezier(.3,1.5,.5,1) both}
+.rr-farol{cursor:default}
+.rr-esc.listo-farol .rr-farol{cursor:pointer;animation:rrFarol 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.rr-farol-hit{fill:transparent;pointer-events:none}
+.rr-esc.listo-farol .rr-farol-hit{pointer-events:all}
+.rr-farol-luz{transition:opacity 1s}
+.rr-esc.noche .rr-farol-luz{opacity:0}
+.rr-estrella-or{transform-box:fill-box;transform-origin:50% 50%}
+.rr-rey{opacity:0}
+.rr-bob{animation:rrBob .9s ease-in-out infinite;animation-delay:var(--b)}
+.rr-pata{transform-box:fill-box;transform-origin:50% 0;animation:rrPata .9s ease-in-out infinite}
+.rr-pata.b{animation-delay:-.45s}
+.rr-esc.alba .rr-ciudad-tinte{opacity:.0}
+.rr-regalos-zap{transition:opacity 1s}
+.rr-regalo-grande{opacity:0;transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+.rr-esc.regalo .rr-regalo-grande{opacity:1;animation:rrCaida .9s cubic-bezier(.3,1.4,.5,1) both}
+.rr-esc.regalo.listo .rr-regalo-grande{animation:rrCaida .9s cubic-bezier(.3,1.4,.5,1) both,rrLate 1.5s ease-in-out .9s infinite}
+.rr-tapa{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.rr-esc.abierto .rr-tapa{transform:translate(8px,-46px) rotate(24deg)}
+.rr-rayos{opacity:0;transition:opacity .6s}
+.rr-esc.abierto .rr-rayos{opacity:1}
+.rr-vaso-agua{transition:transform 1s,opacity 1s}
+.rr-esc.alba .rr-vaso-agua{transform:translateY(12px);opacity:.0}
+.rr-turron{transition:opacity 1s}
+.rr-esc.alba .rr-turron{opacity:0}
+.rr-miga{opacity:0;transition:opacity 1s}
+.rr-esc.alba .rr-miga{opacity:1}
+.rr-zanah.c2,.rr-zanah.c3{transition:opacity 1s}
+.rr-esc.alba .rr-zanah.c2,.rr-esc.alba .rr-zanah.c3{opacity:0}
+.rr-pie{margin-top:10px}
+.rr-cartel{position:relative;min-height:52px;margin:0 auto;padding:9px 14px;max-width:320px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(#1a0a10,#2e1119);border:2px solid #c9962b;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.rr-cartel span{display:block;font:800 .92rem/1.35 Nunito,sans-serif;color:#ffe9a8;animation:rrTxt .5s ease both}
+.rr-lista{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.rr-lista span{padding:4px 10px;border-radius:99px;border:1.5px solid rgba(244,208,111,.5);font:800 .7rem Nunito,sans-serif;color:#ffe9a8;transition:background .3s,color .3s}
+.rr-lista span.ok{background:linear-gradient(#ffe58d,#c9962b);color:#4a1620;border-color:#ffe58d}
+.rr-bandeja{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:10px auto 0;padding:10px;border-radius:16px;background:linear-gradient(#3a0c18,#1d0610);border:2px solid rgba(244,208,111,.55);box-shadow:inset 0 4px 12px rgba(0,0,0,.7);max-height:150px;overflow:hidden;transition:max-height .7s,opacity .5s,margin .7s,padding .7s,border-width .7s}
+.rr-bandeja.fin{max-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
+.rr-orn{position:relative;display:grid;place-items:center;gap:2px;padding:8px 4px 6px;border-radius:14px;background:radial-gradient(circle at 50% 35%,rgba(255,233,168,.16),rgba(0,0,0,.25));border:1.5px solid rgba(244,208,111,.3);touch-action:none;cursor:grab}
+.rr-orn svg{width:54px;height:42px;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.rr-orn small{font:800 .62rem Nunito,sans-serif;color:#ffe9a8;letter-spacing:.04em}
+.rr-orn.usado{visibility:hidden}
+.rr-orn.arr{opacity:.35}
+.rr-flota{position:fixed;left:0;top:0;width:72px;height:56px;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.rr-flota svg{width:100%;height:100%;overflow:visible}
+.rr-btn{margin-top:12px;padding:12px 28px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe58d,#c9962b);color:#4a1620;font:900 1.02rem Nunito,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 16px rgba(0,0,0,.4);touch-action:manipulation;animation:rrLate 1.4s ease-in-out infinite}
+.rr-btn:active{transform:scale(.96)}
+.rr-chis{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px #ffd24a;pointer-events:none;animation:rrChis .8s ease-out forwards}
+.rr-carta{animation:rrEntra .9s cubic-bezier(.3,1.2,.5,1) both}
+.rr-papel{position:relative;max-width:320px;margin:0 auto;padding:22px 20px 26px;border-radius:6px;color:#4a1620;text-align:left;background:repeating-linear-gradient(0deg,rgba(201,150,43,.07) 0 1px,transparent 1px 26px),radial-gradient(120% 90% at 50% 0,#fffaf0,#f6e4b8 70%,#ecd29a);border:2px solid #c9962b;box-shadow:0 0 0 3px #7a1a2e,0 16px 30px rgba(0,0,0,.6),inset 0 0 30px rgba(160,110,40,.3)}
+.rr-papel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,34,61,.35);border-radius:3px;pointer-events:none}
+.rr-p-cab{text-align:center;font:900 .62rem Nunito,sans-serif;letter-spacing:.3em;color:#a3223d;margin-bottom:6px}
+.rr-p-sal{font:400 2.1rem/1.1 var(--cur);color:#a3223d;margin:4px 0 8px}
+.rr-p-l{margin:.55em 0;font:600 .93rem/1.55 Nunito,sans-serif;opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}
+.rr-p-l.on{opacity:1;transform:none}
+.rr-p-firmas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;font:400 clamp(1.1rem,5.4vw,1.4rem)/1.1 var(--cur);opacity:0;transition:opacity 1.2s}
+.rr-p-firmas.on{opacity:1}
+.rr-p-firmas span:nth-child(1){color:#8a1228}.rr-p-firmas span:nth-child(2){color:#9a6a14}.rr-p-firmas span:nth-child(3){color:#3a2a8a}
+.rr-sello{position:absolute;right:14px;bottom:-16px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:radial-gradient(circle at 35% 30%,#e0475f,#a3223d 55%,#6a0f22);border:2px solid #7a1228;box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 0 8px rgba(0,0,0,.35);transform:scale(0) rotate(-30deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.rr-sello.on{transform:scale(1) rotate(-8deg)}
+@keyframes rrTitila{50%{opacity:.25}}
+@keyframes rrHueco{50%{opacity:.5}}
+@keyframes rrPon{0%{transform:translateY(-30px) scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none;opacity:1}}
+@keyframes rrFarol{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.1)}}
+@keyframes rrEstrella{from{transform:translateX(-60px)}to{transform:translateX(390px)}}
+@keyframes rrBrilla{50%{filter:drop-shadow(0 0 7px #fff3b0) brightness(1.3)}}
+@keyframes rrCruza{0%{opacity:1;transform:translateX(-110px)}100%{opacity:1;transform:translateX(350px)}}
+@keyframes rrBob{50%{transform:translateY(-3px)}}
+@keyframes rrPata{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes rrFugaz{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(-150px,90px)}}
+@keyframes rrCaida{0%{opacity:0;transform:translateY(-120px) scale(.8)}60%{opacity:1;transform:translateY(6px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes rrLate{50%{transform:scale(1.06)}}
+@keyframes rrTxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rrChis{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes rrEntra{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rr-estrellas circle,.rr-esc.listo-farol .rr-farol,.rr-btn,.rr-bob,.rr-pata{animation:none}}
+@media(max-width:340px){.rr-tit{font-size:2.05rem}.rr-orn svg{width:46px}}
+
+.rr-zanah-b{opacity:0;transition:opacity 1s}
+.rr-esc.alba .rr-zanah-b{opacity:1}
+.rr-esc.alba .rr-zanah-e{opacity:0}
+.rr-zanah-e{transition:opacity 1s}
+
+.rr-hueco{pointer-events:none}
+
+.rr-svg *{pointer-events:none}
+.rr-esc.listo-farol .rr-farol-hit{pointer-events:all}
+.rr-esc.listo .rr-regalo-grande,.rr-esc.listo .rr-regalo-grande *{pointer-events:all}
+
+.rr-esc.cab .rr-estrella-or{opacity:1;animation:rrBrilla 1.6s ease-in-out infinite}
+.rr-esc.cab .rr-rey{opacity:1;animation:none}
+.rr-rey:not(.mueve) .rr-pata,.rr-rey:not(.mueve) .rr-bob{animation-play-state:paused}
+.rr-esc.cab,.rr-esc.deseo{touch-action:none}
+.rr-pickups,.rr-destino{opacity:0;transition:opacity 1.2s}
+.rr-esc.cab .rr-pickups{opacity:1}
+.rr-esc.cab .rr-destino{opacity:1;animation:rrDest 2s ease-in-out infinite}
+.rr-pk-i{transform-box:fill-box;transform-origin:50% 50%;animation:rrPk 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.rr-pk-i.got{animation:rrGot .7s ease-out forwards}
+.rr-hud{position:absolute;left:8px;top:8px;z-index:3;padding:4px 10px;border-radius:99px;background:rgba(10,6,32,.65);border:1.5px solid rgba(244,208,111,.7);font:900 .78rem Nunito,sans-serif;color:#ffe9a8;pointer-events:none}
+.rr-mano{position:absolute;left:22%;top:23%;z-index:3;font-size:1.9rem;pointer-events:none;animation:rrMano 1.8s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.rr-deseo{position:absolute;left:0;top:0;width:100%;height:66%;z-index:3;touch-action:none;cursor:crosshair}
+.rr-acciones{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.rr-acciones .rr-btn{margin-top:0;padding:11px 20px;font-size:.95rem}
+.rr-btn.sec{background:rgba(255,255,255,.12);color:#ffe9a8;box-shadow:0 0 0 2px rgba(244,208,111,.6);animation:none}
+.rr-btn:disabled{opacity:.45;animation:none;cursor:default}
+.rr-dstar{position:absolute;z-index:4;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffe58d 35%,rgba(255,210,90,0) 70%);box-shadow:0 0 22px 8px rgba(255,210,90,.6);transform:scale(.2);transition:left 1.8s ease-in-out,top 1.8s ease-in-out,transform .6s cubic-bezier(.3,1.5,.5,1),opacity 1s}
+.rr-dstar.on{transform:scale(1.3)}
+.rr-dstar.va{transform:scale(.7)}
+.rr-chis.pq{width:4px;height:4px;margin:-2px}
+.rr-cheque{position:relative;max-width:320px;margin:26px auto 0;padding:12px 14px 10px;border-radius:8px;color:#2a3a22;text-align:left;background:repeating-linear-gradient(45deg,rgba(90,130,70,.07) 0 2px,transparent 2px 6px),radial-gradient(120% 100% at 20% 0,#f6fbe9,#e3eed0 60%,#d2e2b8);border:2px solid #b8a04a;box-shadow:0 0 0 3px #7a1a2e,0 14px 26px rgba(0,0,0,.6),inset 0 0 22px rgba(120,150,70,.25);opacity:0;transform:translateY(60px) rotate(2deg)}
+.rr-cheque.on{animation:rrCheque 1s cubic-bezier(.3,1.3,.5,1) forwards}
+.rr-c-cab{display:flex;justify-content:space-between;align-items:baseline;gap:2px 6px;flex-wrap:wrap;border-bottom:1.5px solid rgba(60,90,40,.45);padding-bottom:4px}
+.rr-c-cab b{font:900 .72rem Nunito,sans-serif;letter-spacing:.2em;color:#7a1a2e}
+.rr-c-cab span{font:700 .56rem Nunito,sans-serif;letter-spacing:.06em;color:#4a5a3a}
+.rr-c-fila{display:flex;justify-content:space-between;gap:8px;margin:6px 0 2px;font:800 .66rem Nunito,sans-serif;color:#2a3a22}
+.rr-c-fila small,.rr-c-linea small{font:800 .5rem Nunito,sans-serif;letter-spacing:.14em;color:#5a6a4a;margin-right:4px}
+.rr-c-linea{margin-top:7px;padding-bottom:1px;border-bottom:1.5px solid rgba(60,90,40,.55)}
+.rr-c-linea i{display:block;font:400 1.5rem/1.15 var(--cur);color:#3a2a8a;font-style:normal}
+.rr-c-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.rr-c-sello{width:42px;height:42px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:radial-gradient(circle at 35% 30%,#ffe58d,#c9962b 60%,#8a5f14);border:2px solid #8a5f14;box-shadow:0 2px 5px rgba(0,0,0,.4);transform:rotate(-8deg)}
+.rr-c-firmas{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 12px;font:400 1.25rem/1.05 var(--cur)}
+.rr-c-firmas span:nth-child(1){color:#8a1228}.rr-c-firmas span:nth-child(2){color:#7a5a10}.rr-c-firmas span:nth-child(3){color:#3a2a8a}
+.rr-c-micr{margin-top:6px;font:700 .62rem "Courier New",monospace;letter-spacing:.2em;color:#3a4a2a;text-align:center;opacity:.8}
+@keyframes rrMano{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(90px);opacity:0}}
+@keyframes rrPk{50%{transform:scale(1.25);filter:drop-shadow(0 0 4px #fff3b0)}}
+@keyframes rrGot{to{transform:scale(2.6);opacity:0}}
+@keyframes rrDest{50%{opacity:.55}}
+@keyframes rrCheque{from{opacity:0;transform:translateY(60px) rotate(2deg)}to{opacity:1;transform:rotate(-1deg)}}
 </style>
 </head>
 <body>
@@ -1151,7 +1304,16 @@ this.remove()">`,
       ]
     }
   },
-  20:{emoji:"🎁",titulo:"Día 20",texto:"Sorpresa pendiente",foto:"",vale:""},
+  20:{
+    emoji:"👑",
+    titulo:"Los Reyes Magos",
+    texto:"🌟 Esta noche pasan los Reyes 🌟",
+    foto:"",
+    vale:"",
+    pin:"0006",
+    pista:"¿Cuántos exámenes ha tenido Rubén solo esta semana?",
+    reyes:{}
+  },
   21:{emoji:"🎁",titulo:"Día 21",texto:"Sorpresa pendiente",foto:"",vale:""},
   22:{
     emoji:"🍀",
@@ -4217,6 +4379,7 @@ function ver(d) {
   if (c.piano) pianoNavidad(c.piano,$("#qz"));
   if (c.loteria) loteriaNavidad(c.loteria,$("#qz"));
   if (c.arbol) arbolNavidad(c.arbol,$("#qz"));
+  if (c.reyes) nocheReyes(c.reyes,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
@@ -4687,6 +4850,885 @@ function cajaFuerte(c, el) {
       clearTimeout(tDwell);
       try { audio && audio.close(); } catch (e) {}
       audio = null;
+    }
+  }, 1000);
+}
+
+
+// ==========================================
+// LA NOCHE DE REYES — PUERTA 20
+// ==========================================
+
+function nocheReyes(c, el) {
+  const SLOTS = [[96, 356], [160, 306], [244, 358]];
+  const NOMBRES = ["Zapatos", "Agua y turrón", "Zanahorias"];
+  const TXT = c.textos || {};
+
+  let audio = null;
+  let master = null;
+  let ruido = null;
+  let viento = null;
+  let pad = null;
+  let temporizadores = [];
+  let intervalos = [];
+  let arrastre = null;
+  let colocados = [false, false, false];
+  let estado = "preparar";
+
+  const vivo = () => el.isConnected;
+  const espera = (fn, ms) => { const t = setTimeout(() => { if (vivo()) fn(); }, ms); temporizadores.push(t); return t; };
+
+  // ---------- DIBUJOS ----------
+  const botas = `
+    <g transform="translate(-16 0)"><path d="M-11 0 L-11 -13 Q-11 -17 -7 -17 L-1 -17 Q0 -11 5 -9 Q12 -7 12 -2 L12 0Z" fill="#7a1a2e" stroke="#2a0812" stroke-width="1"/><rect x="-11" y="-2" width="23" height="3" rx="1.5" fill="#2a0812"/><path d="M-9 -14 H-2 M-9 -11 H-2" stroke="#ffd88a" stroke-width="1"/></g>
+    <g transform="translate(16 0) scale(-1 1)"><path d="M-11 0 L-11 -13 Q-11 -17 -7 -17 L-1 -17 Q0 -11 5 -9 Q12 -7 12 -2 L12 0Z" fill="#7a1a2e" stroke="#2a0812" stroke-width="1"/><rect x="-11" y="-2" width="23" height="3" rx="1.5" fill="#2a0812"/><path d="M-9 -14 H-2 M-9 -11 H-2" stroke="#ffd88a" stroke-width="1"/></g>`;
+
+  const cajitas = `
+    <g transform="translate(-16 -17)"><rect x="-6" y="-11" width="12" height="11" rx="1.5" fill="#ffd24a" stroke="#b8801c" stroke-width=".8"/><rect x="-1.2" y="-11" width="2.4" height="11" fill="#c0213d"/><path d="M0 -11 C-5 -17 -8 -12 0 -11 C8 -12 5 -17 0 -11Z" fill="#c0213d"/></g>
+    <g transform="translate(16 -17)"><rect x="-6" y="-11" width="12" height="11" rx="1.5" fill="#c0213d" stroke="#7a1228" stroke-width=".8"/><rect x="-1.2" y="-11" width="2.4" height="11" fill="#ffd24a"/><path d="M0 -11 C-5 -17 -8 -12 0 -11 C8 -12 5 -17 0 -11Z" fill="#ffd24a"/></g>`;
+
+  const mesaCosas = `
+    <g transform="translate(-13 0)">
+      <path d="M-6 -16 L6 -16 L4.5 0 L-4.5 0Z" fill="rgba(200,230,255,.5)" stroke="#e8f4ff" stroke-width="1"/>
+      <path class="rr-vaso-agua" d="M-5.2 -11 L5.2 -11 L4.2 -1 L-4.2 -1Z" fill="rgba(110,185,255,.75)"/>
+    </g>
+    <g transform="translate(14 0)">
+      <ellipse cx="0" cy="-1" rx="13" ry="3" fill="#fff8ec" stroke="#d8c8a8" stroke-width=".8"/>
+      <g class="rr-turron"><rect x="-9" y="-9" width="18" height="8" rx="1.5" fill="#ecd3a0" stroke="#b88a50" stroke-width=".8"/><circle cx="-4" cy="-5" r="1.3" fill="#b88a50"/><circle cx="1" cy="-6" r="1.3" fill="#b88a50"/><circle cx="5" cy="-4.5" r="1.3" fill="#b88a50"/></g>
+      <g class="rr-miga"><circle cx="-4" cy="-2.2" r=".9" fill="#b88a50"/><circle cx="2" cy="-1.6" r=".8" fill="#b88a50"/><circle cx="6" cy="-2.4" r=".7" fill="#b88a50"/></g>
+    </g>`;
+
+  const cuenco = `
+    <g class="rr-zanah rr-zanah-e c1"><path d="M-8 -9 L-11 -26 L-5 -9Z" fill="#ff8a1f" stroke="#c4600e" stroke-width=".6"/><path d="M-11 -26 l-2.5 -5 M-11 -26 l2.5 -5 M-11 -26 v-6" stroke="#3da05a" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g class="rr-zanah rr-zanah-b c1b"><path d="M-8 -9 L-9.4 -17 L-6 -17.6 L-5 -9Z" fill="#ff8a1f" stroke="#c4600e" stroke-width=".6"/></g>
+    <g class="rr-zanah c2"><path d="M-2 -9 L-1 -28 L3 -9Z" fill="#ff9a2f" stroke="#c4600e" stroke-width=".6"/><path d="M-1 -28 l-2.5 -5 M-1 -28 l2.5 -5 M-1 -28 v-6" stroke="#3da05a" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g class="rr-zanah c3"><path d="M4 -9 L10 -25 L8 -9Z" fill="#ff8a1f" stroke="#c4600e" stroke-width=".6"/><path d="M10 -25 l-2.5 -5 M10 -25 l2.5 -5 M10 -25 v-6" stroke="#3da05a" stroke-width="1.5" stroke-linecap="round"/></g>
+    <path d="M-18 -10 Q0 14 18 -10Z" fill="#c9962b" stroke="#8a5f14" stroke-width="1"/>
+    <ellipse cx="0" cy="-10" rx="18" ry="3.4" fill="#e9c25a" stroke="#8a5f14" stroke-width="1"/>`;
+
+  const ICONOS = [
+    `<svg viewBox="-30 -24 60 28">${botas}</svg>`,
+    `<svg viewBox="-30 -24 60 28">${mesaCosas.replace(/class="rr-[^"]*"/g, "")}</svg>`,
+    `<svg viewBox="-24 -38 48 52">${cuenco.replace(/class="rr-[^"]*"/g, "").replace(/<g[^>]*c1b[^>]*>[\s\S]*?<\/g>/, "")}</svg>`
+  ];
+
+  // Ciudad generada con semilla fija.
+  const ciudad = (() => {
+    let s = 11;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    let atras = "", frente = "";
+    for (let x = -4; x < 304;) {
+      const w = 18 + rnd() * 16, top = 200 + rnd() * 30;
+      atras += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(272 - top).toFixed(1)}" fill="#2b1d4d"/><rect x="${x.toFixed(1)}" y="${(top - 2).toFixed(1)}" width="${w.toFixed(1)}" height="3" rx="1.5" fill="rgba(255,255,255,.8)"/>`;
+      x += w + 1;
+    }
+    for (let x = -6; x < 304;) {
+      const w = 22 + rnd() * 18, top = 226 + rnd() * 26;
+      frente += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(274 - top).toFixed(1)}" fill="#17102e"/><rect x="${(x - 1).toFixed(1)}" y="${(top - 3).toFixed(1)}" width="${(w + 2).toFixed(1)}" height="4" rx="2" fill="rgba(255,255,255,.9)"/>`;
+      for (let wy = top + 8; wy < 262; wy += 11) {
+        for (let wx = x + 5; wx < x + w - 5; wx += 8) {
+          if (rnd() < .5) frente += `<rect class="rr-win" x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="3.6" height="5" fill="#ffd88a" opacity="${(.6 + rnd() * .4).toFixed(2)}"/>`;
+        }
+      }
+      x += w + 2;
+    }
+    const torre = `<rect x="244" y="166" width="20" height="108" fill="#1f1540"/><path d="M242 168 L254 140 L266 168Z" fill="#1f1540"/><rect x="253" y="128" width="2" height="14" fill="#1f1540"/><rect x="249.5" y="133" width="9" height="2" fill="#1f1540"/><path d="M249 190 a5 5 0 0 1 10 0 v10 h-10z" fill="#ffd88a" opacity=".85"/><circle cx="254" cy="226" r="4" fill="#ffd88a" opacity=".7"/>`;
+    return atras + torre + frente;
+  })();
+
+  const estrellasFondo = (() => {
+    let s = 5;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    let o = "";
+    for (let k = 0; k < 80; k++) {
+      o += `<circle cx="${(rnd() * 300).toFixed(1)}" cy="${(4 + rnd() * 180).toFixed(1)}" r="${(.5 + rnd() * 1.1).toFixed(2)}" fill="#fff" style="--d:${(rnd() * 3).toFixed(2)}s"/>`;
+    }
+    return o;
+  })();
+
+  const rey = (i, y, esc, delay, capa, regalo, manta) => `
+    <g class="rr-rey" style="--d:${delay}s"><g transform="translate(0 ${y}) scale(${esc})"><g class="rr-bob" style="--b:${(i * .3).toFixed(1)}s">
+      <g fill="#0b0720">
+        <rect class="rr-pata" x="26" y="60" width="6" height="36" rx="3"/><rect class="rr-pata b" x="36" y="60" width="6" height="36" rx="3"/>
+        <path d="M16 54 Q18 40 34 40 L72 40 Q88 40 90 52 Q90 66 72 66 L30 66 Q14 66 16 54Z"/>
+        <ellipse cx="46" cy="36" rx="12" ry="10"/>
+        <path d="M80 46 Q94 38 96 22 L103 22 Q106 42 88 60Z"/>
+        <path d="M97 22 Q104 13 116 18 Q119 22 114 25 Q108 27 104 26Z"/>
+        <rect class="rr-pata b" x="70" y="60" width="6" height="36" rx="3"/><rect class="rr-pata" x="80" y="60" width="6" height="36" rx="3"/>
+        <path d="M16 52 Q6 58 8 72 Q12 62 18 60Z"/>
+      </g>
+      <path d="M32 42 L68 42 L66 57 L34 57Z" fill="${manta}"/><path d="M32 47 L67 47" stroke="#f4d06f" stroke-width="2"/>
+      <path d="M38 40 Q44 14 58 18 Q68 26 64 42Z" fill="${capa}"/>
+      <circle cx="51" cy="12" r="6.5" fill="#0b0720"/>
+      <path d="M44 8 L45 0 L49 5 L52 -2 L55 5 L59 0 L59 8Z" fill="#f4d06f"/>
+      <path d="M58 28 L75 21" stroke="#0b0720" stroke-width="4" stroke-linecap="round"/>
+      <rect x="72" y="12" width="10" height="10" rx="1.5" fill="${regalo}" transform="rotate(-8 77 17)"/><path d="M77 12 v10" stroke="#f4d06f" stroke-width="1.5" transform="rotate(-8 77 17)"/>
+    </g></g></g>`;
+
+  const FAROL_X = 254, FAROL_Y = 232;
+
+  el.innerHTML = `
+    <div class="rr">
+      <div class="rr-tit">La noche de Reyes</div>
+      <div class="rr-sub">UNA NOCHE MÁGICA</div>
+      <div class="rr-esc">
+        <svg class="rr-svg" viewBox="0 0 300 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="rrD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b4e"/><stop offset=".55" stop-color="#b9406a"/><stop offset="1" stop-color="#ffa062"/></linearGradient>
+            <linearGradient id="rrN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040616"/><stop offset=".6" stop-color="#101a3d"/><stop offset="1" stop-color="#2b2f6e"/></linearGradient>
+            <linearGradient id="rrA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a78"/><stop offset=".5" stop-color="#ff9d7a"/><stop offset="1" stop-color="#ffe3a8"/></linearGradient>
+            <radialGradient id="rrLuna" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#e9dca8"/></radialGradient>
+            <radialGradient id="rrGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,196,100,.6)"/><stop offset="1" stop-color="rgba(255,196,100,0)"/></radialGradient>
+            <radialGradient id="rrGlowL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,244,210,.35)"/><stop offset="1" stop-color="rgba(255,244,210,0)"/></radialGradient>
+            <linearGradient id="rrSuelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b3c"/><stop offset="1" stop-color="#1d131e"/></linearGradient>
+            <linearGradient id="rrMadera" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2e1a"/><stop offset=".5" stop-color="#8a4a2a"/><stop offset="1" stop-color="#4a2414"/></linearGradient>
+            <linearGradient id="rrVent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffb35a"/></linearGradient>
+            <linearGradient id="rrCaja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8465e"/><stop offset="1" stop-color="#8a1228"/></linearGradient>
+            <linearGradient id="rrEstela" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="rgba(255,243,176,.9)"/><stop offset="1" stop-color="rgba(255,243,176,0)"/></linearGradient>
+            <linearGradient id="rrBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgba(255,226,140,.7)"/><stop offset="1" stop-color="rgba(255,226,140,0)"/></linearGradient>
+            <radialGradient id="rrRayos" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,236,150,.95)"/><stop offset="1" stop-color="rgba(255,236,150,0)"/></radialGradient>
+          </defs>
+
+          <rect width="300" height="300" fill="url(#rrD)"/>
+          <g class="rr-cielo-n"><rect width="300" height="300" fill="url(#rrN)"/></g>
+          <g class="rr-cielo-a"><rect width="300" height="300" fill="url(#rrA)"/></g>
+          <g class="rr-estrellas">${estrellasFondo}</g>
+          <g class="rr-alba-luz"><circle cx="150" cy="250" r="150" fill="url(#rrGlow)"/></g>
+
+          <g class="rr-luna">
+            <circle cx="206" cy="104" r="48" fill="rgba(255,244,200,.14)"/>
+            <circle cx="206" cy="104" r="26" fill="url(#rrLuna)"/>
+            <circle cx="198" cy="98" r="4.5" fill="rgba(190,170,110,.35)"/><circle cx="214" cy="110" r="6" fill="rgba(190,170,110,.3)"/><circle cx="210" cy="92" r="3" fill="rgba(190,170,110,.3)"/>
+          </g>
+
+          <g class="rr-fugaz"><path d="M250 30 L200 62" stroke="url(#rrEstela)" stroke-width="2.4" stroke-linecap="round"/><circle cx="250" cy="30" r="2.6" fill="#fff"/></g>
+
+          <g class="rr-estrella-or">
+            <path d="M-60 74 L14 74" stroke="url(#rrEstela)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="14" cy="74" r="22" fill="rgba(255,243,176,.28)"/>
+            <path d="M14 48 L17 70 L38 74 L17 78 L14 100 L11 78 L-10 74 L11 70Z" fill="#fff6c0"/>
+            <path d="M14 58 L16 71 L28 74 L16 77 L14 90 L12 77 L0 74 L12 71Z" fill="#ffd24a"/>
+          </g>
+
+          ${rey(0, 104, .62, 2.4, "#7a1a2e", "#ffd24a", "#a3223d")}
+          ${rey(1, 86, .7, 4.7, "#1f5a7a", "#fff3d0", "#1f6a8a")}
+          ${rey(2, 110, .6, 7.0, "#4a2a7a", "#c79bf0", "#5a2a9a")}
+
+          <g class="rr-destino"><rect x="252" y="64" width="22" height="156" fill="url(#rrBeam)"/><circle cx="263" cy="216" r="16" fill="rgba(255,226,140,.5)"/></g>
+          <g class="rr-pickups">${[[76,50],[104,128],[140,66],[168,142],[196,46],[226,116],[258,60]].map(([x, y], k) => `<g class="rr-pk" transform="translate(${x} ${y})"><circle r="12" fill="rgba(255,230,140,.22)"/><g class="rr-pk-i" style="--d:${(k*.23).toFixed(2)}s"><path d="M0 -8 L2.4 -2.6 L8 -2.4 L3.6 1.4 L5 7 L0 3.8 L-5 7 L-3.6 1.4 L-8 -2.4 L-2.4 -2.6Z" fill="#ffe58d" stroke="#fff6c0" stroke-width=".8"/></g></g>`).join("")}</g>
+          <g class="rr-ciudad">${ciudad}</g>
+          <g class="rr-pajaros"><path d="M60 80 q4 -5 8 0 q4 -5 8 0 M120 50 q3 -4 6 0 q3 -4 6 0 M170 70 q3 -4 6 0 q3 -4 6 0" stroke="#2a1a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+
+          <rect x="0" y="262" width="300" height="118" fill="url(#rrSuelo)"/>
+          <g stroke="rgba(255,255,255,.06)" stroke-width="1"><path d="M0 322 H300 M0 346 H300 M0 372 H300"/><path d="M150 300 L60 380 M150 300 L105 380 M150 300 L150 380 M150 300 L195 380 M150 300 L240 380"/></g>
+          <ellipse class="rr-luz-suelo" cx="200" cy="344" rx="120" ry="34" fill="url(#rrGlow)"/>
+
+          <g fill="#2a1a2a" stroke="#c9962b" stroke-width=".6">
+            <rect x="74" y="262" width="226" height="6" rx="2"/>
+            ${Array.from({length:17}, (_, k) => `<rect x="${80 + k * 13.5}" y="268" width="3.2" height="34"/>`).join("")}
+            ${Array.from({length:5}, (_, k) => `<circle cx="${81.6 + k * 54}" cy="262" r="3" fill="#f4d06f" stroke="none"/>`).join("")}
+            <rect x="74" y="300" width="226" height="4" rx="2"/>
+          </g>
+
+          <g>
+            <rect x="0" y="206" width="76" height="174" fill="#2a1d2f"/>
+            <rect x="0" y="206" width="76" height="8" fill="#3a2a40"/>
+            <rect x="6" y="232" width="60" height="148" rx="3" fill="url(#rrMadera)" stroke="#2a140c" stroke-width="2"/>
+            <rect x="12" y="240" width="21" height="62" rx="2" fill="url(#rrVent)"/><rect x="39" y="240" width="21" height="62" rx="2" fill="url(#rrVent)"/>
+            <rect x="12" y="308" width="21" height="50" rx="2" fill="#6a3a22"/><rect x="39" y="308" width="21" height="50" rx="2" fill="#6a3a22"/>
+            <path d="M22.5 240 V302 M12 270 H33 M49.5 240 V302 M39 270 H60" stroke="#4a2414" stroke-width="1.5"/>
+            <circle cx="34.5" cy="340" r="2.6" fill="#f4d06f"/><circle cx="37.5" cy="340" r="2.6" fill="#f4d06f"/>
+            <rect x="0" y="378" width="76" height="4" fill="#1a0f1a"/>
+          </g>
+
+          <g><ellipse cx="160" cy="318" rx="38" ry="8" fill="url(#rrMadera)" stroke="#2a140c" stroke-width="1.2"/><rect x="156" y="318" width="8" height="42" fill="#5a2e1a"/><ellipse cx="160" cy="362" rx="22" ry="5" fill="#4a2414" stroke="#2a140c" stroke-width="1"/></g>
+
+          <g transform="translate(96 356)"><g class="rr-obj" id="rrO0">${botas}<g class="rr-regalos-zap">${cajitas}</g></g></g>
+          <g transform="translate(160 314)"><g class="rr-obj" id="rrO1">${mesaCosas}</g></g>
+          <g transform="translate(244 358)"><g class="rr-obj" id="rrO2">${cuenco}</g></g>
+
+          ${SLOTS.map(([x, y], k) => `<circle class="rr-hueco" data-k="${k}" cx="${x}" cy="${y - 12}" r="${k === 1 ? 30 : 26}"/>`).join("")}
+
+          <g class="rr-glow-farol"><circle cx="${FAROL_X}" cy="${FAROL_Y + 6}" r="76" fill="url(#rrGlow)"/></g>
+          <path d="M300 205 H262 Q254 205 254 213 V218" stroke="#1a0f1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g class="rr-farol">
+            <rect x="${FAROL_X - 8}" y="${FAROL_Y - 14}" width="16" height="5" rx="2" fill="#1a0f1a"/>
+            <path d="M${FAROL_X - 10} ${FAROL_Y - 9} L${FAROL_X} ${FAROL_Y - 20} L${FAROL_X + 10} ${FAROL_Y - 9}Z" fill="#1a0f1a"/>
+            <rect x="${FAROL_X - 9}" y="${FAROL_Y - 9}" width="18" height="26" rx="2" fill="#2a1a10" stroke="#1a0f1a" stroke-width="1.5"/>
+            <rect class="rr-farol-luz" x="${FAROL_X - 7}" y="${FAROL_Y - 7}" width="14" height="22" rx="1.5" fill="url(#rrVent)"/>
+            <ellipse class="rr-farol-luz" cx="${FAROL_X}" cy="${FAROL_Y + 5}" rx="3" ry="5" fill="#fff6c0"/>
+            <path d="M${FAROL_X - 9} ${FAROL_Y + 17} h18 l-3 5 h-12z" fill="#1a0f1a"/>
+            <circle class="rr-farol-hit" cx="${FAROL_X}" cy="${FAROL_Y + 4}" r="30"/>
+          </g>
+
+          <g class="rr-noche-sombra"><rect x="0" y="0" width="300" height="380" fill="rgba(5,8,30,.42)"/></g>
+
+          <g transform="translate(160 372)">
+            <g class="rr-rayos"><circle cx="0" cy="-60" r="86" fill="url(#rrRayos)"/></g>
+            <g class="rr-regalo-grande" id="rrRegalo">
+              <rect x="-30" y="-40" width="60" height="40" rx="3" fill="url(#rrCaja)" stroke="#7a1228" stroke-width="1.5"/>
+              <rect x="-5" y="-40" width="10" height="40" fill="#ffd24a"/>
+              <rect x="-30" y="-24" width="60" height="8" fill="#ffd24a" opacity=".92"/>
+              <g class="rr-tapa">
+                <rect x="-34" y="-54" width="68" height="15" rx="3" fill="#c0213d" stroke="#7a1228" stroke-width="1.5"/>
+                <rect x="-5" y="-54" width="10" height="15" fill="#ffd24a"/>
+                <path d="M0 -54 C-18 -78 -34 -60 0 -54 C34 -60 18 -78 0 -54Z" fill="#ffd24a" stroke="#b8801c" stroke-width="1.2"/>
+                <circle cx="0" cy="-55" r="5" fill="#f4d06f" stroke="#b8801c" stroke-width="1"/>
+              </g>
+              <rect x="-40" y="-82" width="80" height="86" fill="transparent"/>
+            </g>
+          </g>
+        </svg>
+        <div class="rr-fade"></div>
+      </div>
+      <div class="rr-pie">
+        <div class="rr-cartel"><span>Prepara el balcón para los Reyes: arrastra cada cosa a su sitio 👆</span></div>
+        <div class="rr-lista">${NOMBRES.map(n => `<span>${n}</span>`).join("")}</div>
+        <div class="rr-bandeja">
+          ${NOMBRES.map((n, k) => `<div class="rr-orn" data-k="${k}" role="button" aria-label="${n}">${ICONOS[k]}<small>${n}</small></div>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const raiz = el.querySelector(".rr");
+  const esc = el.querySelector(".rr-esc");
+  const svg = el.querySelector(".rr-svg");
+  const fade = el.querySelector(".rr-fade");
+  const pie = el.querySelector(".rr-pie");
+  const cartel = el.querySelector(".rr-cartel");
+  const chips = [...el.querySelectorAll(".rr-lista span")];
+  const bandeja = el.querySelector(".rr-bandeja");
+  const huecos = [...el.querySelectorAll(".rr-hueco")];
+
+  // ---------- AUDIO ----------
+  const impulso = () => {
+    const n = Math.floor(audio.sampleRate * 2.4);
+    const buf = audio.createBuffer(2, n, audio.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 2.6);
+    }
+    return buf;
+  };
+
+  const iniciarAudio = () => {
+    if (audio) { try { audio.resume(); } catch (e) {} return; }
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      master = audio.createGain();
+      master.gain.value = .9;
+      const rev = audio.createConvolver();
+      rev.buffer = impulso();
+      const mojado = audio.createGain();
+      mojado.gain.value = .34;
+      master.connect(audio.destination);
+      master.connect(rev);
+      rev.connect(mojado);
+      mojado.connect(audio.destination);
+      const n = audio.sampleRate * 2;
+      ruido = audio.createBuffer(1, n, audio.sampleRate);
+      const dn = ruido.getChannelData(0);
+      for (let k = 0; k < n; k++) dn[k] = Math.random() * 2 - 1;
+    } catch (e) { audio = null; }
+  };
+
+  const tonoAbs = (f, t, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      o.type = tipo || "sine";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol || .1, t + .012);
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(v);
+      v.connect(master);
+      o.start(t);
+      o.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const ahora = () => (audio ? audio.currentTime : 0);
+  const celesta = (f, t, dur, vol) => {
+    tonoAbs(f, t, dur, "sine", vol);
+    tonoAbs(f * 2, t, dur * .55, "sine", vol * .34);
+    tonoAbs(f * 3, t, dur * .3, "sine", vol * .14);
+  };
+
+  const cascabeles = (t, vol) => {
+    try {
+      if (!audio || !ruido) return;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      s.buffer = ruido;
+      f.type = "highpass";
+      f.frequency.value = 6500;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol, t + .005);
+      v.gain.exponentialRampToValueAtTime(.0001, t + .09);
+      s.connect(f);
+      f.connect(v);
+      v.connect(master);
+      s.start(t, Math.random() * 1.5);
+      s.stop(t + .11);
+      tonoAbs(3200 + Math.random() * 1400, t, .12, "sine", vol * .5);
+    } catch (e) {}
+  };
+
+  const soplo = (tipo, freq, vol) => {
+    try {
+      if (!audio) return null;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      const lfo = audio.createOscillator();
+      const lg = audio.createGain();
+      s.buffer = ruido; s.loop = true;
+      f.type = tipo; f.frequency.value = freq; f.Q.value = .6;
+      lfo.frequency.value = .18; lg.gain.value = freq * .35;
+      lfo.connect(lg); lg.connect(f.frequency);
+      v.gain.setValueAtTime(.0001, audio.currentTime);
+      v.gain.linearRampToValueAtTime(vol, audio.currentTime + 3);
+      s.connect(f); f.connect(v); v.connect(master);
+      s.start(); lfo.start();
+      return () => {
+        try {
+          const t = audio.currentTime;
+          v.gain.cancelScheduledValues(t);
+          v.gain.setValueAtTime(Math.max(.0001, v.gain.value), t);
+          v.gain.exponentialRampToValueAtTime(.0001, t + 2);
+          s.stop(t + 2.1); lfo.stop(t + 2.1);
+        } catch (e) {}
+      };
+    } catch (e) { return null; }
+  };
+
+  const colchon = () => {
+    try {
+      if (!audio) return null;
+      const t = audio.currentTime;
+      const g = audio.createGain();
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.linearRampToValueAtTime(.012, t + 3.5);
+      g.connect(master);
+      const os = [174.61, 220, 261.63, 329.63].map(f => {
+        const o = audio.createOscillator();
+        o.type = "sine"; o.frequency.value = f;
+        o.connect(g); o.start(t);
+        return o;
+      });
+      return () => {
+        try {
+          const t2 = audio.currentTime;
+          g.gain.cancelScheduledValues(t2);
+          g.gain.setValueAtTime(Math.max(.0001, g.gain.value), t2);
+          g.gain.exponentialRampToValueAtTime(.0001, t2 + 3);
+          os.forEach(o => o.stop(t2 + 3.1));
+        } catch (e) {}
+      };
+    } catch (e) { return null; }
+  };
+
+  const PENTA = [1046.5, 1174.66, 1318.51, 1567.98, 1760];
+  const chime = (k, vol) => {
+    const f = [523.25, 659.25, 783.99, 1046.5][k % 4];
+    celesta(f, ahora(), 1.4, vol || .1);
+    celesta(f * 1.5, ahora() + .1, 1.2, (vol || .1) * .5);
+  };
+
+  const cerrarAudio = () => {
+    temporizadores.forEach(clearTimeout);
+    intervalos.forEach(clearInterval);
+    temporizadores = []; intervalos = [];
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  // ---------- AYUDAS ----------
+  const cartelTxt = (txt) => { cartel.innerHTML = `<span>${txt}</span>`; };
+
+  const chispas = (x, y, n) => {
+    for (let k = 0; k < (n || 8); k++) {
+      const i = document.createElement("i");
+      const a = k / (n || 8) * Math.PI * 2;
+      i.className = "rr-chis";
+      i.style.left = (x / 3).toFixed(2) + "%";
+      i.style.top = (y / 3.8).toFixed(2) + "%";
+      i.style.setProperty("--dx", Math.round(Math.cos(a) * 30) + "px");
+      i.style.setProperty("--dy", Math.round(Math.sin(a) * 30) + "px");
+      esc.appendChild(i);
+      setTimeout(() => i.remove(), 900);
+    }
+  };
+
+  const confeti = (n) => {
+    if (!window.confetti) return;
+    const oro = ["#ffd24a","#f4d06f","#ffe58d","#c9962b"];
+    confetti({particleCount:n || 110, spread:100, origin:{y:.5}, shapes:["star"], scalar:1.3, colors:oro});
+    setTimeout(() => confetti({particleCount:60, angle:60, spread:70, origin:{x:0, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+    setTimeout(() => confetti({particleCount:60, angle:120, spread:70, origin:{x:1, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+  };
+
+  // ---------- FASE 1: PREPARAR ----------
+  const centro = k => {
+    const r = svg.getBoundingClientRect();
+    const e = r.width / 300;
+    return {x: r.left + SLOTS[k][0] * e, y: r.top + (SLOTS[k][1] - 12) * e, e};
+  };
+
+  const colocar = k => {
+    if (colocados[k] || estado !== "preparar") return;
+    colocados[k] = true;
+    el.querySelector("#rrO" + k).classList.add("on");
+    el.querySelector(`.rr-orn[data-k="${k}"]`).classList.add("usado");
+    chips[k].classList.add("ok");
+    chispas(SLOTS[k][0], SLOTS[k][1] - 12);
+    chime(k);
+    if (navigator.vibrate) navigator.vibrate(35);
+
+    const faltan = colocados.filter(x => !x).length;
+    if (faltan) {
+      cartelTxt(["✓ Los zapatos, junto a la puerta 👞", "✓ Agua y turrón para los Reyes 🥛", "✓ Zanahorias para los camellos 🥕"][k] + `<br>Faltan ${faltan}`);
+    } else {
+      estado = "farol";
+      bandeja.classList.add("fin");
+      cartelTxt("🏮 ¡Todo listo! Toca el farol para apagar la luz");
+      esc.classList.add("listo-farol");
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => celesta(f, ahora() + i * .09, 1.2, .08));
+    }
+  };
+
+  bandeja.querySelectorAll(".rr-orn").forEach(orn => {
+    orn.addEventListener("pointerdown", e => {
+      if (estado !== "preparar" || orn.classList.contains("usado") || arrastre) return;
+      e.preventDefault();
+      iniciarAudio();
+      const k = +orn.dataset.k;
+      const flota = document.createElement("div");
+      flota.className = "rr-flota";
+      flota.innerHTML = ICONOS[k];
+      document.body.appendChild(flota);
+      orn.classList.add("arr");
+      esc.classList.add("arr");
+      huecos[k].classList.add("mio");
+      arrastre = {k, orn, flota, x0: e.clientX, y0: e.clientY, mov: false};
+      mover(e);
+      window.addEventListener("pointermove", mover);
+      window.addEventListener("pointerup", soltar);
+      window.addEventListener("pointercancel", soltar);
+    });
+    orn.addEventListener("contextmenu", e => e.preventDefault());
+  });
+
+  const cerca = (k, x, y) => {
+    const c0 = centro(k);
+    return Math.hypot(c0.x - x, c0.y - y) <= Math.max(54, 44 * c0.e + 16);
+  };
+
+  function mover(e) {
+    if (!arrastre) return;
+    const a = arrastre;
+    if (Math.hypot(e.clientX - a.x0, e.clientY - a.y0) > 8) a.mov = true;
+    a.flota.style.transform = `translate(${e.clientX - 36}px, ${e.clientY - 40}px)`;
+    huecos[a.k].classList.toggle("cerca", cerca(a.k, e.clientX, e.clientY));
+  }
+
+  function soltar(e) {
+    if (!arrastre) return;
+    const a = arrastre;
+    arrastre = null;
+    window.removeEventListener("pointermove", mover);
+    window.removeEventListener("pointerup", soltar);
+    window.removeEventListener("pointercancel", soltar);
+    huecos.forEach(h => h.classList.remove("cerca", "mio"));
+    esc.classList.remove("arr");
+    a.orn.classList.remove("arr");
+    a.flota.remove();
+    if (!vivo()) return;
+    if (!a.mov || cerca(a.k, e.clientX, e.clientY)) colocar(a.k);
+  }
+
+  // ---------- FASE 2: APAGAR EL FAROL ----------
+  svg.querySelector(".rr-farol-hit").addEventListener("pointerdown", e => {
+    if (estado !== "farol") return;
+    e.preventDefault();
+    estado = "apagando";
+    esc.classList.remove("listo-farol");
+    iniciarAudio();
+    tonoAbs(120, ahora(), .12, "triangle", .08);
+    tonoAbs(90, ahora() + .03, .2, "sine", .06);
+    esc.classList.add("noche");
+    cartelTxt("🌙 Silencio... se hace de noche");
+    pie.querySelector(".rr-lista").style.display = "none";
+    viento = soplo("bandpass", 420, .02);
+    pad = colchon();
+    espera(cabalgata, 3600);
+  });
+
+  // ---------- FASE 3: GUÍA LA ESTRELLA ----------
+  const PICKS = [[76,50],[104,128],[140,66],[168,142],[196,46],[226,116],[258,60]];
+  let corre = false;
+  let raf = 0;
+
+  const estela = (x, y, cls) => {
+    const i = document.createElement("i");
+    i.className = "rr-chis pq";
+    i.style.left = (x / 3).toFixed(2) + "%";
+    i.style.top = (y / 3.8).toFixed(2) + "%";
+    i.style.setProperty("--dx", Math.round((Math.random() - .5) * 26) + "px");
+    i.style.setProperty("--dy", Math.round(Math.random() * 18) + "px");
+    esc.appendChild(i);
+    setTimeout(() => i.remove(), 850);
+  };
+
+  const botonDormir = () => {
+    estado = "dormir";
+    cartelTxt("Los Reyes ya han pasado... es hora de dormir 😴");
+    const b = document.createElement("button");
+    b.className = "rr-btn"; b.type = "button"; b.textContent = "💤 Dormir hasta mañana";
+    pie.appendChild(b);
+    b.onclick = () => { b.remove(); dormir(); };
+  };
+
+  const cabalgata = () => {
+    estado = "guia";
+    corre = true;
+    esc.classList.add("cab");
+
+    const estrella = svg.querySelector(".rr-estrella-or");
+    const reyes = [...svg.querySelectorAll(".rr-rey")];
+    const pks = [...svg.querySelectorAll(".rr-pk-i")];
+    const st = {x: 74, y: 74, tx: 74, ty: 74};
+    const rs = [34, -28, -90].map((x, i) => ({x, y: 0, vx: 0, i}));
+    const tomados = PICKS.map(() => false);
+    let n = 0, apuntando = false, llegado = false;
+    let aC = 0, aP = 0, aT = 0, tPrev = performance.now();
+
+    const hud = document.createElement("div");
+    hud.className = "rr-hud";
+    hud.textContent = `⭐ 0/${PICKS.length}`;
+    esc.appendChild(hud);
+    const mano = document.createElement("div");
+    mano.className = "rr-mano";
+    mano.textContent = "👆";
+    esc.appendChild(mano);
+
+    cartelTxt("👆 Arrastra la estrella hacia la derecha: los Reyes la siguen");
+
+    const aSvg = e => {
+      const r = svg.getBoundingClientRect();
+      return {x: (e.clientX - r.left) / r.width * 300, y: (e.clientY - r.top) / r.height * 380};
+    };
+    const apunta = e => {
+      const p = aSvg(e);
+      st.tx = Math.max(20, Math.min(292, p.x));
+      st.ty = Math.max(26, Math.min(132, p.y));
+    };
+    esc.addEventListener("pointerdown", e => {
+      if (estado !== "guia") return;
+      e.preventDefault();
+      iniciarAudio();
+      apuntando = true;
+      mano.remove();
+      try { esc.setPointerCapture(e.pointerId); } catch (err) {}
+      apunta(e);
+    });
+    esc.addEventListener("pointermove", e => { if (estado === "guia" && apuntando) apunta(e); });
+    const suelta = () => { apuntando = false; };
+    esc.addEventListener("pointerup", suelta);
+    esc.addEventListener("pointercancel", suelta);
+
+    const llega = () => {
+      estado = "llegando";
+      st.tx = 242; st.ty = 100;
+      hud.remove();
+      cartelTxt(n === PICKS.length ? "🌟 ¡Han llegado, y con todas las estrellas!" : `🌟 ¡Han llegado! Recogiste ${n} estrellas`);
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, k) => celesta(f, ahora() + k * .1, 1.6, .08));
+      for (let k = 0; k < 10; k++) cascabeles(ahora() + k * .07, .022);
+      chispas(262, 150, 12);
+      if (navigator.vibrate) navigator.vibrate([50, 40, 90]);
+      espera(deseo, 2200);
+    };
+
+    const paso = now => {
+      if (!corre || !vivo()) return;
+      const dt = Math.min(.05, (now - tPrev) / 1000 || .016);
+      tPrev = now;
+
+      const sx0 = st.x, sy0 = st.y;
+      let tx = st.tx;
+      if (!llegado) tx = Math.min(tx, rs[0].x + 160);
+      const dx = tx - st.x, dy = st.ty - st.y, d = Math.hypot(dx, dy);
+      if (d > .5) {
+        const v = Math.min(d, 280 * dt);
+        st.x += dx / d * v;
+        st.y += dy / d * v;
+      }
+      estrella.style.transform = `translate(${(st.x - 14).toFixed(1)}px, ${(st.y - 74).toFixed(1)}px)`;
+
+      rs.forEach(r => {
+        const des = st.x - 40 - r.i * 62;
+        const max = 90 * dt;
+        const v = Math.max(-max, Math.min(max, (des - r.x) * 2.6 * dt));
+        r.vx = v / dt;
+        r.x += v;
+        r.y += ((st.y - 74) * .3 - r.y) * Math.min(1, dt * 2);
+        reyes[r.i].style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px)`;
+        reyes[r.i].classList.toggle("mueve", Math.abs(r.vx) > 6);
+      });
+
+      if (Math.abs(rs[0].vx) > 10) {
+        aC += dt; aP += dt;
+        if (aC > .17) { aC = 0; if (Math.random() < .65) cascabeles(ahora() + .02, .02 + Math.random() * .012); }
+        if (aP > .46) { aP = 0; tonoAbs(86, ahora(), .16, "sine", .03); tonoAbs(120, ahora() + .22, .12, "sine", .018); }
+      }
+      if (Math.hypot(st.x - sx0, st.y - sy0) / dt > 30) {
+        aT += dt;
+        if (aT > .05) { aT = 0; estela(st.x - 6, st.y); }
+      }
+
+      PICKS.forEach(([px, py], k) => {
+        if (tomados[k] || Math.hypot(st.x - px, st.y - py) > 24) return;
+        tomados[k] = true;
+        n++;
+        pks[k].classList.add("got");
+        chispas(px, py, 8);
+        celesta(PENTA[(n - 1) % PENTA.length], ahora(), 1.4, .08);
+        celesta(PENTA[(n - 1) % PENTA.length] * 2, ahora() + .06, 1, .03);
+        hud.textContent = `⭐ ${n}/${PICKS.length}`;
+        if (navigator.vibrate) navigator.vibrate(25);
+      });
+
+      if (!llegado && rs[0].x >= 190) { llegado = true; llega(); }
+      raf = requestAnimationFrame(paso);
+    };
+    raf = requestAnimationFrame(paso);
+
+    espera(() => {
+      if (estado === "guia" && mano.isConnected) cartelTxt("👆 Mantén el dedo en el cielo y mueve la estrella a la derecha");
+    }, 7000);
+  };
+
+  // ---------- FASE 3B: ESCRIBE TU DESEO ----------
+  const deseo = () => {
+    estado = "deseo";
+    esc.classList.add("deseo");
+    cartelTxt("✍️ Pide un deseo: dibújalo con el dedo en el cielo");
+
+    const w = esc.clientWidth, h2 = esc.clientHeight;
+    const cv = document.createElement("canvas");
+    cv.className = "rr-deseo";
+    cv.width = w * 2;
+    cv.height = Math.round(h2 * .66) * 2;
+    esc.appendChild(cv);
+    const x = cv.getContext("2d");
+    x.scale(2, 2);
+    x.lineCap = "round";
+    x.lineJoin = "round";
+    x.lineWidth = 4.5;
+    x.strokeStyle = "#ffe58d";
+    x.shadowColor = "#ffd24a";
+    x.shadowBlur = 14;
+
+    const puntos = [];
+    let largo = 0, dibujando = false, prev = null, tSon = 0;
+
+    const acciones = document.createElement("div");
+    acciones.className = "rr-acciones";
+    acciones.innerHTML = `<button class="rr-btn sec" type="button">↺ Borrar</button><button class="rr-btn" type="button" disabled>✨ Enviar deseo</button>`;
+    pie.appendChild(acciones);
+    const [bBorrar, bEnviar] = acciones.querySelectorAll("button");
+
+    const pos = e => {
+      const r = cv.getBoundingClientRect();
+      return {x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (cv.height / 2 / r.height)};
+    };
+
+    cv.addEventListener("pointerdown", e => {
+      if (estado !== "deseo") return;
+      e.preventDefault();
+      iniciarAudio();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      dibujando = true;
+      prev = pos(e);
+      puntos.push(prev);
+      x.beginPath(); x.arc(prev.x, prev.y, 1.2, 0, 7); x.stroke();
+    });
+    cv.addEventListener("pointermove", e => {
+      if (!dibujando) return;
+      e.preventDefault();
+      const p = pos(e);
+      const d = Math.hypot(p.x - prev.x, p.y - prev.y);
+      if (d < 1.5) return;
+      x.beginPath(); x.moveTo(prev.x, prev.y); x.lineTo(p.x, p.y); x.stroke();
+      largo += d;
+      puntos.push(p);
+      prev = p;
+      const t = performance.now();
+      if (t - tSon > 140) {
+        tSon = t;
+        celesta(PENTA[Math.floor(Math.random() * PENTA.length)], ahora(), .9, .025);
+        estela(p.x / w * 300, p.y / (cv.height / 2) * 250);
+      }
+      if (largo > 100) bEnviar.disabled = false;
+    });
+    const fin = () => { dibujando = false; };
+    cv.addEventListener("pointerup", fin);
+    cv.addEventListener("pointercancel", fin);
+
+    bBorrar.onclick = () => {
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.restore();
+      puntos.length = 0; largo = 0; bEnviar.disabled = true;
+    };
+
+    bEnviar.onclick = () => {
+      if (estado !== "deseo" || !puntos.length) return;
+      estado = "enviando";
+      acciones.remove();
+      const cx = puntos.reduce((s, p) => s + p.x, 0) / puntos.length;
+      const cy = puntos.reduce((s, p) => s + p.y, 0) / puntos.length;
+      const est = document.createElement("i");
+      est.className = "rr-dstar";
+      est.style.left = cx + "px";
+      est.style.top = cy + "px";
+      esc.appendChild(est);
+      cartelTxt("💫 Tu deseo se convierte en una estrella...");
+      cv.style.transition = "opacity 1.2s";
+      requestAnimationFrame(() => { cv.style.opacity = "0"; est.classList.add("on"); });
+      [523.25, 659.25, 783.99, 1046.5, 1318.51, 1568, 2093].forEach((f, k) => celesta(f, ahora() + k * .1, 1.8, .07));
+      espera(() => {
+        est.classList.remove("on"); est.classList.add("va");
+        est.style.left = "50%"; est.style.top = "9%";
+      }, 1300);
+      espera(() => {
+        chispas(150, 34, 16);
+        confeti(80);
+        [1046.5, 1318.51, 1568, 2093].forEach((f, k) => celesta(f, ahora() + k * .08, 2.2, .08));
+        for (let k = 0; k < 10; k++) cascabeles(ahora() + k * .06, .02);
+        est.style.opacity = "0";
+        cartelTxt("🌠 Los Reyes han recibido tu deseo");
+        if (navigator.vibrate) navigator.vibrate([60, 40, 140]);
+      }, 3300);
+      espera(() => { est.remove(); cv.remove(); botonDormir(); }, 5200);
+    };
+  };
+
+  // ---------- FASE 4: DORMIR Y AMANECER ----------
+  const dormir = () => {
+    estado = "durmiendo";
+    corre = false;
+    cancelAnimationFrame(raf);
+    fade.textContent = "Zzz… 💤";
+    fade.classList.add("on");
+    try { pad && pad(); viento && viento(); } catch (e) {}
+    pad = viento = null;
+    espera(amanecer, 2600);
+  };
+
+  const amanecer = () => {
+    esc.classList.remove("cab", "noche", "deseo");
+    esc.classList.add("alba");
+    fade.textContent = "";
+    fade.classList.remove("on");
+    cartelTxt("☀️ ¡Buenos días! Mira lo que han dejado los Reyes...");
+    [0, 1, 2, 3, 4].forEach(k => {
+      const f = 1200 + Math.random() * 1400;
+      [0, .12, .26].forEach((d, i) => tonoAbs(f * (1 + i * .18), ahora() + 1.2 + k * .55 + d, .09, "sine", .02));
+    });
+    [523.25, 659.25, 783.99].forEach((f, k) => celesta(f, ahora() + .4 + k * .2, 2.2, .06));
+    espera(() => {
+      esc.classList.add("regalo");
+      chime(2, .09);
+      chispas(160, 330, 10);
+    }, 2300);
+    espera(() => {
+      estado = "regalo";
+      esc.classList.add("listo");
+      cartelTxt("🎁 ¡Hay un regalo enorme! Ábrelo");
+    }, 3400);
+  };
+
+  svg.querySelector("#rrRegalo").addEventListener("pointerdown", e => {
+    if (estado !== "regalo") return;
+    e.preventDefault();
+    estado = "abriendo";
+    iniciarAudio();
+    esc.classList.add("abierto");
+    esc.classList.remove("listo");
+    cartelTxt("✨ ¡Mira lo que hay dentro!");
+    chispas(160, 320, 12);
+    [523.25, 659.25, 783.99, 1046.5, 1318.51, 1568].forEach((f, k) => celesta(f, ahora() + k * .1, 1.6, .08));
+    for (let k = 0; k < 14; k++) cascabeles(ahora() + k * .08, .025);
+    if (navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 140]);
+    confeti(120);
+    espera(carta, 2600);
+  });
+
+  // ---------- FASE 5: LA CARTA ----------
+  const carta = () => {
+    estado = "carta";
+    raiz.querySelector(".rr-sub").textContent = "CARTA DE LOS REYES MAGOS";
+    const ps = TXT.parrafos || [
+      "Desde el lejano Oriente, a lomos de nuestros camellos y guiados por la estrella, te escribimos Melchor, Gaspar y Baltasar.",
+      "Nos han llegado noticias tuyas, y todas son buenísimas: este año te has portado muy bien, has estudiado muchísimo y lo has hecho todo estupendamente.",
+      "Lo tendremos muy en cuenta cuando llegue la gran noche. ¡Que no te quepa ninguna duda!",
+      "Mientras tanto, te dejamos este cheque, canjeable por una visita nuestra el 6 de enero. ¡Guárdalo bien!"
+    ];
+    const cuerpo = raiz.querySelector(".rr-esc");
+    pie.remove();
+    cuerpo.outerHTML = `
+      <div class="rr-carta">
+        <div class="rr-papel">
+          <div class="rr-p-cab">✦ DESDE ORIENTE ✦</div>
+          <div class="rr-p-sal">${TXT.saludo || "Querida Paula:"}</div>
+          ${ps.map(p => `<p class="rr-p-l">${p}</p>`).join("")}
+          <p class="rr-p-l" style="margin-top:1em">${TXT.despedida || "Con todo nuestro cariño,"}</p>
+          <div class="rr-p-firmas"><span>Melchor</span><span>Gaspar</span><span>Baltasar</span></div>
+          <div class="rr-sello">👑</div>
+        </div>
+        <div class="rr-cheque">
+          <div class="rr-c-cab"><b>CHEQUE REGALO</b><span>Banco de los Reyes Magos de Oriente</span></div>
+          <div class="rr-c-fila"><span><small>FECHA</small>6 de enero de 2027</span><span>Nº 0601</span></div>
+          <div class="rr-c-linea"><small>PÁGUESE A</small><i>Paula Plaza Villar</i></div>
+          <div class="rr-c-linea"><small>LA CANTIDAD DE</small><i>Recibir una visita de los Reyes Magos</i></div>
+          <div class="rr-c-pie"><div class="rr-c-sello">👑</div><div class="rr-c-firmas"><span>Melchor</span><span>Gaspar</span><span>Baltasar</span></div></div>
+          <div class="rr-c-micr">••• 0601 ••• 06 01 2027 •••</div>
+        </div>
+      </div>
+    `;
+    const ls = [...raiz.querySelectorAll(".rr-p-l")];
+    const firmas = raiz.querySelector(".rr-p-firmas");
+    const sello = raiz.querySelector(".rr-sello");
+    const billete = raiz.querySelector(".rr-cheque");
+    const mira = x => { try { x.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (e) {} };
+
+    let t = 900;
+    ls.forEach(l => {
+      espera(() => { l.classList.add("on"); mira(l); celesta(1318.51, ahora(), 1.2, .03); }, t);
+      t += 2300;
+    });
+    espera(() => { firmas.classList.add("on"); sello.classList.add("on"); mira(sello); celesta(783.99, ahora(), 1.8, .06); }, t);
+    t += 2200;
+    espera(() => {
+      billete.classList.add("on");
+      mira(billete);
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, k) => celesta(f, ahora() + k * .1, 1.8, .08));
+      for (let k = 0; k < 8; k++) cascabeles(ahora() + k * .07, .02);
+      if (navigator.vibrate) navigator.vibrate([60, 40, 140]);
+      confeti(100);
+      espera(cerrarAudio, 5000);
+    }, t);
+  };
+
+  const vigila = setInterval(() => {
+    if (!vivo()) {
+      clearInterval(vigila);
+      cerrarAudio();
+      if (arrastre) { try { arrastre.flota.remove(); } catch (e) {} arrastre = null; }
     }
   }, 1000);
 }
