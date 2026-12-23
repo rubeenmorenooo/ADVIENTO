@@ -995,6 +995,105 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes vnChis{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.vn-bokeh i,.vn-polvo i,.vn-guia,.vn-btn,.vn-ent::before{animation:none}}
 @media(max-width:340px){.vn-tit{font-size:2.1rem}.vn-e-tit{font-size:1.7rem}.vn-e-talon{width:48px}}
+
+/* ===== PUERTA 23 · EL COFRE DEL VALE ===== */
+.cf{position:relative;overflow:hidden;margin-top:12px;padding:14px 12px 16px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#220610 100%);border:2px solid rgba(244,208,111,.7);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.45);color:#fff;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.cf-bokeh{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cf-bokeh i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.5),rgba(255,200,120,.08) 70%,transparent);animation:cfSube var(--t) linear infinite;animation-delay:var(--d)}
+.cf-tit{font:400 2.4rem/1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.55)}
+.cf-sub{margin:3px 0 10px;font:900 .6rem Nunito,sans-serif;letter-spacing:.26em;color:#ffe9a8}
+.cf-esc{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;border-radius:16px;overflow:hidden;font-size:calc(var(--k,1) * 10px);background:radial-gradient(90% 70% at 50% 8%,#3a1220 0,#1a0a10 55%,#0c0408 100%);border:2px solid #c9962b;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.55);transition:opacity .8s,transform .8s}
+.cf-esc.sale{opacity:0;transform:scale(.94)}
+.cf-foco{position:absolute;left:5em;top:0;width:20em;height:27em;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,238,180,.42),rgba(255,238,180,.04));opacity:.8;transition:opacity 1s;pointer-events:none}
+.cf-esc.tiembla .cf-foco,.cf-esc.abierto .cf-foco{opacity:1}
+.cf-alfombra{position:absolute;left:2em;bottom:.8em;width:26em;height:7em;border-radius:50%;background:radial-gradient(ellipse,#7a1a2e 0,#4a0f1c 62%,#2a0812 100%);border:.2em solid #c9962b;box-shadow:0 .6em 1.4em rgba(0,0,0,.6),inset 0 0 1.4em rgba(0,0,0,.6)}
+.cf-cofre{position:absolute;left:5em;bottom:3.4em;width:20em;height:15.8em;perspective:40em;perspective-origin:50% -280%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cf-cofre:focus{outline:none}
+.cf-esc.listo .cf-cofre{animation:cfLate 1.6s ease-in-out infinite}
+.cf-esc.t1 .cf-cofre{animation:cfT1 .5s ease-in-out infinite}
+.cf-esc.t2 .cf-cofre{animation:cfT2 .3s ease-in-out infinite}
+.cf-esc.t3 .cf-cofre{animation:cfT3 .14s linear infinite}
+.cf-esc.quieto .cf-cofre{animation:none}
+.cf-boca{position:absolute;left:3%;width:94%;height:4em;bottom:8.1em;border-radius:50%;background:radial-gradient(ellipse,#fff3b8 0,#e0a21a 45%,#5a1a22 100%);z-index:1;opacity:0;transition:opacity .6s}
+.cf-esc.abierto .cf-boca{opacity:1}
+.cf-cuerpo{position:absolute;left:0;bottom:0;width:100%;height:9.6em;z-index:3;border-radius:.5em .5em .8em .8em;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 .12em,transparent .12em 2.6em),linear-gradient(180deg,#8a4a2a,#5a2e1a 55%,#3a1a10);border:.2em solid #2a140c;box-shadow:0 1.2em 1.6em rgba(0,0,0,.6),inset 0 .3em .5em rgba(255,255,255,.12)}
+.cf-cinta{position:absolute;top:-.2em;bottom:-.2em;width:1.9em;background:linear-gradient(90deg,#8a5f14,#ffe58d 40%,#e0a21a 60%,#7a5010);box-shadow:0 0 .4em rgba(0,0,0,.4)}
+.cf-cinta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff0b0 0 .2em,#8a5f14 .24em .34em,transparent .38em) 50% 0/100% 2.2em repeat-y}
+.cf-cinta.i{left:2.2em}.cf-cinta.d{right:2.2em}
+.cf-franja{position:absolute;left:-.2em;right:-.2em;bottom:1.1em;height:.9em;background:linear-gradient(180deg,#ffe58d,#c9962b 60%,#7a5010);box-shadow:0 .2em .4em rgba(0,0,0,.4)}
+.cf-cerradura{position:absolute;left:50%;top:-.6em;margin-left:-1.8em;width:3.6em;height:4.6em;z-index:4;border-radius:.7em .7em 1.8em 1.8em;background:linear-gradient(145deg,#fff0b0,#e0a21a 55%,#8a5f14);border:.16em solid #5a3a08;box-shadow:0 .3em .6em rgba(0,0,0,.5);display:grid;place-items:center;color:#7a1a2e;font-size:1.9em;line-height:1}
+.cf-tapa{position:absolute;left:-.3em;bottom:9.4em;width:calc(100% + .6em);height:6.4em;z-index:5;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.25,1.3,.4,1)}
+.cf-esc.abierto .cf-tapa{transform:rotateX(112deg)}
+.cf-tf,.cf-tb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10em 10em .4em .4em/5.6em 5.6em .4em .4em;border:.2em solid #2a140c}
+.cf-tf{background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 .12em,transparent .12em 2.6em),linear-gradient(180deg,#a05a34,#6a361e 70%,#4a2414);overflow:hidden;box-shadow:inset 0 .4em .6em rgba(255,255,255,.14)}
+.cf-tf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1em;background:linear-gradient(180deg,#ffe58d,#c9962b 60%,#7a5010)}
+.cf-tf .cf-cinta{top:0;bottom:0}
+.cf-tb{transform:rotateX(180deg);background:radial-gradient(ellipse at 50% 80%,#c0334f,#7a1a2e 60%,#3a0c18);border-color:#c9962b;box-shadow:inset 0 0 1.4em rgba(0,0,0,.6)}
+.cf-grieta{position:absolute;left:1em;right:1em;bottom:9.3em;height:.3em;z-index:6;border-radius:.2em;background:#fff6c0;box-shadow:0 0 1.4em .6em rgba(255,214,90,.9);opacity:0;transition:opacity .4s}
+.cf-esc.t1 .cf-grieta{opacity:.35}.cf-esc.t2 .cf-grieta{opacity:.7}.cf-esc.t3 .cf-grieta{opacity:1}
+.cf-esc.abierto .cf-grieta{opacity:0}
+.cf-lacre{position:absolute;left:50%;bottom:7.6em;width:4.4em;height:4.4em;margin-left:-2.2em;z-index:7}
+.cf-lacre b{position:absolute;top:0;width:2.2em;height:4.4em;background:radial-gradient(circle at 70% 35%,#e0475f,#a3223d 55%,#5a0f20);box-shadow:inset 0 0 .5em rgba(0,0,0,.45),0 .3em .5em rgba(0,0,0,.5);transition:transform 1s cubic-bezier(.5,0,.8,.6),opacity 1s}
+.cf-lacre b:first-child{left:0;border-radius:4.4em 0 0 4.4em;background-position:0 0}
+.cf-lacre b:last-child{right:0;border-radius:0 4.4em 4.4em 0;background:radial-gradient(circle at 30% 35%,#e0475f,#a3223d 55%,#5a0f20)}
+.cf-lacre::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;font-size:1.9em;color:#ffd0d8;text-shadow:0 .06em 0 rgba(0,0,0,.4);transition:opacity .2s}
+.cf-esc.roto .cf-lacre::after{opacity:0}
+.cf-esc.roto .cf-lacre b:first-child{transform:translate(-3em,7em) rotate(-70deg);opacity:0}
+.cf-esc.roto .cf-lacre b:last-child{transform:translate(3em,7em) rotate(70deg);opacity:0}
+.cf-sobre{position:absolute;left:4em;bottom:6em;width:12em;height:8em;z-index:2;transition:transform 1.7s cubic-bezier(.3,1.1,.4,1)}
+.cf-esc.sube .cf-sobre{z-index:8;transform:translateY(-8em) scale(1.3) rotate(-3deg)}
+.cf-sobre-c{position:absolute;inset:0;border-radius:.4em;background:linear-gradient(135deg,#fff4d6,#f1d79a 70%,#e0bd6a);border:.14em solid #c9962b;box-shadow:0 .6em 1.2em rgba(0,0,0,.55)}
+.cf-sobre-c::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49%,rgba(201,150,43,.55) 50%,transparent 51%) ,linear-gradient(to top left,transparent 49%,rgba(201,150,43,.55) 50%,transparent 51%)}
+.cf-sobre-t{position:absolute;left:.8em;right:.8em;top:.8em;height:6.4em;border-radius:.3em;background:#fffaf0;border:.12em solid #c9962b;transition:transform 1.2s cubic-bezier(.3,1.2,.4,1)}
+.cf-esc.saca .cf-sobre-t{transform:translateY(-4.6em)}
+.cf-sobre-s{position:absolute;left:0;right:0;top:0;height:5em;transform-origin:50% 0;transition:transform .9s cubic-bezier(.4,1.2,.5,1);transform-style:preserve-3d}
+.cf-sobre-s i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(180deg,#f4d98c,#e0bd6a)}
+.cf-sobre-s i+i{transform:rotateX(180deg);background:linear-gradient(180deg,#c9962b,#a3761c)}
+.cf-sobre-s u{position:absolute;left:50%;top:3.2em;margin-left:-1em;width:2em;height:2em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0475f,#a3223d 60%,#5a0f20);display:grid;place-items:center;font-size:.9em;color:#ffd0d8;text-decoration:none;z-index:2;box-shadow:0 .2em .4em rgba(0,0,0,.45)}
+.cf-esc.abre .cf-sobre-s{transform:rotateX(180deg)}
+.cf-esc.abre .cf-sobre-s u{opacity:0}
+.cf-rayos{position:absolute;left:50%;bottom:9em;width:46em;height:46em;margin-left:-23em;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,160,.6) 0 5deg,rgba(255,236,160,0) 5deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);opacity:0;transition:opacity 1.2s;pointer-events:none;z-index:1}
+.cf-esc.abierto .cf-rayos{opacity:1;animation:cfGira 22s linear infinite}
+.cf-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#fff,#ffe58d 40%,rgba(255,214,90,0) 75%);opacity:0;pointer-events:none;z-index:9}
+.cf-flash.on{animation:cfFlash 1s ease-out}
+.cf-pt{position:absolute;width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle,#fff,#ffe58d 50%,rgba(255,214,90,0));pointer-events:none;z-index:8;animation:cfPt var(--t) ease-out forwards}
+.cf-cartel{position:relative;min-height:52px;margin:12px auto 0;padding:9px 14px;max-width:320px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(#1a0a10,#2e1119);border:2px solid #c9962b;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.cf-cartel span{display:block;font:800 .92rem/1.35 Nunito,sans-serif;color:#ffe9a8;animation:cfTxt .6s ease both}
+.cf-vale{position:relative;margin:0 auto;max-width:320px;animation:cfVale 1.2s cubic-bezier(.25,1.2,.4,1) both}
+.cf-v-marco{position:relative;overflow:hidden;padding:20px 18px 24px;border-radius:12px;color:#4a1620;text-align:center;background:radial-gradient(120% 90% at 50% 0,#fffaf0,#f8e7bd 70%,#efd599);border:2px solid #c9962b;box-shadow:0 0 0 3px #7a1a2e,0 0 28px rgba(255,214,90,.35),0 18px 34px rgba(0,0,0,.6),inset 0 0 30px rgba(160,110,40,.25)}
+.cf-v-marco::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,34,61,.45);border-radius:7px;pointer-events:none}
+.cf-v-marco::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);transform:translateX(-130%);animation:cfBrillo 5s ease-in-out 6s infinite}
+.cf-lluvia{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.cf-lluvia i{position:absolute;top:-14px;left:var(--x);font-style:normal;font-size:var(--s);color:#e0a21a;text-shadow:0 0 6px rgba(255,214,90,.9);opacity:0;animation:cfCae var(--t) linear infinite;animation-delay:var(--d)}
+.cf-vale .cf-r{position:relative;z-index:1}
+.cf-r{opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;transition-delay:calc(var(--i) * .65s + .5s)}
+.cf-vale.on .cf-r{opacity:1;transform:none}
+.cf-v-cab{font:900 .62rem Nunito,sans-serif;letter-spacing:.34em;color:#a3223d}
+.cf-v-plato{display:block;width:104px;height:60px;margin:8px auto 0;overflow:visible}
+.cf-v-tit{margin:4px 0 6px;font:400 2.15rem/1.05 var(--cur);color:#7a1a2e;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.cf-v-sep{height:1.5px;width:62%;margin:0 auto 10px;background:linear-gradient(90deg,transparent,#a3223d,transparent);opacity:.6}
+.cf-v-txt{margin:0 0 10px;font:800 1rem/1.5 Nunito,sans-serif;color:#4a1620}
+.cf-v-txt b{color:#a3223d}
+.cf-v-mesa{display:inline-block;padding:5px 16px;border-radius:99px;border:1.5px solid #c9962b;background:rgba(255,255,255,.55);font:900 .8rem Nunito,sans-serif;letter-spacing:.06em;color:#7a1a2e}
+.cf-v-pie{margin-top:12px;font:700 .66rem Nunito,sans-serif;letter-spacing:.14em;color:#8a5a2a}
+.cf-v-sello{position:absolute;right:12px;bottom:14px;z-index:3;padding:5px 11px 4px;border:3px double #c0152f;border-radius:8px;color:#c0152f;font:900 .8rem/1.1 Nunito,sans-serif;letter-spacing:.12em;background:rgba(255,250,240,.6);opacity:0;transform:rotate(-12deg) scale(2.4);pointer-events:none}
+.cf-v-sello small{display:block;font-size:1.1rem;letter-spacing:0;line-height:.9}
+.cf-v-sello.on{animation:cfSello .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes cfSube{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-420px);opacity:0}}
+@keyframes cfLate{50%{transform:scale(1.04)}}
+@keyframes cfT1{0%,100%{transform:translateX(-.25em) rotate(-.6deg)}50%{transform:translateX(.25em) rotate(.6deg)}}
+@keyframes cfT2{0%,100%{transform:translateX(-.5em) rotate(-1.4deg)}50%{transform:translateX(.5em) rotate(1.4deg)}}
+@keyframes cfT3{0%,100%{transform:translate(-.75em,.1em) rotate(-2.4deg)}50%{transform:translate(.75em,-.1em) rotate(2.4deg)}}
+@keyframes cfGira{to{transform:rotate(360deg)}}
+@keyframes cfFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@keyframes cfPt{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+@keyframes cfTxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cfVale{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes cfCae{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.9}100%{transform:translateY(340px) rotate(200deg);opacity:0}}
+@keyframes cfBrillo{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes cfSello{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.cf-bokeh i,.cf-esc.listo .cf-cofre,.cf-v-marco::after,.cf-lluvia i{animation:none}}
+@media(max-width:340px){.cf-tit{font-size:2.1rem}.cf-v-tit{font-size:1.85rem}}
 </style>
 </head>
 <body>
@@ -1386,7 +1485,21 @@ this.remove()">`,
       digito:"2"
     }
   },
-  23:{emoji:"🎁",titulo:"Día 23",texto:"Sorpresa pendiente",foto:"",vale:""},
+  23:{
+    emoji:"🍽️",
+    titulo:"Un vale muy especial",
+    texto:"🍷 Hoy tú tienes el mando 🍷",
+    foto:"",
+    vale:"",
+    pin:"1915",
+    pista:"¿Hora de tu actuación?",
+    cofre:{
+      titulo:"Una cena a tu elección",
+      texto:"Vale por <b>elegir</b> el sitio en el que cenar, el día que quieras.",
+      mesa:"Mesa para dos 🍷",
+      para:"Paula Plaza Villar"
+    }
+  },
 
   24:{
     emoji:"🎄",
@@ -4439,6 +4552,7 @@ function ver(d) {
   if (c.arbol) arbolNavidad(c.arbol,$("#qz"));
   if (c.reyes) nocheReyes(c.reyes,$("#qz"));
   if (c.vinilo) viniloPaula(c.vinilo,$("#qz"));
+  if (c.cofre) valeCofre(c.cofre,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
   if (d > 23) fiesta();
@@ -7432,6 +7546,365 @@ function viniloPaula(c, el) {
   hit.addEventListener("pointerup", suelta);
   hit.addEventListener("pointercancel", suelta);
   btn.onclick = () => { iniciarAudio(); posar(); };
+
+  const vigila = setInterval(() => {
+    if (!vivo()) {
+      clearInterval(vigila);
+      cerrarAudio();
+    }
+  }, 1000);
+}
+
+
+// ==========================================
+// EL COFRE DEL VALE — PUERTA 23
+// ==========================================
+
+function valeCofre(c, el) {
+  let audio = null;
+  let master = null;
+  let ruido = null;
+  let estado = "reposo";
+  let temporizadores = [];
+
+  const vivo = () => el.isConnected;
+  const espera = (fn, ms) => { const t = setTimeout(() => { if (vivo()) fn(); }, ms); temporizadores.push(t); return t; };
+
+  const bokeh = Array.from({length:9}, (_, k) =>
+    `<i style="--s:${24 + (k * 13) % 38}px;--x:${(k * 11 + 4) % 92}%;--t:${9 + (k * 3) % 8}s;--d:${(-k * 1.7).toFixed(1)}s"></i>`
+  ).join("");
+
+  el.innerHTML = `
+    <div class="cf">
+      <div class="cf-bokeh">${bokeh}</div>
+      <div class="cf-tit">El cofre</div>
+      <div class="cf-sub">ALGO MUY ESPECIAL TE ESPERA</div>
+      <div class="cf-esc">
+        <div class="cf-foco"></div>
+        <div class="cf-alfombra"></div>
+        <div class="cf-rayos"></div>
+        <div class="cf-cofre" role="button" tabindex="0" aria-label="Abrir el cofre">
+          <div class="cf-boca"></div>
+          <div class="cf-sobre">
+            <div class="cf-sobre-c"></div>
+            <div class="cf-sobre-t"></div>
+            <div class="cf-sobre-s"><i></i><i></i><u>♥</u></div>
+          </div>
+          <div class="cf-cuerpo">
+            <div class="cf-cinta i"></div><div class="cf-cinta d"></div>
+            <div class="cf-franja"></div>
+            <div class="cf-cerradura">♥</div>
+          </div>
+          <div class="cf-tapa">
+            <div class="cf-tf"><div class="cf-cinta i"></div><div class="cf-cinta d"></div></div>
+            <div class="cf-tb"></div>
+          </div>
+          <div class="cf-grieta"></div>
+          <div class="cf-lacre"><b></b><b></b></div>
+        </div>
+        <div class="cf-flash"></div>
+      </div>
+      <div class="cf-cartel"><span>🔒 Toca el cofre para abrirlo</span></div>
+    </div>
+  `;
+
+  const raiz = el.querySelector(".cf");
+  const esc = el.querySelector(".cf-esc");
+  const cofre = el.querySelector(".cf-cofre");
+  const flash = el.querySelector(".cf-flash");
+  const cartel = el.querySelector(".cf-cartel");
+
+  const ajusta = () => esc.style.setProperty("--k", (esc.clientWidth / 300).toFixed(4));
+  ajusta();
+  let ro = null;
+  try { ro = new ResizeObserver(() => { if (vivo()) ajusta(); }); ro.observe(esc); } catch (e) { addEventListener("resize", ajusta); }
+
+  const cartelTxt = t => { cartel.innerHTML = `<span>${t}</span>`; };
+
+  // ---------- AUDIO ----------
+  const impulso = () => {
+    const n = Math.floor(audio.sampleRate * 2.6);
+    const buf = audio.createBuffer(2, n, audio.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 2.6);
+    }
+    return buf;
+  };
+
+  const iniciarAudio = () => {
+    if (audio) { try { audio.resume(); } catch (e) {} return; }
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      master = audio.createGain();
+      master.gain.value = .9;
+      const rev = audio.createConvolver();
+      rev.buffer = impulso();
+      const mojado = audio.createGain();
+      mojado.gain.value = .36;
+      master.connect(audio.destination);
+      master.connect(rev);
+      rev.connect(mojado);
+      mojado.connect(audio.destination);
+      const n = audio.sampleRate * 2;
+      ruido = audio.createBuffer(1, n, audio.sampleRate);
+      const dn = ruido.getChannelData(0);
+      for (let k = 0; k < n; k++) dn[k] = Math.random() * 2 - 1;
+    } catch (e) { audio = null; }
+  };
+
+  const ahora = () => (audio ? audio.currentTime : 0);
+
+  const tono = (f, t, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      o.type = tipo || "sine";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol || .1, t + .012);
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(v); v.connect(master);
+      o.start(t); o.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const celesta = (f, t, dur, vol) => {
+    tono(f, t, dur, "sine", vol);
+    tono(f * 2, t, dur * .55, "sine", vol * .34);
+    tono(f * 3, t, dur * .3, "sine", vol * .14);
+  };
+
+  const tom = (t, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(52, t + .16);
+      v.gain.setValueAtTime(vol, t);
+      v.gain.exponentialRampToValueAtTime(.0001, t + .24);
+      o.connect(v); v.connect(master);
+      o.start(t); o.stop(t + .26);
+    } catch (e) {}
+  };
+
+  const soplo = (t, dur, tipo, f0, f1, vol0, vol1) => {
+    try {
+      if (!audio) return;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      s.buffer = ruido; s.loop = true;
+      f.type = tipo; f.Q.value = .8;
+      f.frequency.setValueAtTime(f0, t);
+      f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      v.gain.setValueAtTime(vol0, t);
+      v.gain.exponentialRampToValueAtTime(vol1, t + dur);
+      s.connect(f); f.connect(v); v.connect(master);
+      s.start(t); s.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const barrido = (f0, f1, t, dur, tipo, vol) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      o.type = tipo;
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      f.type = "lowpass"; f.frequency.value = 1400;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol, t + dur * .9);
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur + .15);
+      o.connect(f); f.connect(v); v.connect(master);
+      o.start(t); o.stop(t + dur + .2);
+    } catch (e) {}
+  };
+
+  const cerrarAudio = () => {
+    temporizadores.forEach(clearTimeout);
+    temporizadores = [];
+    try { ro && ro.disconnect(); } catch (e) {}
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  const puntos = (n, x0, y0, ancho, alto) => {
+    for (let k = 0; k < n; k++) {
+      const i = document.createElement("i");
+      i.className = "cf-pt";
+      i.style.left = (x0 + Math.random() * ancho) + "em";
+      i.style.top = (y0 + Math.random() * alto) + "em";
+      i.style.setProperty("--dx", Math.round((Math.random() - .5) * 90) + "px");
+      i.style.setProperty("--dy", Math.round(-30 - Math.random() * 110) + "px");
+      i.style.setProperty("--t", (1.2 + Math.random() * 1.2).toFixed(2) + "s");
+      esc.appendChild(i);
+      setTimeout(() => i.remove(), 2600);
+    }
+  };
+
+  const confeti = n => {
+    if (!window.confetti) return;
+    const oro = ["#ffd24a","#f4d06f","#ffe58d","#c9962b"];
+    confetti({particleCount:n || 110, spread:100, origin:{y:.5}, shapes:["star"], scalar:1.3, colors:oro});
+    setTimeout(() => confetti({particleCount:60, angle:60, spread:70, origin:{x:0, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+    setTimeout(() => confetti({particleCount:60, angle:120, spread:70, origin:{x:1, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+  };
+
+  // ---------- SECUENCIA DE SUSPENSE ----------
+  setTimeout(() => { if (vivo() && estado === "reposo") esc.classList.add("listo"); }, 600);
+
+  const abrirCofre = () => {
+    if (estado !== "reposo") return;
+    estado = "suspense";
+    iniciarAudio();
+    esc.classList.remove("listo");
+    cartelTxt("Shhh... 🤫");
+    const t0 = ahora() + .08;
+
+    // Redoble que se acelera, con un silbido que sube.
+    let t = 0, paso = .62, vol = .05;
+    while (t < 3.1) {
+      tom(t0 + t, vol);
+      t += paso;
+      paso = Math.max(.11, paso * .86);
+      vol = Math.min(.17, vol * 1.09);
+    }
+    barrido(190, 1050, t0, 3.15, "sawtooth", .035);
+    barrido(192, 1062, t0, 3.15, "triangle", .04);
+    soplo(t0, 3.15, "highpass", 3000, 9000, .002, .05);
+    [1.1, 2.1, 2.8].forEach(x => celesta(1318.5 + x * 120, t0 + x, 1.2, .025));
+
+    esc.classList.add("tiembla", "t1");
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 60]);
+    espera(() => { esc.classList.replace("t1", "t2"); cartelTxt("Algo se mueve dentro..."); }, 1200);
+    espera(() => { esc.classList.replace("t2", "t3"); cartelTxt("¡Ya casi!"); if (navigator.vibrate) navigator.vibrate([30, 30, 30, 30, 30, 30, 60]); }, 2300);
+
+    // Se rompe el sello.
+    espera(() => {
+      esc.classList.remove("t3", "tiembla");
+      esc.classList.add("quieto", "roto");
+      flash.classList.add("on");
+      const a = ahora() + .02;
+      soplo(a, .14, "bandpass", 2400, 900, .2, .0001);
+      tom(a, .3);
+      tono(65, a, .6, "sine", .3);
+      celesta(2093, a + .03, 1.6, .05);
+      puntos(14, 10, 15, 10, 4);
+      cartelTxt("…");
+      if (navigator.vibrate) navigator.vibrate([120]);
+    }, 3200);
+
+    // Silencio.
+    espera(() => { cartelTxt(" "); }, 3500);
+
+    // Se abre la tapa.
+    espera(() => {
+      esc.classList.add("abierto");
+      const a = ahora() + .02;
+      barrido(70, 190, a, .9, "sawtooth", .03);
+      [349.23, 440, 523.25, 659.25].forEach((f, k) => {
+        tono(f, a + .1, 3.2, "sine", .045);
+        tono(f * 2, a + .15 + k * .05, 2.6, "sine", .02);
+      });
+      [1046.5, 1318.5, 1568, 2093, 1760, 2349].forEach((f, k) => celesta(f, a + .4 + k * .13, 1.8, .05));
+      puntos(22, 6, 12, 18, 6);
+      cartelTxt("✨");
+      if (navigator.vibrate) navigator.vibrate([60, 40, 140]);
+    }, 4700);
+
+    // El sobre asoma y sube.
+    espera(() => {
+      esc.classList.add("sube");
+      const a = ahora() + .02;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => celesta(f, a + k * .12, 1.6, .06));
+      puntos(12, 8, 8, 14, 6);
+      cartelTxt("Hay un sobre dentro...");
+    }, 6400);
+
+    // El sobre se abre y asoma el vale.
+    espera(() => {
+      esc.classList.add("abre");
+      soplo(ahora() + .02, .22, "bandpass", 3600, 2200, .06, .0001);
+    }, 8200);
+    espera(() => {
+      esc.classList.add("saca");
+      const a = ahora() + .02;
+      soplo(a, .4, "bandpass", 2600, 4200, .04, .0001);
+      [783.99, 987.77, 1174.66].forEach((f, k) => celesta(f, a + k * .1, 1.8, .06));
+      cartelTxt("¡Un vale!");
+    }, 8900);
+
+    // Cambio al vale.
+    espera(() => { esc.classList.add("sale"); }, 10100);
+    espera(() => { mostrarVale(); }, 10900);
+  };
+
+  cofre.addEventListener("pointerdown", e => { e.preventDefault(); abrirCofre(); });
+  cofre.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirCofre(); } });
+
+  // ---------- EL VALE ----------
+  const mostrarVale = () => {
+    estado = "vale";
+    esc.remove();
+    cartel.remove();
+    raiz.querySelector(".cf-tit").textContent = "Tu vale";
+    raiz.querySelector(".cf-sub").textContent = "ESPECIAL · SIN CADUCIDAD";
+    const v = document.createElement("div");
+    v.className = "cf-vale";
+    v.innerHTML = `
+      <div class="cf-v-marco">
+        <div class="cf-lluvia" aria-hidden="true">${Array.from({length:16}, (_, k) => `<i style="--x:${(k * 23 + 6) % 92}%;--s:${9 + (k * 5) % 9}px;--t:${5 + (k * 7) % 5}s;--d:${(-k * .9).toFixed(1)}s">★</i>`).join("")}</div>
+        <div class="cf-v-cab cf-r" style="--i:0">✦ VALE ESPECIAL ✦</div>
+        <svg class="cf-v-plato cf-r" style="--i:1" viewBox="0 0 104 60" aria-hidden="true">
+          <circle cx="52" cy="30" r="24" fill="#fffaf0" stroke="#c9962b" stroke-width="2.4"/>
+          <circle cx="52" cy="30" r="17" fill="none" stroke="#e0a21a" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M52 39 C41 31 43 22 48 22 C50 22 52 24 52 25.5 C52 24 54 22 56 22 C61 22 63 31 52 39Z" fill="#c0213d"/>
+          <g stroke="#a3761c" stroke-width="2" stroke-linecap="round" fill="none"><path d="M16 14 V44 M12 14 V24 Q12 28 16 28 Q20 28 20 24 V14"/><path d="M88 14 C94 20 94 30 88 34 V44"/></g>
+        </svg>
+        <div class="cf-v-tit cf-r" style="--i:2">${c.titulo || "Una cena a tu elección"}</div>
+        <div class="cf-v-sep cf-r" style="--i:3"></div>
+        <p class="cf-v-txt cf-r" style="--i:4">${c.texto || "Vale por <b>elegir</b> el sitio en el que cenar, el día que quieras."}</p>
+        <div class="cf-v-mesa cf-r" style="--i:5">${c.mesa || "Mesa para dos 🍷"}</div>
+        <div class="cf-v-pie cf-r" style="--i:6">PARA ${(c.para || "Paula Plaza Villar").toUpperCase()}</div>
+        <div class="cf-v-sello">SIN<br>CADUCIDAD<small>∞</small></div>
+      </div>
+    `;
+    raiz.appendChild(v);
+    requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add("on")));
+    try { v.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (e) {}
+
+    iniciarAudio();
+    const a = ahora() + .1;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => celesta(f, a + k * .12, 2.4, .07));
+    [174.61, 220, 261.63].forEach(f => tono(f, a, 3.4, "sine", .035));
+
+    [0, 1, 2, 3, 4, 5, 6].forEach(k => espera(() => celesta(1318.5 + (k % 3) * 220, ahora(), 1.1, .022), 600 + k * 650 + 500));
+
+    espera(() => confeti(90), 900);
+    espera(() => {
+      const s = v.querySelector(".cf-v-sello");
+      s.classList.add("on");
+      const b = ahora() + .02;
+      tom(b, .26);
+      tono(90, b, .4, "sine", .2);
+      [1046.5, 1318.5, 1568, 2093].forEach((f, k) => celesta(f, b + .08 + k * .09, 2.2, .07));
+      if (navigator.vibrate) navigator.vibrate([80, 40, 160]);
+      confeti(130);
+      let n = 0;
+      const lluvia = setInterval(() => {
+        if (!vivo() || ++n > 22 || !window.confetti) { clearInterval(lluvia); return; }
+        confetti({particleCount:4, angle:90, spread:50, origin:{x:Math.random(), y:-.05}, shapes:["star"], scalar:1.2, gravity:.55, ticks:300, startVelocity:14, colors:["#ffd24a","#f4d06f","#ffe58d","#c9962b"]});
+      }, 160);
+    }, 5900);
+    espera(cerrarAudio, 10500);
+  };
 
   const vigila = setInterval(() => {
     if (!vivo()) {
