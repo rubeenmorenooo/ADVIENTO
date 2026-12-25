@@ -1094,6 +1094,130 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 @keyframes cfSello{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.cf-bokeh i,.cf-esc.listo .cf-cofre,.cf-v-marco::after,.cf-lluvia i{animation:none}}
 @media(max-width:340px){.cf-tit{font-size:2.1rem}.cf-v-tit{font-size:1.85rem}}
+
+/* ===== PUERTA 24 · LA CARTA DE NOCHEBUENA ===== */
+.cr{position:relative;overflow:hidden;margin-top:12px;padding:14px 12px 18px;border-radius:22px;background:radial-gradient(130% 80% at 50% 0,#8a1f36 0,#4a0f1c 52%,#220610 100%);border:2px solid rgba(244,208,111,.7);box-shadow:0 0 0 4px rgba(90,14,30,.55),0 16px 34px rgba(0,0,0,.55),inset 0 0 44px rgba(0,0,0,.45);color:#fff;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.cr-cor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cr-cor i{position:absolute;bottom:-24px;left:var(--x);font-style:normal;font-size:var(--s);color:rgba(255,200,120,.55);text-shadow:0 0 8px rgba(255,200,120,.5);animation:crSube var(--t) linear infinite;animation-delay:var(--d)}
+.cr-tit{font:400 2.4rem/1 var(--cur);color:var(--oro);text-shadow:0 0 18px rgba(244,208,111,.55)}
+.cr-sub{margin:3px 0 10px;font:900 .6rem Nunito,sans-serif;letter-spacing:.26em;color:#ffe9a8}
+.cr-esc{position:relative;width:100%;max-width:320px;aspect-ratio:1/.85;margin:0 auto;font-size:calc(var(--k,1) * 10px);transition:opacity .9s,transform .9s}
+.cr-esc.fuera{opacity:0;transform:scale(.94) translateY(12px)}
+.cr-brillo{position:absolute;left:50%;top:50%;width:34em;height:34em;margin:-17em 0 0 -17em;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.35),rgba(255,214,120,0) 65%);animation:crLate 3s ease-in-out infinite;pointer-events:none}
+.cr-sobre{position:absolute;inset:0;cursor:pointer;animation:crFlota 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.cr-esc.abre .cr-sobre,.cr-esc.roto .cr-sobre{animation:none}
+.cr-sobre svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.cr-hoja-g{transition:transform 1.7s cubic-bezier(.3,1.1,.4,1)}
+.cr-esc.sale .cr-hoja-g{transform:translateY(-104px)}
+.cr-lc{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1s cubic-bezier(.5,0,.8,.6),opacity 1s}
+.cr-esc.roto .cr-lc-i{transform:translate(-26px,70px) rotate(-70deg);opacity:0}
+.cr-esc.roto .cr-lc-d{transform:translate(26px,70px) rotate(70deg);opacity:0}
+.cr-esc.roto .cr-lc-corazon{opacity:0}
+.cr-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,#ffe58d 40%,rgba(255,214,90,0) 75%);opacity:0;pointer-events:none;z-index:9}
+.cr-flash.on{animation:crFlash .9s ease-out}
+.cr-pt{position:absolute;width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle,#fff,#ffe58d 50%,rgba(255,214,90,0));pointer-events:none;z-index:8;animation:crPt var(--t) ease-out forwards}
+.cr-cartel{position:relative;min-height:50px;margin:10px auto 0;padding:9px 14px;max-width:320px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(#1a0a10,#2e1119);border:2px solid #c9962b;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.cr-cartel span{display:block;font:800 .92rem/1.35 Nunito,sans-serif;color:#ffe9a8;animation:crTxt .6s ease both}
+.cr-carta{animation:crEntra 1.1s cubic-bezier(.3,1.15,.5,1) both}
+.cr-papel{position:relative;max-width:330px;margin:0 auto;padding:26px 22px 30px;border-radius:6px;color:#4a1620;text-align:left;background:repeating-linear-gradient(0deg,rgba(201,150,43,.07) 0 1px,transparent 1px 27px),radial-gradient(120% 90% at 50% 0,#fffaf0,#f6e4b8 70%,#ecd29a);border:2px solid #c9962b;box-shadow:0 0 0 3px #7a1a2e,0 0 30px rgba(255,214,90,.25),0 18px 34px rgba(0,0,0,.6),inset 0 0 30px rgba(160,110,40,.3)}
+.cr-papel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,34,61,.35);border-radius:3px;pointer-events:none}
+.cr-p-cab{text-align:center;font:900 .62rem Nunito,sans-serif;letter-spacing:.34em;color:#a3223d}
+.cr-p-sal{margin:8px 0 10px;font:400 2.3rem/1.1 var(--cur);color:#a3223d}
+.cr-p{margin:.7em 0;font:600 .96rem/1.65 Nunito,sans-serif}
+.cr-p.cierre{margin-top:1.1em;text-align:center;font:400 1.75rem/1.2 var(--cur);color:#a3223d}
+.cr-p.desp{margin:.9em 0 0;text-align:right;font:700 .9rem Nunito,sans-serif;color:#7a4a34}
+.cr-p.firma{margin:0;text-align:right;font:400 2.3rem/1 var(--cur);color:#8a1228}
+.cr-p.pd{margin-top:1.1em;font:800 .82rem/1.5 Nunito,sans-serif;color:#7a4a34}
+.cr-rev{opacity:0;transform:translateY(10px);transition:opacity 1.3s,transform 1.3s}
+.cr-rev.on{opacity:1;transform:none}
+.cr-sello{position:absolute;left:18px;bottom:-18px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#ffd0d8;background:radial-gradient(circle at 35% 30%,#e0475f,#a3223d 55%,#6a0f22);border:2px solid #7a1228;box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 0 8px rgba(0,0,0,.35);transform:scale(0) rotate(-30deg);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.cr-sello.on{transform:scale(1) rotate(-8deg)}
+@keyframes crSube{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-440px) rotate(25deg);opacity:0}}
+@keyframes crFlota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-.8em) rotate(1deg)}}
+@keyframes crLate{50%{transform:scale(1.08);opacity:.75}}
+@keyframes crFlash{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+@keyframes crPt{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+@keyframes crTxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes crEntra{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cr-cor i,.cr-sobre,.cr-brillo{animation:none}}
+@media(max-width:340px){.cr-tit{font-size:2.1rem}.cr-p-sal{font-size:2rem}}
+
+/* ----- Puerta 24 · escena de Papá Noel ----- */
+.cr-vent{position:relative;max-height:0;opacity:0;overflow:hidden;margin:0 -2px;border-radius:12px;border:0 solid #c9962b;background:#0a0620;transition:max-height 1.5s ease,opacity 1s,margin 1.2s,border-width .6s}
+.cr-vent.on{max-height:460px;opacity:1;margin:16px -2px;border-width:3px;box-shadow:0 0 0 2px #7a1a2e,0 12px 24px rgba(0,0,0,.55),0 0 26px rgba(255,214,90,.25)}
+.cr-escena{position:relative;width:100%;aspect-ratio:300/270}
+.cr-svg2{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cr-cielo-n{opacity:0;transition:opacity 2.4s}
+.cr-vent.noche .cr-cielo-n,.cr-vent.noche .cr-estr{opacity:1}
+.cr-estr{opacity:0;transition:opacity 2s}
+.cr-estr circle{animation:crTitila 3s ease-in-out infinite;animation-delay:var(--d)}
+.cr-nv{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.2px),radial-gradient(circle,#fff 0 1.1px,transparent 1.7px);background-size:80px 80px,52px 52px;background-position:0 0,18px 26px;animation:crNieve 9s linear infinite}
+.cr-trineo{opacity:0}
+.cr-trineo.vuela{opacity:1}
+.cr-pata{transform-box:fill-box;transform-origin:50% 0;animation:crGalopa .34s ease-in-out infinite alternate}
+.cr-pata.b{animation-delay:-.17s}
+.cr-nariz{animation:crNariz .8s ease-in-out infinite}
+.cr-santa{transform:translateY(95px);transition:transform 1.3s cubic-bezier(.3,1.45,.5,1)}
+.cr-vent.sube .cr-santa{transform:none}
+.cr-santa-in{transform-box:fill-box;transform-origin:50% 100%}
+.cr-vent.ho .cr-santa-in{animation:crHo .42s ease-in-out 3}
+.cr-boca{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(0)}
+.cr-vent.ho .cr-boca{animation:crBoca .42s ease-in-out 3}
+.cr-brazo{transform-box:fill-box;transform-origin:0% 100%}
+.cr-vent.saluda .cr-brazo{animation:crSaluda .55s ease-in-out infinite alternate}
+.cr-vent.final .cr-santa-in{animation:crRespira 2.4s ease-in-out infinite}
+.cr-humo{opacity:0}
+.cr-vent.sube .cr-humo{animation:crHumo 2.4s ease-out .1s}
+.cr-burb{position:absolute;left:3%;top:20%;max-width:50%;padding:.55em .85em;border-radius:1.1em;background:#fffaf0;border:.14em solid #c9962b;box-shadow:0 .4em 1em rgba(0,0,0,.45);color:#a3223d;font:400 clamp(1.4rem,6.4vw,2rem)/1.05 var(--cur);text-align:center;opacity:0;transform:scale(.4) rotate(-6deg);transform-origin:90% 100%;pointer-events:none}
+.cr-burb::after{content:"";position:absolute;right:-.5em;bottom:.6em;width:.9em;height:.9em;background:#fffaf0;border-right:.14em solid #c9962b;border-top:.14em solid #c9962b;transform:rotate(45deg)}
+.cr-burb.on{animation:crPop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.cr-burb.fin{animation:crPopFin .6s ease forwards}
+.cr-saltar{position:absolute;right:8px;bottom:8px;z-index:5;padding:5px 12px;border-radius:99px;border:1.5px solid rgba(244,208,111,.7);background:rgba(10,6,32,.65);color:#ffe9a8;font:800 .7rem Nunito,sans-serif;cursor:pointer;opacity:0;transition:opacity .8s}
+.cr-vent.on .cr-saltar{opacity:.8}
+.cr-vent.terminado .cr-saltar{opacity:0;pointer-events:none}
+.cr-corazon{position:absolute;z-index:4;font-style:normal;font-size:1.3rem;color:#ff6b86;text-shadow:0 0 8px rgba(255,120,150,.9);pointer-events:none;animation:crCora 2.4s ease-out forwards}
+.cr-p.ho{margin:1em 0 .2em;text-align:center;font:400 2.1rem/1.15 var(--cur);color:#c0152f;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@keyframes crTitila{50%{opacity:.25}}
+@keyframes crNieve{to{background-position:80px 190px,70px 170px}}
+@keyframes crGalopa{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes crNariz{50%{filter:drop-shadow(0 0 5px #ff5a5a) brightness(1.3)}}
+@keyframes crHo{0%,100%{transform:scale(1,1)}35%{transform:scale(1.07,.93)}65%{transform:scale(.96,1.06)}}
+@keyframes crBoca{0%,100%{transform:scaleY(0)}40%,60%{transform:scaleY(1)}}
+@keyframes crSaluda{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes crRespira{50%{transform:scale(1.025,.985)}}
+@keyframes crHumo{0%{opacity:.7;transform:translateY(0) scale(.5)}100%{opacity:0;transform:translateY(-34px) scale(1.7)}}
+@keyframes crPop{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(-2deg)}}
+@keyframes crPopFin{to{opacity:0;transform:scale(.8) translateY(-8px)}}
+@keyframes crCora{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.cr-nv,.cr-estr circle,.cr-pata,.cr-nariz{animation:none}}
+
+/* ===== Mejoras puerta 24 ===== */
+.cr-papel{padding:28px 17px 32px;border:2px solid #c9962b;box-shadow:0 0 0 4px #fff3d6,0 0 0 6px #b8862a,0 18px 40px rgba(0,0,0,.5);background:radial-gradient(90% 60% at 15% 10%,rgba(160,110,40,.16),transparent 60%),radial-gradient(70% 50% at 90% 95%,rgba(160,110,40,.22),transparent 65%),linear-gradient(#fffaee,#f8e9c6)}
+.cr-papel::before{inset:6px;border:3px double rgba(201,150,43,.75)}
+.cr-papel .cr-p:not(.cierre):not(.firma):not(.ho):not(.pd){font:600 1.3rem/1.55 "Dancing Script",cursive}
+.cr-papel .cr-sello{font:700 .9rem Georgia,serif}
+.c24{opacity:0}.cr-rev.on .c24{animation:c24 .3s var(--d) forwards}@keyframes c24{to{opacity:1}}
+.c24w{display:inline-block;white-space:nowrap}
+.cr-carta .cr-papel{animation:c24pliega 2.4s cubic-bezier(.4,.1,.2,1) backwards;transform-origin:50% 0}
+@keyframes c24pliega{0%{opacity:0;clip-path:inset(34% -8px 34% -8px);transform:perspective(900px) rotateX(55deg) scale(.85)}30%{opacity:1;clip-path:inset(34% -8px 34% -8px);transform:perspective(900px) rotateX(12deg)}62%{clip-path:inset(0 -8px 34% -8px);transform:perspective(900px) rotateX(-7deg)}100%{clip-path:inset(-8px -8px -20px -8px);transform:none}}
+.cr-sobre svg{transition:transform 1.4s}.abre .cr-sobre svg{transform:perspective(700px) rotateX(14deg) scale(1.06)}
+.c24trozo{position:absolute;left:50%;top:62%;width:14px;height:12px;z-index:9;background:#a3223d;clip-path:polygon(0 20%,70% 0,100% 80%,30% 100%);pointer-events:none;animation:c24trozo 1.3s ease-in forwards}
+@keyframes c24trozo{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
+.c24vent{position:relative;width:150px;height:100px;margin:4px auto 20px;border:6px solid #6b3a22;border-radius:75px 75px 6px 6px;overflow:hidden;background:radial-gradient(circle at 70% 30%,#fff6d0 0 9px,transparent 11px),linear-gradient(#0b1440,#2b3a78)}
+.c24vent::before{content:"";position:absolute;inset:-100px 0 0;background:radial-gradient(circle,#fff 0 1.6px,transparent 2px) 0 0/29px 33px,radial-gradient(circle,#fff 0 1px,transparent 1.5px) 11px 13px/21px 25px;animation:c24nieva 6s linear infinite}
+@keyframes c24nieva{to{transform:translateY(99px)}}
+.c24vent::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#6b3a22 48% 52%,transparent 52%),linear-gradient(transparent 56%,#6b3a22 56% 61%,transparent 61%)}
+.c24velas{display:flex;justify-content:center;align-items:flex-end;gap:26px;height:96px;margin-top:26px;background:radial-gradient(60% 70% at 50% 60%,rgba(255,180,60,.35),transparent)}
+.c24velas i{position:relative;width:18px;height:var(--h);border-radius:4px;background:linear-gradient(90deg,#e8d3a8,#fff8e6,#d9bd8a)}
+.c24velas i::after{content:"";position:absolute;left:3px;bottom:100%;width:12px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 70%,#fff 0 3px,#ffd24a 6px,#ff7a1a);box-shadow:0 0 22px 9px rgba(255,170,50,.55);animation:c24llama .45s ease-in-out infinite alternate}
+@keyframes c24llama{to{transform:scale(.85,1.12) rotate(4deg);opacity:.85}}
+.c24btn{display:block;margin:16px auto 0;padding:13px 20px;min-height:48px;border-radius:99px;border:2px solid #f4d06f;color:#fff8ec;font:400 1.5rem var(--cur);cursor:pointer;background:linear-gradient(90deg,#e0475f 50%,#6a0f22 50%) 100% 0/200% 100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c24btn.pulsa{background-position:0 0;transition:background-position 2s linear}
+.c24mudo{display:block;margin:0 0 8px auto;border:1px solid #f4d06f;border-radius:99px;background:#4a0f1c;color:#ffe9a8;padding:8px 13px;cursor:pointer}
+.c24lluvia{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.c24lluvia i{position:absolute;bottom:-60px;font-style:normal;color:#ff6b86;animation:c24sube 3.5s ease-out forwards}
+@keyframes c24sube{to{transform:translateY(-115vh) rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){.cr-carta .cr-papel,.c24velas i::after,.c24vent::before{animation:none}}
 </style>
 </head>
 <body>
@@ -1119,12 +1243,12 @@ header p.firma{margin:.2em 0 0;font:400 clamp(1.2rem,4vw,1.5rem)/1.2 var(--cur);
 // ==========================================
 
 const ANIO = 2026;
-const FECHA_PRUEBA = "";
+const FECHA_PRUEBA = null;
 
 // TRUE = modo pruebas. Las puertas no se guardan
 // y vuelven a cerrarse al recargar la página.
 // FALSE = calendario definitivo para Paula.
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ==========================================
@@ -1502,11 +1626,24 @@ this.remove()">`,
   },
 
   24:{
-    emoji:"🎄",
+    emoji:"💌",
     titulo:"Nochebuena",
-    texto:"Ya llegó la noche más mágica del año, y no se me ocurre mejor plan que pasarla contigo. Gracias por este año, por cada risa y por cada abrazo.",
+    texto:"💌 Una carta para ti 💌",
     foto:"",
-    vale:"Vale por una noche de película, abrazos y turrón ✨"
+    vale:"",
+    carta:{
+      saludo:"Querida Paula:",
+      parrafos:[
+        "Hemos llegado casi al final del calendario, y qué mejor despedida que estas dos puertas.",
+        "Cada puerta la he pensado para ti, con mucho cariño y con muchas ganas de que te encantara. Espero que te haya gustado y que te haya hecho muy feliz. Esto es solo un pequeño agradecimiento de mi parte hacia ti.",
+        "Gracias por ser tú. Contigo todo es algo especial."
+      ],
+      ho:"¡Ho, Ho, Ho, Feliz Navidad!",
+      cierre:"Te quiero muchísimo.",
+      despedida:"Con todo mi amor,",
+      firma:"Rubén",
+      pd:"P. D.: Todavía queda una última puerta esperándote, y unos cuantos vales por canjear 🎁"
+    }
   },
 
   25:{
@@ -1514,9 +1651,7 @@ this.remove()">`,
     titulo:"¡Feliz Navidad, mi amor!",
     texto:"Has llegado a la última puerta. Eres el mejor regalo que me ha dado la vida. Te quiero hoy, mañana y todos los días del año. ❤️",
     foto:"",
-    vale:"Vale por tu regalo final: ¡ábrelo en persona! 🎁",
-    pin:"3752",
-    pista:"¡Es el momento de ordenar y usar los dígitos! <span class=\"pista-feliz\">😄</span>"
+    noche:{ pin:"3752", pista:"¡Es el momento de ordenar y usar los dígitos! 😄", destino:"2027-01-06T00:00:00+01:00" }
   }
 };
 
@@ -4553,9 +4688,12 @@ function ver(d) {
   if (c.reyes) nocheReyes(c.reyes,$("#qz"));
   if (c.vinilo) viniloPaula(c.vinilo,$("#qz"));
   if (c.cofre) valeCofre(c.cofre,$("#qz"));
+  if (c.carta) cartaNochebuena(c.carta,$("#qz"));
   if (c.qr) qrcode(c.qr);
 
-  if (d > 23) fiesta();
+  if (c.noche) nocheFinal25(c.noche);
+
+  if (d > 23 && !c.carta && !c.noche) fiesta();
 }
 
 
@@ -7916,6 +8054,755 @@ function valeCofre(c, el) {
 
 
 // ==========================================
+// LA CARTA DE NOCHEBUENA — PUERTA 24
+// ==========================================
+
+function cartaNochebuena(c, el) {
+  let audio = null;
+  let master = null;
+  let ruido = null;
+  let estado = "reposo";
+  let temporizadores = [];
+  let tEscena = [];
+  let intervalos = [];
+  let musicaOn = false;
+  let musicaG = null;
+  let escenaG = null;
+  let saltado = false;
+
+  const vivo = () => el.isConnected;
+  const espera = (fn, ms) => { const t = setTimeout(() => { if (vivo()) fn(); }, ms); temporizadores.push(t); return t; };
+  const esperaE = (fn, ms) => { const t = setTimeout(() => { if (vivo() && !saltado) fn(); }, ms); tEscena.push(t); return t; };
+
+  const corazones = Array.from({length:12}, (_, k) =>
+    `<i style="--s:${12 + (k * 7) % 16}px;--x:${(k * 9 + 5) % 92}%;--t:${10 + (k * 3) % 9}s;--d:${(-k * 2.1).toFixed(1)}s">♥</i>`
+  ).join("");
+
+  const SOBRE_SVG = `
+    <svg viewBox="0 -45 300 255" aria-hidden="true">
+      <defs>
+        <linearGradient id="crFI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b0"/><stop offset="1" stop-color="#ecc979"/></linearGradient>
+        <linearGradient id="crFD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecc979"/><stop offset="1" stop-color="#d6a84f"/></linearGradient>
+        <linearGradient id="crFB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f8e2a0"/><stop offset="1" stop-color="#e6c070"/></linearGradient>
+        <linearGradient id="crSL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdedb8"/><stop offset="1" stop-color="#e8c778"/></linearGradient>
+        <linearGradient id="crBU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1f36"/><stop offset="1" stop-color="#4a0f1c"/></linearGradient>
+        <radialGradient id="crLac" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8566e"/><stop offset=".55" stop-color="#a3223d"/><stop offset="1" stop-color="#5a0f20"/></radialGradient>
+        <pattern id="crPat" width="14" height="14" patternUnits="userSpaceOnUse">
+          <path d="M7 1.5 L12.5 7 L7 12.5 L1.5 7Z" fill="none" stroke="#e0a21a" stroke-width=".8" opacity=".75"/>
+          <circle cx="7" cy="7" r="1.1" fill="#f4d06f" opacity=".85"/>
+        </pattern>
+      </defs>
+      <rect x="20" y="60" width="260" height="140" rx="4" fill="url(#crBU)"/>
+      <rect x="20" y="60" width="260" height="140" rx="4" fill="url(#crPat)"/>
+      <g id="crSolapaIn" style="display:none">
+        <polygon points="20,60 280,60 150,152" fill="url(#crBU)" stroke="#c9962b" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="20,60 280,60 150,152" fill="url(#crPat)"/>
+        <path d="M150 122 C138 112 140 100 146 100 C148 100 150 102 150 104 C150 102 152 100 154 100 C160 100 162 112 150 122Z" fill="#f4d06f" opacity=".9"/>
+      </g>
+      <g class="cr-hoja-g">
+        <rect x="40" y="72" width="220" height="124" rx="3" fill="#fffdf6" stroke="#d8b86a" stroke-width="1.2"/>
+        <path d="M58 92 H150 M58 106 H242 M58 120 H242 M58 134 H222 M58 148 H242 M58 162 H200" stroke="rgba(163,34,61,.38)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M226 180 C219 174 220 168 223 168 C224 168 226 169 226 171 C226 169 228 168 229 168 C232 168 233 174 226 180Z" fill="#c0213d" opacity=".75"/>
+      </g>
+      <polygon points="20,60 150,148 20,200" fill="url(#crFI)"/>
+      <polygon points="280,60 150,148 280,200" fill="url(#crFD)"/>
+      <polygon points="20,200 150,148 280,200" fill="url(#crFB)"/>
+      <path d="M20 60 L150 148 L20 200 M280 60 L150 148 L280 200 M20 200 L150 148 L280 200" stroke="#c9962b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="20" y="60" width="260" height="140" rx="4" fill="none" stroke="#c9962b" stroke-width="2.2"/>
+      <g id="crSolapaOut">
+        <polygon points="20,60 280,60 150,152" fill="url(#crSL)" stroke="#c9962b" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M34 66 L150 138" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g class="cr-lacre-g">
+        <path class="cr-lc cr-lc-i" d="M150 125 A13 13 0 0 0 150 151 Z" fill="url(#crLac)"/>
+        <path class="cr-lc cr-lc-d" d="M150 125 A13 13 0 0 1 150 151 Z" fill="url(#crLac)"/>
+        <text class="cr-lc-corazon" x="150" y="143.5" text-anchor="middle" font-size="15" fill="#ffd0d8" style="transition:opacity .2s;font:700 8px Georgia,serif">P♥R</text>
+      </g>
+    </svg>`;
+
+  el.innerHTML = `
+    <div class="cr">
+      <div class="cr-cor">${corazones}</div>
+      <div class="cr-tit">Para ti</div>
+      <div class="cr-sub">UNA CARTA ANTES DE DESPEDIR EL CALENDARIO</div>
+      <div class="cr-esc">
+        <div class="cr-brillo"></div>
+        <div class="cr-sobre" role="button" tabindex="0" aria-label="Abrir la carta">${SOBRE_SVG}</div>
+        <div class="cr-flash"></div>
+      </div>
+      <div class="cr-cartel"><span>💌 Toca el sello para abrir tu carta</span></div>
+    </div>
+  `;
+
+  const raiz = el.querySelector(".cr");
+  const esc = el.querySelector(".cr-esc");
+  const sobre = el.querySelector(".cr-sobre");
+  const flash = el.querySelector(".cr-flash");
+  const cartel = el.querySelector(".cr-cartel");
+
+  const ajusta = () => esc.style.setProperty("--k", (esc.clientWidth / 300).toFixed(4));
+  ajusta();
+  let ro = null;
+  try { ro = new ResizeObserver(() => { if (vivo() && esc.isConnected) ajusta(); }); ro.observe(esc); } catch (e) { addEventListener("resize", ajusta); }
+  const cartelTxt = t => { cartel.innerHTML = `<span>${t}</span>`; };
+
+  // ---------- AUDIO ----------
+  const impulso = () => {
+    const n = Math.floor(audio.sampleRate * 2.6);
+    const buf = audio.createBuffer(2, n, audio.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 2.6);
+    }
+    return buf;
+  };
+
+  const iniciarAudio = () => {
+    if (audio) { try { audio.resume(); } catch (e) {} return; }
+    try {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      master = audio.createGain();
+      master.gain.value = .9;
+      const rev = audio.createConvolver();
+      rev.buffer = impulso();
+      const mojado = audio.createGain();
+      mojado.gain.value = .4;
+      master.connect(audio.destination);
+      master.connect(rev);
+      rev.connect(mojado);
+      mojado.connect(audio.destination);
+      musicaG = audio.createGain();
+      musicaG.gain.value = 1;
+      musicaG.connect(master);
+      const n = audio.sampleRate;
+      ruido = audio.createBuffer(1, n, audio.sampleRate);
+      const dn = ruido.getChannelData(0);
+      for (let k = 0; k < n; k++) dn[k] = Math.random() * 2 - 1;
+    } catch (e) { audio = null; }
+  };
+
+  const ahora = () => (audio ? audio.currentTime : 0);
+
+  const tono = (f, t, dur, tipo, vol, ataque, destino) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      const v = audio.createGain();
+      o.type = tipo || "sine";
+      o.frequency.value = f;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol || .1, t + (ataque || .012));
+      v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(v); v.connect(destino || master);
+      o.start(t); o.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const celesta = (f, t, dur, vol, destino) => {
+    tono(f, t, dur, "sine", vol, 0, destino);
+    tono(f * 2, t, dur * .55, "sine", vol * .34, 0, destino);
+    tono(f * 3, t, dur * .3, "sine", vol * .14, 0, destino);
+  };
+
+  const soplo = (t, dur, tipo, f0, f1, v0, v1, destino) => {
+    try {
+      if (!audio) return;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      s.buffer = ruido; s.loop = true;
+      f.type = tipo; f.Q.value = .8;
+      f.frequency.setValueAtTime(f0, t);
+      f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      v.gain.setValueAtTime(v0, t);
+      v.gain.exponentialRampToValueAtTime(v1, t + dur);
+      s.connect(f); f.connect(v); v.connect(destino || master);
+      s.start(t); s.stop(t + dur + .05);
+    } catch (e) {}
+  };
+
+  const cascabel = (t, vol, destino) => {
+    try {
+      if (!audio || !ruido) return;
+      const s = audio.createBufferSource();
+      const f = audio.createBiquadFilter();
+      const v = audio.createGain();
+      s.buffer = ruido;
+      f.type = "highpass"; f.frequency.value = 6500;
+      v.gain.setValueAtTime(.0001, t);
+      v.gain.exponentialRampToValueAtTime(vol, t + .005);
+      v.gain.exponentialRampToValueAtTime(.0001, t + .09);
+      s.connect(f); f.connect(v); v.connect(destino || master);
+      s.start(t, Math.random() * .5); s.stop(t + .11);
+      tono(3200 + Math.random() * 1400, t, .12, "sine", vol * .5, 0, destino);
+    } catch (e) {}
+  };
+
+  // «Ho, ho, ho»: voz grave de dibujos animados con formantes.
+  const ho = (t, f0) => {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(f0 * .8, t + .34);
+      const lfo = audio.createOscillator();
+      lfo.frequency.value = 5.5;
+      const lg = audio.createGain();
+      lg.gain.value = f0 * .018;
+      lfo.connect(lg); lg.connect(o.frequency);
+      const g = audio.createGain();
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.2, t + .04);
+      g.gain.setValueAtTime(.2, t + .2);
+      g.gain.exponentialRampToValueAtTime(.0001, t + .4);
+      [[520, 5, 1], [960, 6, .55], [2400, 8, .16]].forEach(([fr, q, gn]) => {
+        const f = audio.createBiquadFilter();
+        f.type = "bandpass"; f.frequency.value = fr; f.Q.value = q;
+        const gg = audio.createGain();
+        gg.gain.value = gn;
+        o.connect(f); f.connect(gg); gg.connect(g);
+      });
+      g.connect(master);
+      o.start(t); lfo.start(t);
+      o.stop(t + .45); lfo.stop(t + .45);
+      soplo(t, .09, "bandpass", 1800, 1400, .05, .0001);
+    } catch (e) {}
+  };
+
+  // «Jingle Bells» (tradicional, dominio público), a ritmo de trineo.
+  const JB = [[659.25,1],[659.25,1],[659.25,2],[659.25,1],[659.25,1],[659.25,2],[659.25,1],[783.99,1],[523.25,1.5],[587.33,.5],[659.25,4],
+              [698.46,1],[698.46,1],[698.46,1.5],[698.46,.5],[698.46,1],[659.25,1],[659.25,1],[659.25,.5],[659.25,.5],[659.25,1],[587.33,1],[587.33,1],[659.25,1],[587.33,2],[783.99,2]];
+  const jingle = (t0) => {
+    let t = t0;
+    JB.forEach(([f, d]) => {
+      celesta(f, t, .5, .06, escenaG);
+      tono(f / 2, t, .3, "triangle", .018, 0, escenaG);
+      t += d * .19;
+    });
+    return t - t0;
+  };
+
+  const ACORDES = [
+    {pad: [174.61, 220, 261.63, 329.63], arp: [523.25, 659.25, 783.99, 880]},
+    {pad: [110, 164.81, 220, 261.63],   arp: [440, 523.25, 659.25, 880]},
+    {pad: [146.83, 174.61, 220, 293.66], arp: [587.33, 698.46, 880, 1046.5]},
+    {pad: [130.81, 196, 261.63, 329.63], arp: [523.25, 659.25, 783.99, 1046.5]}
+  ];
+  const musica = () => {
+    if (musicaOn || !audio) return;
+    musicaOn = true;
+    let n = 0;
+    const toca = () => {
+      if (!audio || !vivo() || !musicaOn) return;
+      const ac = ACORDES[n % ACORDES.length];
+      const t = audio.currentTime + .05;
+      ac.pad.forEach(f => tono(f, t, 5.6, "sine", .026, 1.6, musicaG));
+      for (let k = 0; k < 8; k++) celesta(ac.arp[(k * 3 + n) % 4], t + .3 + k * .5, 1.6, .02, musicaG);
+      n++;
+    };
+    toca();
+    intervalos.push(setInterval(toca, 4000));
+  };
+
+  // Fundido suave del canal de la música de fondo.
+  const fundido = (v, seg) => {
+    try {
+      if (!audio || !musicaG) return;
+      const t = audio.currentTime;
+      musicaG.gain.cancelScheduledValues(t);
+      musicaG.gain.setValueAtTime(musicaG.gain.value, t);
+      musicaG.gain.linearRampToValueAtTime(v, t + seg);
+    } catch (e) {}
+  };
+
+  const cerrarAudio = () => {
+    musicaOn = false;
+    temporizadores.forEach(clearTimeout);
+    tEscena.forEach(clearTimeout);
+    intervalos.forEach(clearInterval);
+    temporizadores = []; tEscena = []; intervalos = [];
+    try { ro && ro.disconnect(); } catch (e) {}
+    try { audio && audio.close(); } catch (e) {}
+    audio = null;
+  };
+
+  const puntos = (n, x0, y0, ancho, alto) => {
+    for (let k = 0; k < n; k++) {
+      const i = document.createElement("i");
+      i.className = "cr-pt";
+      i.style.left = (x0 + Math.random() * ancho) + "em";
+      i.style.top = (y0 + Math.random() * alto) + "em";
+      i.style.setProperty("--dx", Math.round((Math.random() - .5) * 90) + "px");
+      i.style.setProperty("--dy", Math.round(-30 - Math.random() * 100) + "px");
+      i.style.setProperty("--t", (1.2 + Math.random() * 1.2).toFixed(2) + "s");
+      esc.appendChild(i);
+      setTimeout(() => i.remove(), 2600);
+    }
+  };
+
+  const confeti = n => {
+    if (!window.confetti) return;
+    const oro = ["#ffd24a","#f4d06f","#ffe58d","#c9962b"];
+    confetti({particleCount:n || 90, spread:100, origin:{y:.5}, shapes:["star"], scalar:1.3, colors:oro});
+    setTimeout(() => confetti({particleCount:50, angle:60, spread:70, origin:{x:0, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+    setTimeout(() => confetti({particleCount:50, angle:120, spread:70, origin:{x:1, y:.7}, shapes:["star"], scalar:1.2, colors:oro}), 400);
+  };
+
+  // ---------- MEJORAS PUERTA 24 ----------
+  const escribible = it => {
+    let n = 0;
+    [...it.childNodes].forEach(nodo => {
+      if (nodo.nodeType !== 3) return;
+      const f = document.createDocumentFragment();
+      nodo.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) return f.append(w);
+        const p = document.createElement("span"); p.className = "c24w";
+        [...w].forEach(l => { const e = document.createElement("span"); e.className = "c24"; e.style.setProperty("--d", (n++ * .04) + "s"); e.textContent = l; p.append(e); });
+        f.append(p);
+      });
+      nodo.replaceWith(f);
+    });
+  };
+  const pluma = ms => { for (let k = 0; k < ms / 120; k++) soplo(ahora() + k * .12, .07, "highpass", 3500, 5000, .012, .001, master); };
+
+  const cajaMusica = () => {
+    const mel = [659.25,783.99,1046.5,987.77,783.99,880,698.46,783.99,659.25,523.25,587.33,698.46,659.25,587.33,493.88,523.25];
+    let n = 0;
+    intervalos.push(setInterval(() => {
+      if (!audio) return;
+      celesta(mel[n % 16], ahora() + .02, 1.8, .035, musicaG);
+      if (n % 4 === 0) tono([261.63,220,174.61,196][(n / 4) % 4], ahora() + .02, 2.4, "triangle", .025, .3, musicaG);
+      n++;
+    }, 620));
+  };
+
+  const botonAbrazo = donde => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "c24btn"; b.textContent = "Mantén pulsado para darme un abrazo";
+    donde.after(b);
+    let t = null;
+    const suelta = () => { clearTimeout(t); t = null; b.classList.remove("pulsa"); };
+    const pulsa = e => {
+      e.preventDefault();
+      if (t) return;
+      b.classList.add("pulsa");
+      t = setTimeout(() => {
+        t = null; b.classList.remove("pulsa");
+        b.textContent = "Abrazo recibido 🤍 Te quiero, Paula";
+        const capa = document.createElement("div");
+        capa.className = "c24lluvia";
+        for (let k = 0; k < 70; k++) capa.innerHTML += `<i style="left:${Math.random() * 95}%;font-size:${18 + Math.random() * 34}px;animation-delay:${Math.random() * 1.6}s">♥</i>`;
+        document.body.append(capa);
+        setTimeout(() => capa.remove(), 5500);
+        [523.25,659.25,783.99,1046.5].forEach((f, k) => celesta(f, ahora() + k * .1, 2.5, .06));
+        if (navigator.vibrate) navigator.vibrate([200,80,200]);
+      }, 2000);
+    };
+    b.onpointerdown = pulsa;
+    b.onpointerup = b.onpointerleave = b.onpointercancel = b.onkeyup = suelta;
+    b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") pulsa(e); };
+    b.oncontextmenu = e => e.preventDefault();
+    return b;
+  };
+
+  // ---------- EL SOBRE ----------
+  const abrirSobre = () => {
+    if (estado !== "reposo") return;
+    estado = "abriendo";
+    iniciarAudio();
+    cartelTxt("…");
+    esc.classList.add("roto");
+    flash.classList.add("on");
+    const a = ahora() + .02;
+    soplo(a, .14, "bandpass", 2400, 900, .16, .0001);
+    tono(80, a, .5, "sine", .22);
+    celesta(2093, a + .03, 1.6, .05);
+    puntos(14, 8, 8, 14, 5);
+    if (navigator.vibrate) navigator.vibrate([90]);
+    cajaMusica();
+    for (let k = 0; k < 16; k++) {
+      const z = document.createElement("i"); z.className = "c24trozo";
+      z.style.setProperty("--x", ((Math.random() - .5) * 260) + "px");
+      z.style.setProperty("--y", (Math.random() * 200 - 90) + "px");
+      esc.appendChild(z); setTimeout(() => z.remove(), 1400);
+    }
+
+    espera(() => {
+      esc.classList.add("abre");
+      abreSolapa(1100);
+      soplo(ahora() + .02, .35, "bandpass", 3600, 2000, .05, .0001);
+      [659.25, 783.99, 987.77].forEach((f, k) => celesta(f, ahora() + .1 + k * .12, 1.8, .05));
+    }, 1000);
+    espera(() => {
+      esc.classList.add("sale");
+      soplo(ahora() + .02, .6, "bandpass", 2200, 3800, .035, .0001);
+      puntos(12, 6, 3, 18, 6);
+    }, 2300);
+    espera(() => { esc.classList.add("fuera"); }, 4000);
+    espera(mostrarCarta, 4900);
+  };
+
+  // La solapa gira hacia arriba y queda plegada hacia atrás, mostrando el interior burdeos.
+  const solapaOut = sobre.querySelector("#crSolapaOut");
+  const solapaIn = sobre.querySelector("#crSolapaIn");
+  const abreSolapa = ms => {
+    const t0 = performance.now();
+    const paso = now => {
+      if (!vivo()) return;
+      const u = Math.min(1, (now - t0) / ms);
+      const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const s = Math.cos(e * Math.PI);
+      const m = `matrix(1 0 0 ${s.toFixed(4)} 0 ${(60 * (1 - s)).toFixed(3)})`;
+      if (s >= 0) {
+        solapaOut.setAttribute("transform", m);
+      } else {
+        solapaOut.style.display = "none";
+        solapaIn.style.display = "";
+        solapaIn.setAttribute("transform", m);
+      }
+      if (u < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+
+  sobre.addEventListener("pointerdown", e => { e.preventDefault(); abrirSobre(); });
+  sobre.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirSobre(); } });
+
+  // ---------- ESCENA DE PAPÁ NOEL ----------
+  const reno = (x, y, nariz) => `
+    <g transform="translate(${x} ${y})">
+      <g class="cr-pata"><rect x="-14" y="6" width="3.4" height="16" rx="1.7" fill="#6a3a22"/></g>
+      <g class="cr-pata b"><rect x="-6" y="6" width="3.4" height="16" rx="1.7" fill="#6a3a22"/></g>
+      <path d="M-18 -3 Q-16 -12 -4 -12 L10 -12 Q19 -11 19 -2 Q19 8 8 9 L-8 9 Q-18 8 -18 -3Z" fill="#8a5a34"/>
+      <path d="M12 -8 Q20 -16 22 -24 L28 -24 Q28 -12 20 -2Z" fill="#8a5a34"/>
+      <g class="cr-pata b"><rect x="8" y="6" width="3.4" height="16" rx="1.7" fill="#6a3a22"/></g>
+      <g class="cr-pata"><rect x="14" y="6" width="3.4" height="16" rx="1.7" fill="#6a3a22"/></g>
+      <ellipse cx="29" cy="-24" rx="7.5" ry="6" fill="#8a5a34"/>
+      <ellipse cx="35" cy="-22.5" rx="3.6" ry="2.8" fill="#a8744a"/>
+      ${nariz ? '<circle class="cr-nariz" cx="38" cy="-23" r="2.6" fill="#ff3b3b"/>' : '<circle cx="38" cy="-23" r="1.6" fill="#3a2418"/>'}
+      <circle cx="29" cy="-26" r="1.2" fill="#2a1a10"/>
+      <path d="M26 -29 Q24 -38 20 -42 M24 -35 Q20 -35 17 -37 M28 -30 Q30 -40 35 -44 M30 -37 Q34 -37 37 -39" stroke="#5a3a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M23 -28 L20 -33 L26 -30Z" fill="#6a4020"/>
+      <circle cx="-19" cy="-3" r="3.2" fill="#fff"/>
+      <path d="M13 -10 Q16 -4 14 -2" stroke="#e0a21a" stroke-width="2" fill="none"/>
+      <circle cx="15" cy="0" r="2" fill="#ffd24a"/>
+    </g>`;
+
+  const estrellasEsc = (() => {
+    let s = 9;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    let o = "";
+    for (let k = 0; k < 46; k++) {
+      o += `<circle cx="${(rnd() * 300).toFixed(1)}" cy="${(4 + rnd() * 150).toFixed(1)}" r="${(.5 + rnd() * 1.1).toFixed(2)}" fill="#fff" style="--d:${(rnd() * 3).toFixed(2)}s"/>`;
+    }
+    return o;
+  })();
+
+  const casas = [[2,214,34,56],[40,226,28,44],[72,208,38,62],[114,232,26,40]].map(([x, y, w, h]) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1d1238"/><path d="M${x - 3} ${y} L${x + w / 2} ${y - 14} L${x + w + 3} ${y}Z" fill="#2a1c4c"/><path d="M${x - 3} ${y} L${x + w / 2} ${y - 14} L${x + w + 3} ${y} L${x + w + 1} ${y + 2.5} L${x - 1} ${y + 2.5}Z" fill="rgba(255,255,255,.88)"/><rect x="${x + 6}" y="${y + 12}" width="6" height="8" fill="#ffd88a"/><rect x="${x + w - 12}" y="${y + 26}" width="6" height="8" fill="#ffd88a" opacity=".85"/>`
+  ).join("");
+
+  const SANTA_SVG = `
+    <svg class="cr-santa-svg" x="173" y="106" width="96" height="134" viewBox="0 0 100 140" overflow="visible">
+      <defs><linearGradient id="crAbrigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea4a50"/><stop offset="1" stop-color="#a21c26"/></linearGradient></defs>
+      <g class="cr-santa-in">
+        <path d="M26 64 C14 72 14 90 20 100" stroke="#b3202a" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="102" r="7" fill="#fff"/>
+        <path d="M20 112 C16 74 28 54 50 54 C72 54 84 74 80 112 Z" fill="url(#crAbrigo)"/>
+        <rect x="18" y="104" width="64" height="11" rx="5.5" fill="#fff"/>
+        <rect x="44" y="58" width="12" height="48" rx="6" fill="#fff"/>
+        <rect x="21" y="84" width="58" height="10" fill="#1f1a1a"/>
+        <rect x="43" y="82" width="14" height="14" rx="2.5" fill="#f4c542" stroke="#c9962b" stroke-width="1.5"/>
+        <rect x="47.5" y="86.5" width="5" height="5" rx="1" fill="#1f1a1a"/>
+        <circle cx="50" cy="38" r="17" fill="#ffd9b8"/>
+        <circle cx="40" cy="43" r="3.6" fill="#ff9a8a" opacity=".55"/>
+        <circle cx="60" cy="43" r="3.6" fill="#ff9a8a" opacity=".55"/>
+        <path d="M33 40 C29 64 42 76 50 76 C58 76 71 64 67 40 C62 48 56 50 50 48 C44 50 38 48 33 40Z" fill="#fff"/>
+        <path d="M37 45 C41 40 47 43 50 46 C53 43 59 40 63 45 C59 52 53 50 50 48 C47 50 41 52 37 45Z" fill="#fff" stroke="#dbe7f0" stroke-width="1"/>
+        <circle cx="50" cy="42" r="3.8" fill="#ff8f7f"/>
+        <circle cx="43.5" cy="37" r="2.4" fill="#2a1d18"/><circle cx="56.5" cy="37" r="2.4" fill="#2a1d18"/>
+        <circle cx="44.3" cy="36.2" r=".8" fill="#fff"/><circle cx="57.3" cy="36.2" r=".8" fill="#fff"/>
+        <path d="M45 55 Q50 59 55 55" stroke="#b3202a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <ellipse class="cr-boca" cx="50" cy="57" rx="4.6" ry="4.2" fill="#8a1228"/>
+        <path d="M33 22 C32 6 46 1 58 4 C74 8 80 22 79 36 C72 27 66 24 62 22 Z" fill="url(#crAbrigo)"/>
+        <rect x="31" y="19" width="38" height="11" rx="5.5" fill="#fff"/>
+        <circle cx="79" cy="38" r="6.5" fill="#fff"/>
+        <g class="cr-brazo"><path d="M74 66 C88 64 94 54 95 44" stroke="#b3202a" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="95" cy="41" r="7" fill="#fff"/></g>
+      </g>
+    </svg>`;
+
+  const ventanaHTML = `
+    <div class="cr-vent">
+      <div class="cr-escena">
+        <svg class="cr-svg2" viewBox="0 0 300 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="crD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b4e"/><stop offset=".6" stop-color="#b9406a"/><stop offset="1" stop-color="#ffa062"/></linearGradient>
+            <linearGradient id="crN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040616"/><stop offset=".65" stop-color="#101a3d"/><stop offset="1" stop-color="#2b2f6e"/></linearGradient>
+            <linearGradient id="crTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8465e"/><stop offset="1" stop-color="#8a1228"/></linearGradient>
+            <radialGradient id="crLuna" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#e9dca8"/></radialGradient>
+            <linearGradient id="crLad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8512f"/><stop offset="1" stop-color="#7a2e1a"/></linearGradient>
+          </defs>
+          <rect width="300" height="270" fill="url(#crD)"/>
+          <g class="cr-cielo-n"><rect width="300" height="270" fill="url(#crN)"/></g>
+          <g class="cr-estr">${estrellasEsc}</g>
+          <circle cx="52" cy="44" r="30" fill="rgba(255,244,200,.12)"/><circle cx="52" cy="44" r="19" fill="url(#crLuna)"/>
+          <circle cx="46" cy="40" r="3.4" fill="rgba(190,170,110,.35)"/><circle cx="58" cy="50" r="4.4" fill="rgba(190,170,110,.3)"/>
+          <path d="M0 200 Q50 170 110 196 T220 190 T300 198 V270 H0Z" fill="#150f2e"/>
+          ${casas}
+          <path d="M104 270 L300 190 V270Z" fill="#2a1c4c"/>
+          <path d="M104 270 L300 190 L300 201 L120 270Z" fill="rgba(255,255,255,.92)"/>
+          <rect x="190" y="170" width="62" height="64" fill="#2a0e12"/>
+          <g class="cr-santa">${SANTA_SVG}</g>
+          <g class="cr-humo"><circle cx="221" cy="164" r="8" fill="rgba(255,255,255,.55)"/><circle cx="228" cy="152" r="6" fill="rgba(255,255,255,.4)"/></g>
+          <rect x="186" y="188" width="70" height="46" fill="url(#crLad)" stroke="#4a1a0e" stroke-width="1.2"/>
+          <path d="M186 198 H256 M186 208 H256 M186 218 H256 M186 228 H256 M198 188 V198 M222 198 V208 M240 208 V218 M204 218 V228" stroke="rgba(30,10,6,.55)" stroke-width="1.1"/>
+          <rect x="182" y="180" width="78" height="10" rx="2" fill="#6a2a18" stroke="#4a1a0e" stroke-width="1"/>
+          <path d="M180 181 Q221 168 262 181 L262 176 Q221 164 180 176Z" fill="rgba(255,255,255,.95)"/>
+          <g class="cr-trineo" transform="translate(-200 60) scale(.55)">
+            <path d="M-34 -18 Q-36 2 -20 6 L26 6 Q36 4 34 -14 Q34 -18 28 -16 L-30 -16Z" fill="url(#crTr)" stroke="#7a1228" stroke-width="1.4"/>
+            <path d="M-38 13 Q-18 15 30 13 Q40 12 40 3" stroke="#ffd24a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-20 6 V13 M20 6 V13" stroke="#e0a21a" stroke-width="2.4"/>
+            <path d="M-32 -16 Q-42 -36 -22 -40 Q-6 -38 -12 -16Z" fill="#a3223d"/>
+            <rect x="-28" y="-47" width="9" height="9" rx="1" fill="#ffd24a"/><rect x="-18" y="-44" width="8" height="8" rx="1" fill="#4da6ff"/>
+            <circle cx="6" cy="-26" r="6" fill="#ffd9b8"/><path d="M0 -29 Q6 -43 17 -32 L15 -28Z" fill="#c0213d"/><circle cx="17" cy="-32" r="2.6" fill="#fff"/><rect x="0" y="-29" width="12" height="3.6" rx="1.8" fill="#fff"/>
+            <path d="M0 -22 Q6 -14 12 -22Z" fill="#fff"/>
+            <path d="M36 -6 Q52 -8 68 -6 M86 -6 Q106 -8 112 -6 M128 -6 Q150 -8 156 -6" stroke="#e0a21a" stroke-width="1.4" fill="none"/>
+            ${reno(86, 0, false)}${reno(130, 0, false)}${reno(174, 0, true)}
+          </g>
+        </svg>
+        <div class="cr-nv"></div>
+        <div class="cr-burb"></div>
+      </div>
+      <button class="cr-saltar" type="button">Saltar ⏭</button>
+    </div>`;
+
+  // ---------- LA CARTA ----------
+  const mostrarCarta = () => {
+    estado = "carta";
+    esc.remove();
+    cartel.remove();
+    raiz.querySelector(".cr-tit").textContent = "Mi carta para ti";
+    raiz.querySelector(".cr-sub").textContent = "DE NOCHEBUENA, CON TODO MI AMOR";
+
+    const ps = c.parrafos || [];
+    const v = document.createElement("div");
+    v.className = "cr-carta";
+    v.innerHTML = `
+      <button type="button" class="c24mudo">🔊 Música</button>
+      <div class="c24vent" aria-hidden="true"></div>
+      <div class="cr-papel">
+        <div class="cr-p-cab">✦ PARA PAULA ✦</div>
+        <div class="cr-p-sal cr-rev a">${c.saludo || "Querida Paula:"}</div>
+        ${ps.map(p => `<p class="cr-p cr-rev a">${p}</p>`).join("")}
+        ${ventanaHTML}
+        <p class="cr-p ho cr-rev b">${c.ho || "¡Ho, Ho, Ho, Feliz Navidad!"}</p>
+        <p class="cr-p cierre cr-rev b">${c.cierre || ""}</p>
+        <p class="cr-p desp cr-rev b">${c.despedida || ""}</p>
+        <p class="cr-p firma cr-rev b">${c.firma || "Rubén"}</p>
+        ${c.pd ? `<p class="cr-p pd cr-rev b">${c.pd}</p>` : ""}
+        <div class="cr-sello">P♥R</div>
+      </div>
+    `;
+    v.insertAdjacentHTML("beforeend", '<div class="c24velas" aria-hidden="true"><i style="--h:44px"></i><i style="--h:64px"></i><i style="--h:36px"></i></div>');
+    v.querySelectorAll(".cr-rev").forEach(escribible);
+    const mudo = v.querySelector(".c24mudo");
+    mudo.onclick = () => {
+      if (!audio) { iniciarAudio(); cajaMusica(); return; }
+      const callar = audio.state === "running";
+      callar ? audio.suspend() : audio.resume();
+      mudo.textContent = callar ? "🔇 Música" : "🔊 Música";
+    };
+    raiz.appendChild(v);
+    const mira = x => { try { x.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (e) {} };
+    const parteA = [...v.querySelectorAll(".cr-rev.a")];
+    const parteB = [...v.querySelectorAll(".cr-rev.b")];
+    const vent = v.querySelector(".cr-vent");
+    const svg2 = v.querySelector(".cr-svg2");
+    const burb = v.querySelector(".cr-burb");
+    const trineo = v.querySelector(".cr-trineo");
+    const escena = v.querySelector(".cr-escena");
+    let rafT = 0;
+
+    // Chispas y corazones de la escena (coordenadas del dibujo 300×270).
+    const brillo = (x, y, n) => {
+      for (let k = 0; k < n; k++) {
+        const i = document.createElement("i");
+        const a = k / n * Math.PI * 2;
+        i.className = "cr-pt";
+        i.style.left = (x / 3).toFixed(2) + "%";
+        i.style.top = (y / 2.7).toFixed(2) + "%";
+        i.style.setProperty("--dx", Math.round(Math.cos(a) * 26 + (Math.random() - .5) * 10) + "px");
+        i.style.setProperty("--dy", Math.round(Math.sin(a) * 26 + 6) + "px");
+        i.style.setProperty("--t", "1s");
+        escena.appendChild(i);
+        setTimeout(() => i.remove(), 1200);
+      }
+    };
+    const beso = () => {
+      for (let k = 0; k < 6; k++) {
+        const h = document.createElement("i");
+        h.className = "cr-corazon";
+        h.textContent = "♥";
+        h.style.left = (62 + Math.random() * 14) + "%";
+        h.style.top = (40 + Math.random() * 12) + "%";
+        h.style.setProperty("--dx", Math.round((Math.random() - .5) * 60 - 20) + "px");
+        h.style.animationDelay = (k * .18) + "s";
+        escena.appendChild(h);
+        setTimeout(() => h.remove(), 3200);
+      }
+    };
+
+    const volarTrineo = () => {
+      const DUR = 5400;
+      const t0 = performance.now();
+      let ult = 0;
+      trineo.classList.add("vuela");
+      const paso = now => {
+        if (!vivo() || saltado) return;
+        const u = Math.min(1, (now - t0) / DUR);
+        const x = -200 + u * 560;
+        const y = 78 - 50 * Math.sin(Math.PI * u) + Math.sin(u * 19) * 2.5;
+        const ang = -Math.atan2(-50 * Math.PI * Math.cos(Math.PI * u), 560) * 180 / Math.PI * .5;
+        trineo.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(.55)`);
+        if (now - ult > 90 && x > -20 && x < 320) {
+          ult = now;
+          brillo(x + 30, y + 6, 2);
+        }
+        if (u < 1) rafT = requestAnimationFrame(paso);
+        else trineo.style.display = "none";
+      };
+      rafT = requestAnimationFrame(paso);
+    };
+
+    const burbuja = (txt, ms) => {
+      burb.classList.remove("on", "fin");
+      void burb.offsetWidth;
+      burb.textContent = txt;
+      burb.classList.add("on");
+      if (ms) esperaE(() => { burb.classList.remove("on"); burb.classList.add("fin"); }, ms);
+    };
+
+    const escenaSanta = () => {
+      estado = "santa";
+      fundido(0, 1.6);
+      vent.classList.add("on", "noche");
+      setTimeout(() => mira(vent), 400);
+      const a = ahora() + .05;
+      try { escenaG = audio.createGain(); escenaG.gain.value = 1; escenaG.connect(master); } catch (e) {}
+      const dur = jingle(a + 1.2);
+      for (let k = 0; k < 60; k++) if (Math.random() < .75) cascabel(a + 1.2 + k * .1, .016 + Math.random() * .01, escenaG);
+      soplo(a + 1.2, 4, "bandpass", 500, 1600, .01, .03, escenaG);
+
+      esperaE(volarTrineo, 1200);
+      esperaE(() => { for (let k = 0; k < 5; k++) tono(500 + k * 80, ahora() + k * .06, .25, "sine", .02); }, 6500);
+
+      // Papá Noel sale de la chimenea.
+      esperaE(() => {
+        vent.classList.add("sube");
+        const b = ahora() + .02;
+        soplo(b, .35, "bandpass", 800, 300, .08, .0001);
+        tono(110, b, .3, "sine", .12);
+        [783.99, 987.77, 1174.66].forEach((f, k) => celesta(f, b + .15 + k * .1, 1.6, .05));
+        brillo(221, 168, 10);
+        if (navigator.vibrate) navigator.vibrate([40, 30, 80]);
+      }, 6800);
+
+      esperaE(() => { vent.classList.add("saluda"); }, 8000);
+      esperaE(() => {
+        burbuja("¡Ho, Ho, Ho!");
+        vent.classList.add("ho");
+        const t = ahora() + .02;
+        ho(t, 128); ho(t + .5, 118); ho(t + 1, 108);
+        cascabel(t, .03); cascabel(t + .5, .03); cascabel(t + 1, .03);
+        if (navigator.vibrate) navigator.vibrate([60, 90, 60, 90, 60]);
+      }, 8700);
+      esperaE(() => { vent.classList.remove("ho"); }, 10300);
+
+      esperaE(() => {
+        burbuja("¡Feliz Navidad, Paula!");
+        const b = ahora() + .02;
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, k) => celesta(f, b + k * .09, 2.2, .07));
+        for (let k = 0; k < 10; k++) cascabel(b + k * .06, .022);
+        beso();
+        brillo(221, 130, 12);
+        confeti(90);
+      }, 11000);
+
+      esperaE(() => { burb.classList.remove("on"); burb.classList.add("fin"); vent.classList.add("final"); }, 15200);
+      esperaE(() => { vent.classList.add("terminado"); fundido(1, 2.4); revelarB(); }, 15800);
+    };
+
+    // Botón para saltar la escena.
+    v.querySelector(".cr-saltar").addEventListener("click", () => {
+      if (saltado || estado !== "santa") return;
+      saltado = true;
+      try { if (escenaG) { const t = audio.currentTime; escenaG.gain.cancelScheduledValues(t); escenaG.gain.setValueAtTime(escenaG.gain.value, t); escenaG.gain.linearRampToValueAtTime(0, t + .3); } } catch (e) {}
+      tEscena.forEach(clearTimeout);
+      tEscena = [];
+      cancelAnimationFrame(rafT);
+      vent.classList.add("on", "noche", "sube", "saluda", "final", "terminado");
+      vent.classList.remove("ho");
+      burb.classList.remove("on");
+      trineo.style.display = "none";
+      celesta(1318.5, ahora(), 1.4, .05);
+      fundido(1, 1.8);
+      espera(revelarB, 500);
+    });
+
+    let revelada = false;
+    const revelarB = () => {
+      if (revelada) return;
+      revelada = true;
+      estado = "carta2";
+      let t = 600;
+      parteB.forEach((it, k) => {
+        espera(() => {
+          it.classList.add("on");
+          pluma(it.textContent.length * 40);
+          mira(it);
+          celesta([1046.5, 1318.5, 1568, 1318.5][k % 4], ahora(), 1.6, .03);
+        }, t);
+        const largo = (it.textContent || "").length;
+        t += 700 + largo * 40;
+      });
+      espera(() => {
+        v.querySelector(".cr-sello").classList.add("on");
+        const b = ahora() + .02;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => celesta(f, b + k * .1, 2.6, .05));
+        if (navigator.vibrate) navigator.vibrate([60, 40, 140]);
+        confeti(110);
+        botonAbrazo(v.querySelector(".cr-papel"));
+      }, t + 400);
+
+    };
+
+    // Primera parte de la carta, y luego Papá Noel.
+    let t = 900;
+    parteA.forEach((it, k) => {
+      espera(() => {
+        it.classList.add("on");
+          pluma(it.textContent.length * 40);
+        mira(it);
+        celesta([1046.5, 1318.5, 1568, 1318.5][k % 4], ahora(), 1.6, .03);
+      }, t);
+      const largo = (it.textContent || "").length;
+      t += 700 + largo * 40;
+    });
+    espera(escenaSanta, t + 1200);
+  };
+
+  const vigila = setInterval(() => {
+    if (!vivo() || (audio && !M.classList.contains("on"))) {
+      clearInterval(vigila);
+      cerrarAudio();
+    }
+  }, 1000);
+}
+
+
+// ==========================================
 // INSIGNIA CON EL NÚMERO DE LA PUERTA
 // ==========================================
 
@@ -8095,6 +8982,278 @@ botonMusica.onclick = () => {
     botonMusica.textContent = "🎵";
   }
 };
+
+// ===== PUERTA 25 · LA NOCHE FINAL (prefijo n25-) =====
+function nocheFinal25(cfg) {
+  const calma = matchMedia("(prefers-reduced-motion: reduce)").matches, K = "n25-resuelta";
+  const dbg = location.hash.match(/cuenta=(\d+)/);
+  const destino = dbg ? Date.now() + dbg[1] * 1000 : new Date(cfg.destino).getTime();
+  const sonaba = !cancion.paused; cancion.pause();
+
+  const el = document.createElement("div"); el.id = "n25";
+  el.innerHTML = `<style>
+#n25{position:fixed;inset:0;z-index:1000;background:#020104;overflow:hidden;color:#ffe9a8;font-family:var(--cur);text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#n25 canvas{position:absolute;inset:0;width:100%;height:100%}
+.n25-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(52px + env(safe-area-inset-top,0px)) 8px calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box;overflow-y:auto;transition:opacity 1s}
+.n25-t{font-size:clamp(1.8rem,8vw,3rem);line-height:1.15;text-shadow:0 0 18px #f4d06f88;margin:0}
+.n25-b{font:400 1.4rem var(--cur);color:#ffe9a8;background:#4a0f1ccc;border:1.5px solid #c9962b;border-radius:99px;padding:6px 18px;min-height:44px;cursor:pointer}
+.n25-top{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:6px;z-index:5}
+.n25-top .n25-b{font-size:1.1rem;padding:4px 14px}
+.n25-chispa{width:90px;height:90px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#fff 0 5%,#f4d06f 11%,#f4d06f22 40%,transparent 68%);animation:n25lat 1s infinite}
+@keyframes n25lat{12%{transform:scale(1.3)}24%{transform:scale(1)}36%{transform:scale(1.15)}50%{transform:scale(1)}}
+.n25-f{display:flex;gap:2%;justify-content:center;width:100%;max-width:460px}
+.n25-far{width:23.5%;display:flex;flex-direction:column;align-items:center;animation:n25flota 4s ease-in-out infinite;touch-action:none}
+@keyframes n25flota{50%{translate:0 -12px}}
+.n25-far button{width:100%;height:46px;background:none;border:0;color:#f4d06f;font-size:1.4rem;cursor:pointer}
+.n25-far svg{width:100%;filter:brightness(.85);transition:filter .7s}
+.n25-on svg{filter:brightness(1.25) drop-shadow(0 0 18px #ffb84d)}
+.n25-rod{animation:n25rod .3s}@keyframes n25rod{from{transform:translateY(14px);opacity:0}}
+.n25-mal{animation:n25tiembla .15s 6}@keyframes n25tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px);opacity:.5}}
+.n25-late{animation:n25lat 1.2s infinite}
+.n25-esc{width:94%;max-width:460px;fill:transparent;stroke:#ffe9a8;stroke-width:1.2;font-size:74px;stroke-dasharray:420;stroke-dashoffset:420;animation:n25esc 6s forwards}
+@keyframes n25esc{80%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:#ffe9a8}}
+.n25-duo{font-size:3rem;animation:n25lat 1.2s infinite}
+.n25-astro{position:relative;width:min(94vw,58vh,520px);aspect-ratio:1;flex:none;display:grid;place-items:center}
+.n25-astro svg{position:absolute;inset:0;fill:none;stroke:#c9962b}
+.n25-astro g{transform-origin:200px 200px;animation:n25gira 60s linear infinite}
+@keyframes n25gira{to{transform:rotate(360deg)}}
+.n25-n{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.n25-n b{display:block;font:700 clamp(3rem,15vw,5rem)/1 var(--num);color:#f4d06f;text-shadow:0 0 22px #f4d06f;font-variant-numeric:tabular-nums}
+.n25-n small{font-size:1.2rem}
+#n25 small{text-shadow:0 1px 4px #000}
+.n25-l span{opacity:0;animation:n25ver .8s forwards}@keyframes n25ver{to{opacity:1}}
+</style><canvas></canvas><div class="n25-c"></div>
+<div class="n25-top"><button class="n25-b" data-a="saltar" hidden>Saltar ⏭</button><button class="n25-b" data-a="mudo" aria-label="Sonido">🔊</button><button class="n25-b" data-a="x" aria-label="Cerrar">✕</button></div>`;
+  document.body.append(el);
+  const $n = s => el.querySelector(s), ui = $n(".n25-c"), cv = $n("canvas"), g = cv.getContext("2d");
+  let W, H, raf, reloj, T = 0, antes = 0, tareas = [], gen = 0, fps = 60, max = calma ? 250 : 800;
+  let cielo = 0, pueblo = 0, cora = -1, faroles = [], cohetes = [], chispas = [], reyes = false, flash = 0;
+  const az = (a, b) => a + Math.random() * (b - a);
+  const estrellas = Array.from({ length: 170 }, () => [Math.random(), Math.random() * .75, az(.4, 1.6), az(0, 7)]);
+  const nieve = Array.from({ length: calma ? 30 : 80 }, () => [Math.random(), Math.random(), az(.6, 2)]);
+  const medir = () => { const r = Math.min(devicePixelRatio || 1, 2); W = el.clientWidth; H = el.clientHeight; cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
+  medir(); addEventListener("resize", medir);
+
+  // --- Temporización cancelable (se pausa con la pestaña oculta) ---
+  const luego = (s, f) => tareas.push({ t: T + s, f, gen });
+  const limpia = () => { gen++; tareas = []; cohetes = []; chispas = []; faroles = []; cora = -1; };
+  const fundir = f => { ui.style.opacity = 0; const mio = gen; setTimeout(() => { if (mio === gen && el.isConnected) { f(); ui.style.opacity = 1; } }, 700); };
+
+  // --- Sonido generado ---
+  let ac, master, mus, fx, ruido, mudo = false;
+  function audio() {
+    if (ac) return ac.resume();
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = new A(); master = ac.createGain(); master.gain.value = mudo ? 0 : .7; master.connect(ac.destination);
+    const rev = ac.createConvolver(), ir = ac.createBuffer(2, ac.sampleRate * 2.5, ac.sampleRate);
+    for (let c = 0; c < 2; c++) ir.getChannelData(c).forEach((_, i, d) => d[i] = az(-1, 1) * (1 - i / d.length) ** 3);
+    rev.buffer = ir; const humedo = ac.createGain(); humedo.gain.value = .45; rev.connect(humedo).connect(master);
+    mus = ac.createGain(); fx = ac.createGain(); [mus, fx].forEach(b => { b.connect(master); b.connect(rev); });
+    ruido = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); ruido.getChannelData(0).forEach((_, i, d) => d[i] = az(-1, 1));
+    viento();
+  }
+  function nota(f, d = 1, v = .1, en = 0, tipo = "sine", bus = fx, atq = .02) {
+    if (!ac) return; const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + en;
+    o.type = tipo; o.frequency.value = f; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v, t + atq); a.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(a).connect(bus); o.start(t); o.stop(t + d + .1);
+  }
+  function soplo(f, d, v, bucle) {
+    if (!ac) return; const s = ac.createBufferSource(), l = ac.createBiquadFilter(), a = ac.createGain();
+    s.buffer = ruido; s.loop = !!bucle; l.type = "lowpass"; l.frequency.value = f; a.gain.setValueAtTime(v, ac.currentTime);
+    if (!bucle) a.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d);
+    s.connect(l).connect(a).connect(fx); s.start(); if (!bucle) s.stop(ac.currentTime + d);
+  }
+  const viento = () => soplo(300, 0, .025, true);
+  const latido = () => { nota(55, .25, .4); nota(50, .25, .3, .22); };
+  const coro = () => [349, 440, 523].forEach(f => [800, 1150].forEach(fm => {
+    if (!ac) return; const b = ac.createBiquadFilter(); b.type = "bandpass"; b.frequency.value = fm; b.Q.value = 6; b.connect(mus); nota(f, 9, .09, 0, "sawtooth", b, 3);
+  }));
+  const acordes = [[174.6, 220, 261.6], [220, 261.6, 329.6], [146.8, 174.6, 220], [130.8, 164.8, 196]];
+  let comp = 0, fuerza = .5;
+  setMusica();
+  function setMusica() {
+    reloj = setInterval(() => {
+      if (!ac || document.hidden) return; const c = acordes[comp++ % 4];
+      c.forEach(f => nota(f, 5, .045 * fuerza, 0, "triangle", mus, 1.5));
+      if (fuerza > .4) [0, 1, 2, 1, 2, 0].forEach((n, i) => nota(c[n] * 4, 1.2, .035 * fuerza, i * .65, "sine", mus));
+    }, 4000);
+  }
+
+  // --- Dibujo ---
+  const punto = (x, y, r, c, a = 1) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; };
+  const colina = x => H * .86 - Math.sin(x / W * 3.6 + .3) * H * .055;
+  const corazon = (i, n) => { const t = i / n * Math.PI * 2, s = Math.min(W / 40, H / 75); return [W / 2 + 16 * Math.sin(t) ** 3 * s, H * .27 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s]; };
+  function rey(x, y, s, p) {
+    g.save(); g.translate(x, y + Math.sin(p) * 1.5); g.scale(s, s); g.fillStyle = g.strokeStyle = "#0b0716"; g.lineWidth = 3;
+    const elip = (a, b, c, d) => { g.beginPath(); g.ellipse(a, b, c, d, 0, 0, 7); g.fill(); };
+    elip(0, -22, 17, 9); elip(-4, -31, 8, 8); elip(25, -40, 7, 4);
+    g.beginPath(); g.moveTo(13, -23); g.quadraticCurveTo(24, -24, 22, -40);
+    [-12, -6, 7, 13].forEach((a, i) => { g.moveTo(a, -18); g.lineTo(a + Math.sin(p + i * 2) * 3, 0); }); g.stroke();
+    g.beginPath(); g.moveTo(-10, -34); g.lineTo(-2, -57); g.lineTo(6, -34); g.fill(); elip(-2, -57, 4, 4);
+    g.fillStyle = "#c9962b"; g.beginPath(); g.moveTo(-6, -60); [[-6, -66], [-4, -63], [-2, -67], [0, -63], [2, -66], [2, -60]].forEach(q => g.lineTo(...q)); g.fill(); g.restore();
+  }
+  function estalla(x, y, color, enCorazon) {
+    const n = calma ? 40 : enCorazon ? 160 : 70;
+    for (let i = 0; i < n && chispas.length < max; i++) {
+      const [hx, hy] = corazon(i, n), a = az(0, 7), v = az(30, 170);
+      chispas.push({ x, y, vx: enCorazon ? (hx - W / 2) * 1.1 : Math.cos(a) * v, vy: enCorazon ? (hy - H * .27) * 1.1 : Math.sin(a) * v, v: enCorazon ? 3.2 : az(1.2, 2.2), c: color, g: enCorazon ? 12 : 55 });
+    }
+    soplo(500, 1.6, .22);
+  }
+  const cohete = corazonFinal => cohetes.push({ x: corazonFinal ? W / 2 : az(.15, .85) * W, y: H * .84, fin: corazonFinal ? H * .3 : az(.14, .45) * H, h: corazonFinal, c: ["#f4d06f", "#fff", "#ff8fb1", "#ff6a55"][az(0, 4) | 0] });
+
+  function cuadro(ms) {
+    if (!el.isConnected) return cerrarTodo();
+    raf = requestAnimationFrame(cuadro);
+    const dt = Math.min((ms - antes) / 1000 || 0, .05); antes = ms; if (document.hidden) return; T += dt;
+    fps = fps * .95 + .05 / (dt || .016); if (fps < 40) max = Math.max(150, max - 4);
+    tareas.filter(q => q.t <= T).forEach(q => { tareas.splice(tareas.indexOf(q), 1); if (q.gen === gen) q.f(); });
+    g.clearRect(0, 0, W, H);
+    if (cielo > 0) {
+      cielo = Math.min(1, cielo + dt / 6);
+      const f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "#050826"); f.addColorStop(.75, "#1b2458"); f.addColorStop(1, "#4a0f1c");
+      g.globalAlpha = cielo; g.fillStyle = f; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+      estrellas.forEach((e, i) => i < cielo * 170 && punto(e[0] * W, e[1] * H, e[2], "#fff", .5 + .5 * Math.sin(T * 1.5 + e[3])));
+      if (reyes) { const r = 9 + Math.sin(T * 3) * 2; punto(W * .5, 75, r * 3, "#ffe9a8", .15); punto(W * .5, 75, r / 2, "#fff"); g.fillStyle = "#fff6d0"; g.fillRect(W * .5 - r * 3, 74.5, r * 6, 1); g.fillRect(W * .5 - .5, 75 - r * 3, 1, r * 6); }
+      if (Math.sin(T * .7) > .985) { const k = (T * 3) % 1; for (let i = 0; i < 14; i++) punto(W * (.15 + k * .5) - i * 5, H * (.08 + k * .2) - i * 2, 1.5, "#fff", 1 - i / 14); }
+      g.fillStyle = "#7f90bd"; g.globalAlpha = cielo; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) g.lineTo(x, colina(x)); g.lineTo(W, H); g.fill(); g.globalAlpha = 1;
+      if (pueblo) for (let i = 0; i < 9; i++) {
+        const x = (i + .3) * W / 9, y = colina(x) + 14, a = 14 + i % 3 * 6;
+        g.fillStyle = "#1a1030"; g.fillRect(x, y - a, 22, a); g.beginPath(); g.moveTo(x - 4, y - a); g.lineTo(x + 11, y - a - 13); g.lineTo(x + 26, y - a); g.fill();
+        g.globalAlpha = .7 + .3 * Math.sin(T * 2 + i); g.fillStyle = "#ffc85e"; g.fillRect(x + 8, y - a + 5, 6, 6); g.globalAlpha = 1;
+      }
+      if (reyes) for (let i = 0; i < 3; i++) { const x = (W * .12 + T * 4 + i * Math.min(78, W * .22)) % (W + 80) - 30; rey(x, colina(x) - 1, .8, T * 2 + i); }
+      nieve.forEach(n => { n[1] = (n[1] + dt * n[2] * .025) % 1; punto(n[0] * W + Math.sin(T + n[2] * 9) * 12, n[1] * H, n[2], "#fff", .7); });
+    }
+    if (cora >= 0) {
+      cora += dt; const n = 40, k = Math.min(n, cora * 4);
+      g.strokeStyle = "#ffd97a"; g.lineWidth = k >= n ? 2 + Math.sin(T * 4) : 1; g.shadowColor = "#f4d06f"; g.shadowBlur = 12; g.beginPath();
+      for (let i = 0; i <= k; i++) g.lineTo(...corazon(i, n)); g.stroke(); g.shadowBlur = 0;
+      for (let i = 0; i <= k; i++) punto(...corazon(i, n), i % 10 ? 2 : 5, "#fff6d0");
+    }
+    faroles.forEach(f => {
+      f.y -= f.v * dt; if (f.y > H + 40) return;
+      const x = f.x * W + Math.sin(T + f.f) * 8, s = f.s, w = f.p ? 92 : 22;
+      g.shadowColor = "#ffb84d"; g.shadowBlur = 18; g.fillStyle = "#e8913a"; g.globalAlpha = f.p ? 1 : .75;
+      g.beginPath(); g.ellipse(x, f.y, w * s / 2, (f.p ? 30 : 15) * s, 0, 0, 7); g.fill(); g.shadowBlur = 0;
+      if (f.d) { g.fillStyle = "#fff"; g.font = "34px Dancing Script,cursive"; g.textAlign = "center"; g.fillText(f.d, x, f.y + 11); }
+      if (f.p) { g.fillStyle = "#4a0f1c"; g.font = "24px Great Vibes,cursive"; g.textAlign = "center"; g.fillText(f.p, x, f.y + 8); }
+      g.globalAlpha = 1;
+    });
+    cohetes = cohetes.filter(c => { c.y -= H * .5 * dt; punto(c.x, c.y, 2.5, c.c); punto(c.x, c.y + 9, 1.5, c.c, .5); if (c.y > c.fin) return true; estalla(c.x, c.y, c.h ? "#ff6b86" : c.c, c.h); });
+    chispas = chispas.filter(p => { p.v -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .985; p.vy = p.vy * .985 + p.g * dt; const a = Math.min(1, Math.max(0, p.v)); punto(p.x, p.y, 2, p.c, a); punto(p.x - p.vx * .05, p.y - p.vy * .05, 1.2, p.c, a * .4); return p.v > 0; });
+    if (flash > 0) { g.globalAlpha = flash * (calma ? .2 : .8); g.fillStyle = "#fff3c4"; g.fillRect(0, 0, W, H); g.globalAlpha = 1; flash -= dt / 1.5; }
+  }
+
+  // --- Actos ---
+  function entrada() {
+    ui.innerHTML = `<button class="n25-chispa" data-a="chispa" aria-label="Toca la chispa"></button><p class="n25-t n25-l" style="opacity:.7">${letras("Última puerta…")}</p><p style="opacity:.6;font-size:1.3rem">Toca la chispa</p>`;
+  }
+  const letras = (t, d = 0) => [...t].map((c, i) => `<span style="animation-delay:${d + i * .12}s">${c}</span>`).join("");
+  function clave() {
+    cielo = cielo || .01; pueblo = 1; fuerza = .45; let fallos = 0, listo = false; const v = [0, 0, 0, 0];
+    const farol = i => `<div class="n25-far" data-i="${i}" style="animation-delay:-${i * 1.1}s;margin-top:${[18, 0, 30, 8][i]}px"><button data-p="1" aria-label="Subir">▲</button>
+<svg viewBox="0 0 80 130" tabindex="0"><path d="M30 8h20v10H30zM26 98h28v8H26z" fill="#c9962b"/><ellipse cx="40" cy="58" rx="36" ry="42" fill="#a3223d" stroke="#f4d06f" stroke-width="2"/><ellipse cx="40" cy="58" rx="23" ry="34" fill="#e8913a"/><path d="M40 16v84M17 25Q2 58 17 91M63 25q15 33 0 66" stroke="#f4d06f" fill="none" opacity=".5"/><path d="M40 106v10M35 116l-3 14M40 116v14M45 116l3 14" stroke="#f4d06f" stroke-width="2"/><text x="40" y="74" text-anchor="middle" font-size="48" fill="#fff3c4" style="font-family:var(--num)">0</text></svg><button data-p="-1" aria-label="Bajar">▼</button></div>`;
+    ui.innerHTML = `<h2 class="n25-t">Cuatro luces esperan ser encendidas</h2><div class="n25-f">${[0, 1, 2, 3].map(farol).join("")}</div><p class="n25-t" style="font-size:1.5rem;min-height:3.6rem" aria-live="polite"></p><button class="n25-b">Encender</button><button class="n25-b">Pista</button>`;
+    const fila = $n(".n25-f"), [enc, pista] = ui.querySelectorAll(":scope > .n25-b"), msg = ui.querySelector("p");
+    const pon = (i, n) => { v[i] = (n + 10) % 10; const t = fila.children[i].querySelector("text"); t.textContent = v[i]; t.classList.remove("n25-rod"); void t.getBBox(); t.classList.add("n25-rod"); nota([523, 587, 659, 784][i], .15, .07); };
+    [...fila.children].forEach((f, i) => {
+      let y = null;
+      f.querySelectorAll("button").forEach(b => b.onclick = () => pon(i, v[i] + +b.dataset.p));
+      f.onpointerdown = e => y = e.target.closest("button") ? null : e.clientY;
+      f.onpointerup = e => { if (y !== null && Math.abs(e.clientY - y) > 20) pon(i, v[i] + (e.clientY < y ? 1 : -1)); y = null; };
+      f.onkeydown = e => { if (/^\d$/.test(e.key)) { pon(i, +e.key); fila.children[i + 1]?.querySelector("svg").focus(); } else if (e.key === "ArrowUp") pon(i, v[i] + 1); else if (e.key === "ArrowDown") pon(i, v[i] - 1); else if (e.key === "Enter") enc.click(); };
+    });
+    pista.onclick = () => { pista.classList.remove("n25-late"); msg.innerHTML = `<span class="n25-l"><span>${cfg.pista}</span></span>`; };
+    enc.onclick = () => {
+      if (listo) return;
+      if (v.join("") !== cfg.pin) { fila.classList.remove("n25-mal"); void fila.offsetWidth; fila.classList.add("n25-mal"); nota(110, 1.4, .2, 0, "sine", fx, .3); msg.textContent = "Aún no… piensa en las puertas que guardaban un número ✨"; if (++fallos >= 3) pista.classList.add("n25-late"); return; }
+      listo = true; try { if (!MODO_PRUEBA) localStorage.setItem(K, "1"); } catch (e) {} historia();
+    };
+  }
+  function historia() {
+    limpia(); reyes = false; cielo = cielo || .01; pueblo = 1; fuerza = 0; $n('[data-a="saltar"]').hidden = false;
+    // Acto 2: los farolillos, uno a uno
+    if (!$n(".n25-f")) ui.innerHTML = "";
+    else ui.querySelectorAll("h2,p,.n25-b,.n25-far button").forEach(e => e.style.visibility = "hidden");
+    [...cfg.pin].forEach((n, i) => luego(1.2 + i * 2, () => {
+      const f = $n(".n25-f")?.children[i]; if (f) { f.classList.add("n25-on"); f.querySelector("text").textContent = n; }
+      else faroles.push({ x: .17 + i * .22, y: H * .5, v: 0, s: .9, f: i, p: "", d: n });
+      [1, 1.25, 1.5].forEach((m, j) => nota(392 * m * (1 + i * .12), 2.5, .09, j * .12)); flash = .25;
+    }));
+    luego(9, () => { flash = .7; [262, 330, 392, 523, 659].forEach(f => nota(f, 5, .07, .5, "triangle")); });
+    luego(11, () => fundir(() => { ui.innerHTML = ""; faroles = [...cfg.pin].map((d, i) => ({ x: .17 + i * .22, y: H * .55, v: H * .06, s: .7, f: i, p: "", d })); }));
+    // Acto 3: corazón de estrellas
+    luego(18, () => { faroles = []; cora = 0; fuerza = 1; coro(); });
+    luego(30, () => { ui.style.justifyContent = "flex-end"; ui.innerHTML = `<div style="margin-bottom:14vh;width:100%"><svg class="n25-esc" viewBox="0 0 320 100"><text x="160" y="75" text-anchor="middle" style="font-family:var(--cur)">Te quiero</text></svg><div class="n25-duo">💞</div></div>`; });
+    // Acto 4: farolillos de palabras
+    luego(43, () => fundir(() => { ui.innerHTML = ""; ui.style.justifyContent = ""; cora = -1; ["Cariñosa", "Dulce", "Divertida", "Detallista", "Preciosa", "Decidida", "Atenta", "Valiente"].forEach((p, i) => faroles.push({ x: [.25, .72, .42, .78][i % 4], y: H + 30 + i * H * .2, v: H * .1, s: 1.1, f: i, p })); }));
+    for (let i = 0; i < 90; i++) luego(54 + i * .13, () => { faroles.push({ x: Math.random(), y: H + 30, v: az(.07, .14) * H, s: az(.4, 1.1), f: i, p: "" }); if (i % 7 === 0) nota(az(1800, 2600), .5, .025); });
+    // Acto 5: fuegos
+    luego(68, () => { faroles = []; fuerza = .8; });
+    for (let t = 0; t < 8; t++) luego(69 + t * 1.6, cohete);
+    for (let t = 0; t < 16; t++) luego(82 + t * .5, cohete);
+    luego(91, () => cohete(true));
+    luego(96, () => { fuerza = .3; for (let i = 0; i < 90; i++) chispas.push({ x: az(0, W), y: az(-H * .4, 0), vx: az(-10, 10), vy: az(50, 110), v: az(3, 6), g: 3, c: "#f4d06f" }); });
+    luego(101, () => fundir(final));
+  }
+  function final() {
+    limpia(); reyes = true; cielo = cielo || .01; pueblo = 1; fuerza = .3; ui.style.justifyContent = "";
+    $n('[data-a="saltar"]').hidden = true;
+    const anillo = (r, s, d) => `<g style="animation-duration:${s}s;animation-direction:${d}"><circle cx="200" cy="200" r="${r}" stroke-width="3"/><ellipse cx="200" cy="200" rx="${r}" ry="${r * .35}" opacity=".35"/><circle cx="200" cy="200" r="${r - 7}" stroke-width="6" stroke-dasharray="1 17"/><path d="M${200 - r} 200l12-22 17 8 9-20" opacity=".8"/><circle cx="200" cy="${200 - r}" r="6" fill="#ffe9a8"/></g>`;
+    ui.innerHTML = `<div class="n25-astro" style="margin-top:36px"><svg viewBox="0 0 400 400">${anillo(196, 90, "normal")}${anillo(178, 55, "reverse")}${anillo(160, 35, "normal")}</svg><div class="n25-n">${["días", "horas", "minutos", "segundos"].map(n => `<div><b>??</b><small>${n}</small></div>`).join("")}</div></div>
+<p class="n25-t n25-l">${letras("Nos vemos en la noche de Reyes", 2)}</p><p class="n25-t" style="font-size:1.6rem">Te quiero <span class="n25-duo" style="display:inline-block;font-size:1.6rem">💞</span></p><small style="opacity:.75;font-size:1.1rem">Con todo mi amor, Rubén</small><button class="n25-b" data-a="ver">Ver de nuevo la historia</button>`;
+    const bs = ui.querySelectorAll(".n25-n b"), mio = gen; let abiertos = 0, hecho = false;
+    for (let i = 1; i <= 4; i++) luego(i * .6, () => { abiertos = i; pinta(); });
+    function pinta() {
+      if (mio !== gen) return;
+      const q = Math.max(0, Math.ceil((destino - Date.now()) / 1000));
+      if (!q) {
+        if (!hecho) { hecho = true; flash = 1; $n(".n25-n").innerHTML = `<p class="n25-t" style="grid-column:1/-1">¡Ya es la noche de Reyes!</p>`; fiestaReyes(); }
+        return;
+      }
+      [q / 86400 | 0, (q / 3600 | 0) % 24, (q / 60 | 0) % 60, q % 60].forEach((n, i) => {
+        const t = String(n).padStart(2, "0"); if (i >= abiertos || bs[i].textContent === t) return;
+        bs[i].textContent = t; bs[i].classList.remove("n25-rod"); void bs[i].offsetWidth; bs[i].classList.add("n25-rod");
+      });
+      nota(1200, .08, q <= 10 ? .09 : .015);
+      if (q <= 10) { latido(); flash = .2; estalla(W / 2, H * .4, "#f4d06f"); }
+      luego((destino - Date.now()) % 1000 / 1000 + .03, pinta);
+    }
+    luego(3, pinta);
+  }
+  function fiestaReyes() {
+    for (let i = 0; i < 24; i++) luego(i * .6, i % 6 === 5 ? () => cohete(true) : cohete);
+    if (window.confetti) confetti({ particleCount: calma ? 40 : 180, spread: 100, colors: ["#f4d06f", "#ffe9a8", "#c9962b"], zIndex: 1001, origin: { y: .6 } });
+  }
+
+  // --- Controles y limpieza ---
+  const tecla = e => { if (e.key === "Escape") cerrarTodo(); };
+  const visible = () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); };
+  function cerrarTodo() {
+    cancelAnimationFrame(raf); clearInterval(reloj); gen++; tareas = [];
+    removeEventListener("resize", medir); removeEventListener("keydown", tecla); document.removeEventListener("visibilitychange", visible);
+    if (ac) { ac.close(); ac = null; }
+    el.remove(); cerrar(); if (sonaba) cancion.play().catch(() => {});
+  }
+  addEventListener("keydown", tecla); document.addEventListener("visibilitychange", visible);
+  el.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    if (a === "x") return cerrarTodo();
+    audio();
+    if (a === "mudo") { mudo = !mudo; if (master) master.gain.value = mudo ? 0 : .7; e.target.textContent = mudo ? "🔇" : "🔊"; }
+    if (a === "saltar") { gen++; tareas = []; fundir(final); }
+    if (a === "ver") fundir(historia);
+    if (a === "chispa") {
+      e.target.disabled = true; cielo = .01; latido(); [1, 2, 3, 4].forEach(i => luego(i, latido));
+      luego(5, () => pueblo = 1); luego(10, () => fundir(clave));
+    }
+  });
+
+  let resuelta = false; try { resuelta = !MODO_PRUEBA && localStorage.getItem(K) === "1"; } catch (e) {}
+  if (resuelta || dbg) { cielo = .01; final(); } else entrada();
+  raf = requestAnimationFrame(cuadro);
+}
 
 </script>
 </body>
